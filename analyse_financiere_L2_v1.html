@@ -355,6 +355,35 @@ table.tb.calc td:not(:first-child),table.tb.calc th:not(:first-child){text-align
 #indq{position:sticky!important;top:62px;z-index:60}
 @media(max-width:760px){#indq{top:52px;font-size:.88rem;padding:6px 10px}}
 @media(max-width:700px){table.tb td,table.tb th{padding:6px 7px}table.tb.calc td:not(:first-child),table.vtab td:not(:first-child){font-size:.76rem}.catg{grid-template-columns:1fr 1fr}.catb{font-size:.8rem;padding:8px}}
+/* ═══ v2 : cours expliqué ═══ */
+b.kS,.kS{color:#9cc8ff;font-weight:700}b.kF,.kF{color:#f4bd6c;font-weight:700}
+.fk{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;background:linear-gradient(180deg,rgba(255,238,214,.055),rgba(255,238,214,.012))}
+.fk.kn{border-color:rgba(95,191,143,.6)}
+.fkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fkh h4{margin:0;flex:1;font:700 1.12rem 'Playfair Display',serif;color:var(--hd)}
+.sg0{font:700 .72rem 'JetBrains Mono',monospace;color:var(--acc2);border:1px solid rgba(192,132,252,.45);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.fbig{font:600 1.08rem/1.6 'JetBrains Mono',monospace;color:var(--ink);background:rgba(0,0,0,.28);border:1.5px dashed rgba(240,210,138,.6);border-radius:12px;padding:14px 16px;margin:12px 0 10px;text-align:center}
+.fbig.hid{filter:blur(7px);cursor:pointer;user-select:none}
+.fs1{font-size:1.02rem;margin:4px 0 8px;color:var(--hd)}
+.fimg{border-left:3px solid var(--gold2);background:rgba(240,210,138,.07);border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.fimg small,.fkg small{display:block;font:700 .6rem 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.fkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fkg>div{border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:.92rem;background:rgba(255,255,255,.02)}
+.fkg>div:first-child{grid-column:1/-1}.fkg .pg{border-color:rgba(229,84,107,.4)}.fkg .pg small{color:var(--red)}.fkg .twb{border-color:rgba(192,132,252,.45)}.fkg .twb small{color:var(--acc)}.fkg .exb small{color:var(--ok)}
+@media(max-width:760px){.fkg{grid-template-columns:1fr}.fbig{font-size:.92rem;padding:10px}}
+.fkd summary{cursor:pointer;font:600 .85rem 'JetBrains Mono',monospace;color:var(--acc2);margin-top:6px}
+.fgrid .fk{margin:0}
+abbr.sgl{text-decoration:none;border-bottom:1px dotted rgba(192,132,252,.8);cursor:help}
+.lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.lx{display:flex;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02)}
+.lx>b{font:700 .85rem 'JetBrains Mono',monospace;color:var(--acc2);min-width:62px}.lx span{display:block;font-weight:700;color:var(--hd)}.lx small{display:block;color:var(--mut);font-size:.84rem;line-height:1.4}
+.rtx{font-size:.98rem;margin:6px 0 10px}
+figure.ill{margin:14px 0;text-align:center}figure.ill svg{width:100%;max-width:680px;height:auto}figure.ill figcaption{font-size:.88rem;color:var(--mut);margin-top:6px}
+.ill .svt{fill:#f5ead8;font:700 13px 'Source Serif 4',serif}.ill .svs{fill:#bfb2a2;font:12px 'Source Serif 4',serif}.ill .svf{fill:#f4bd6c;font:700 13px 'JetBrains Mono',monospace}
+.ill .svl text{fill:#f5ead8;font:700 12px 'Source Serif 4',serif;text-anchor:middle}.ill .svs2 text{fill:#bfb2a2;font:11px 'Source Serif 4',serif;text-anchor:middle}
+.stair .b1{fill:#f4bd6c;opacity:.95}.stair .b2{fill:#f4bd6c;opacity:.8}.stair .b3{fill:#f4bd6c;opacity:.66}.stair .b4{fill:#f4bd6c;opacity:.52}.stair .b5{fill:#f4bd6c;opacity:.4}.stair .b6{fill:#f4bd6c;opacity:.3}
+.ill .be{fill:rgba(156,200,255,.18);stroke:#9cc8ff}.ill .br{fill:rgba(156,200,255,.32);stroke:#9cc8ff}.ill .ba{fill:rgba(244,189,108,.14);stroke:#f4bd6c}.ill .bd{fill:rgba(244,189,108,.26);stroke:#f4bd6c}.ill .bt{fill:rgba(255,255,255,.05);stroke:#8a7f72}
+.ill .brace{stroke:#9cc8ff;stroke-width:2;fill:none}.ill .brace2{stroke:#5fbf8f;stroke-width:6;fill:none}.ill .brace3{stroke:none}
+.ill .axis{stroke:#e9dccb;stroke-width:2}.ill .tk line{stroke:#e9dccb;stroke-width:2}.ill .gok{fill:rgba(95,191,143,.35)}.ill .gko{fill:rgba(229,84,107,.35)}
+table.tw td:first-child{font-weight:700;color:var(--hd)}
 </style></head>
 <body>
 <canvas id="dust" aria-hidden="true"></canvas>
@@ -411,264 +440,254 @@ table.tb.calc td:not(:first-child),table.tb.calc th:not(:first-child){text-align
 </section>
 </div>
 <div class="panel" id="cours">
-<div class="hero sm"><div class="lab">Cours express · 7 chapitres</div><h1>Le cours, réduit à ce qui tombe</h1><p class="lead">Chaque chapitre suit la même logique : <b>ce que la notion mesure</b> → <b>la formule à savoir mot pour mot</b> → <b>comment la lire</b> → <b>où l’examinateur te piège</b>. Les cadres pointillés dorés sont à apprendre au mot près ; le reste se comprend. La fonction score n’est pas au programme de ton évaluation : elle n’y figure pas.</p></div>
+<div class="hero sm"><div class="lab">Cours expliqué · 8 chapitres</div><h1>Comprendre chaque formule pour ne plus avoir à l’apprendre par cœur</h1><p class="lead">Chaque formule est présentée en carte : <b>ce qu’elle mesure</b>, <b>le raisonnement</b> qui la construit, <b>une image</b> pour la retenir, un <b>exemple chiffré</b>, la <b>lecture</b> et la formule « jumelle » avec laquelle on la confond. Code couleur partout : <b class="kS">bleu = donnée du bilan (un stock)</b>, <b class="kF">ambre = donnée du compte de résultat (un flux)</b>. Les sigles sont soulignés en pointillé : survole-les (ou touche-les) pour lire leur sens.</p></div>
 <div class="stabs" id="cnav">
-<button class="stab" data-c="c1" aria-selected="true">1 · SIG<small>lire le compte de résultat</small></button>
-<button class="stab" data-c="c2" aria-selected="false">2 · CAF<small>le cash que l’activité laisse</small></button>
-<button class="stab" data-c="c3" aria-selected="false">3 · Bilan fonctionnel<small>FRNG · BFR · T</small></button>
-<button class="stab" data-c="c4" aria-selected="false">4 · Retraitements<small>là où tout le monde tombe</small></button>
-<button class="stab" data-c="c5" aria-selected="false">5 · Ratios<small>structure · rotation</small></button>
+<button class="stab" data-c="c0" aria-selected="true">0 · Les bases<small>flux, stock, sigles</small></button>
+<button class="stab" data-c="c1" aria-selected="false">1 · SIG<small>lire le compte de résultat</small></button>
+<button class="stab" data-c="c2" aria-selected="false">2 · CAF<small>l’argent que l’activité laisse</small></button>
+<button class="stab" data-c="c3" aria-selected="false">3 · Bilan fonctionnel<small>FRNG · BFR · trésorerie</small></button>
+<button class="stab" data-c="c4" aria-selected="false">4 · Retraitements<small>les 9 des exercices</small></button>
+<button class="stab" data-c="c5" aria-selected="false">5 · Ratios<small>expliqués un par un</small></button>
 <button class="stab" data-c="c6" aria-selected="false">6 · Rentabilité<small>levier · seuil</small></button>
-<button class="stab" data-c="c7" aria-selected="false">7 · Tableau de financement<small>la variation du FRNG</small></button>
+<button class="stab" data-c="c7" aria-selected="false">7 · Tableau de financement<small>le film entre deux bilans</small></button>
+</div>
+
+<!-- ═════════ CHAPITRE 0 · BASES ═════════ -->
+<div class="chap on" data-c="c0">
+<section class="card"><div class="lab">1 · Deux documents, deux natures</div><h2>Le bilan est une photo, le compte de résultat est un film</h2>
+<p>Toute l’analyse financière repose sur une distinction simple, qu’on retrouve ensuite dans <b>chaque ratio</b> :</p>
+<div class="grid g2">
+<div class="mini-card"><h3><b class="kS">Le bilan = des STOCKS</b></h3><p>Il dit <b>ce que l’entreprise possède et ce qu’elle doit à une date précise</b> (le 31/12). Comme une photo : le niveau du compte en banque, la valeur des machines, ce que doivent les clients, ce qu’on doit à la banque. Un stock se mesure <b>à un instant</b>.</p></div>
+<div class="mini-card"><h3><b class="kF">Le compte de résultat = des FLUX</b></h3><p>Il raconte <b>ce qui s’est passé pendant l’année</b> : ce qui a été vendu, acheté, payé en salaires. Comme un film : un flux se mesure <b>sur une durée</b>. Le résultat de l’année vient ensuite s’ajouter au bilan.</p></div>
+</div>
+<figure class="ill"><svg viewBox="0 0 640 250" role="img" aria-label="La baignoire : le niveau d’eau est un stock, le robinet et la bonde sont des flux">
+<defs><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8ff" stop-opacity=".85"/><stop offset="1" stop-color="#2a5fa8" stop-opacity=".9"/></linearGradient></defs>
+<path d="M150 70 h20 v-30 h70 v18" fill="none" stroke="#f0c98a" stroke-width="8" stroke-linecap="round"/>
+<path d="M240 66 q0 30 0 54" stroke="#7fb8ff" stroke-width="7" stroke-dasharray="6 7" fill="none"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M120 110 h300 v80 q0 30 -30 30 h-240 q-30 0 -30 -30z" fill="none" stroke="#e9dccb" stroke-width="4"/>
+<path d="M124 140 h292 v50 q0 26 -26 26 h-240 q-26 0 -26 -26z" fill="url(#wat)"/>
+<path d="M370 222 v22" stroke="#f0c98a" stroke-width="7" stroke-dasharray="5 6"><animate attributeName="stroke-dashoffset" from="0" to="22" dur="1s" repeatCount="indefinite"/></path>
+<text x="250" y="182" text-anchor="middle" class="svt">STOCK = niveau d’eau au 31/12</text><text x="250" y="200" text-anchor="middle" class="svs">→ le bilan</text>
+<text x="262" y="40" class="svf">FLUX entrant (le robinet)</text><text x="262" y="56" class="svs">produits de l’année : ventes…</text>
+<text x="392" y="238" class="svf">FLUX sortant (la bonde)</text><text x="392" y="252" class="svs">charges : achats, salaires…</text>
+<text x="450" y="130" class="svs">Niveau d’hier + entrées − sorties</text><text x="450" y="146" class="svs">= niveau d’aujourd’hui</text>
+</svg><figcaption>La baignoire : le <b class="kS">niveau</b> se lit sur la photo (bilan), le <b class="kF">débit</b> se mesure sur la durée (compte de résultat).</figcaption></figure>
+</section>
+
+<section class="card"><div class="lab">2 · Le tableau flux / stock</div><h2>Ranger chaque poste, ranger chaque ratio</h2>
+<div class="tbw"><table class="tb"><tr><th></th><th><b class="kS">STOCK</b> (bilan)</th><th><b class="kF">FLUX</b> (compte de résultat)</th></tr>
+<tr><td><b>Ce que c’est</b></td><td>Une situation à une date</td><td>Un mouvement pendant une période</td></tr>
+<tr><td><b>Question</b></td><td>« Combien en a-t-on aujourd’hui ? »</td><td>« Combien en est-il passé cette année ? »</td></tr>
+<tr><td><b>Exemples</b></td><td>Immobilisations, stocks de marchandises, créances clients, disponibilités, capitaux propres, emprunts, dettes fournisseurs</td><td>Ventes (CA), achats, salaires, impôts et taxes, dotations, intérêts payés, résultat de l’année</td></tr>
+<tr><td><b>Unité de temps</b></td><td>Au 31/12/N</td><td>Du 01/01 au 31/12/N</td></tr>
+<tr><td><b>Image</b></td><td>La photo · le niveau d’eau</td><td>Le film · le débit du robinet</td></tr>
+</table></div>
+<p>Les ratios se rangent alors en <b>trois familles</b> selon ce qu’ils rapprochent. C’est le classement que demande le TD (cas DAUPHIN) :</p>
+<div class="tbw"><table class="tb"><tr><th>Type</th><th>Ce qu’il mesure</th><th>Famille</th><th>Exemples</th></tr>
+<tr><td><b class="kS">stock</b> / <b class="kS">stock</b></td><td>La <b>structure</b> à une date : comment l’entreprise est financée</td><td>Ratios de structure financière</td><td>Couverture des emplois stables, taux d’endettement</td></tr>
+<tr><td><b class="kF">flux</b> / <b class="kF">flux</b></td><td>L’<b>activité</b> de l’année : comment la richesse se forme et se partage</td><td>Ratios d’activité (ou d’exploitation)</td><td>Taux de marge, taux de VA, poids des frais financiers</td></tr>
+<tr><td><b class="kS">stock</b> / <b class="kF">flux</b></td><td>La <b>vitesse</b> : combien de temps un stock met à se renouveler (en jours ou en années)</td><td>Ratios de rotation (et de remboursement)</td><td>Délais stocks, clients, fournisseurs ; capacité de remboursement</td></tr>
+</table></div>
+<div class="why"><small>Le réflexe qui évite les fautes</small>Un ratio <b class="kS">stock</b> / <b class="kF">flux</b> multiplié par 360 donne des <b>jours</b> ; sans le 360, il donne des <b>années</b>. C’est pour cela que le délai clients (créances / CA × 360) se lit en jours et la capacité de remboursement (dettes / CAF) en années : même construction.</div>
+</section>
+
+<section class="card"><div class="lab">3 · Le lexique</div><h2>Tous les sigles, en clair</h2>
+<div class="lex" id="lexique"></div>
+</section>
 </div>
 
 <!-- ═════════ CHAPITRE 1 · SIG ═════════ -->
-<div class="chap on" data-c="c1">
-<section class="card"><div class="lab">1 · L’idée</div><h2>Le compte de résultat ne dit qu’un chiffre ; les SIG racontent comment on y arrive</h2>
-<p>Le résultat net est la <b>dernière marche</b> d’un escalier. Les soldes intermédiaires de gestion découpent cet escalier marche par marche : à chaque palier, on retire une catégorie de charges, et l’on voit <b>où la richesse se perd</b>. Ils se calculent <b>en cascade</b> : chaque solde sert à calculer le suivant.</p>
-<div class="chain"><span>Ventes</span><i>→</i><span><b>Marge commerciale</b> / <b>Production</b></span><i>→</i><span><b>Valeur ajoutée</b><br><small>− consommations des tiers</small></span><i>→</i><span><b>EBE</b><br><small>− personnel, impôts</small></span><i>→</i><span><b>Résultat d’exploitation</b><br><small>− amortissements</small></span><i>→</i><span><b>RCAI</b><br><small>± financier</small></span><i>→</i><span><b>Résultat net</b><br><small>± exceptionnel − IS − participation</small></span></div>
-<div class="eco"><small>Pont économique</small>La valeur ajoutée, c’est la richesse que l’entreprise <b>crée</b> par rapport à ce qu’elle achète aux autres ; c’est l’équivalent, à l’échelle d’une entreprise, de ce que le PIB mesure pour un pays (somme des valeurs ajoutées). Elle est ensuite <b>partagée</b> : salariés (personnel), État (impôts), prêteurs (intérêts), entreprise elle-même (amortissements, résultat).</div>
+<div class="chap" data-c="c1">
+<section class="card"><div class="lab">L’idée</div><h2>L’escalier des soldes intermédiaires de gestion</h2>
+<p>Le compte de résultat ne donne qu’un chiffre final : le résultat net. Mais une perte peut venir d’un mauvais métier, d’un endettement trop lourd ou d’un accident exceptionnel. Les <b>soldes intermédiaires de gestion</b> (SIG) découpent le chemin du chiffre d’affaires jusqu’au résultat en <b>marches</b> : à chaque marche, on paie une catégorie de partenaires, et l’on voit <b>où la richesse se perd</b>. Ils se calculent en <b>cascade</b> : chaque solde part du précédent.</p>
+<figure class="ill"><svg viewBox="0 0 640 230" role="img" aria-label="Escalier des SIG">
+<g class="stair"><rect x="20" y="30" width="80" height="170" rx="6" class="b1"/><rect x="110" y="70" width="80" height="130" rx="6" class="b2"/><rect x="200" y="105" width="80" height="95" rx="6" class="b3"/><rect x="290" y="130" width="80" height="70" rx="6" class="b4"/><rect x="380" y="148" width="80" height="52" rx="6" class="b5"/><rect x="470" y="162" width="80" height="38" rx="6" class="b6"/></g>
+<g class="svl"><text x="60" y="22">Production + MC</text><text x="150" y="62">VA</text><text x="240" y="97">EBE</text><text x="330" y="122">Résultat d’expl.</text><text x="420" y="140">RCAI</text><text x="510" y="154">Résultat net</text></g>
+<g class="svs2"><text x="150" y="218">− consommations</text><text x="240" y="218">− personnel, impôts</text><text x="330" y="218">− amortissements</text><text x="420" y="218">− intérêts</text><text x="510" y="218">− except., IS</text></g>
+</svg><figcaption>À chaque marche, un partenaire est payé : fournisseurs (consommations), salariés et État (personnel, impôts), usure de l’outil (amortissements), banques (intérêts), État encore (impôt sur les bénéfices).</figcaption></figure>
 </section>
-
-<section class="card"><div class="lab">2 · Les formules</div><h2>Les huit soldes, dans l’ordre</h2>
-<div class="verb">Ventes de marchandises − Coût d’achat des marchandises vendues = Marge commerciale</div>
-<p class="mini">Coût d’achat des marchandises vendues = achats de marchandises (+ frais accessoires − RRR obtenus) <b>± variation de stock de marchandises</b>. Ne concerne que l’activité commerciale (ou mixte).</p>
-<div class="verb">Production vendue + Production stockée (ou − déstockage) + Production immobilisée = Production de l’exercice</div>
-<p class="mini">Ne concerne que l’activité de production. Elle mesure ce qui a été <b>fabriqué</b>, quel que soit son sort (vendu, stocké, gardé pour soi) ; le CA, lui, mesure ce qui a été <b>vendu</b>.</p>
-<div class="verb">Marge commerciale + Production de l’exercice − Consommation de l’exercice en provenance des tiers = Valeur ajoutée</div>
-<p class="mini">Consommations des tiers = achats de matières et approvisionnements ± variation de stock de matières + autres achats et charges externes (comptes 60 sauf 607, 61, 62).</p>
-<div class="verb">Valeur ajoutée + Subvention d’exploitation − Impôts, taxes et versements assimilés − Charges de personnel = Excédent brut d’exploitation</div>
-<div class="verb">EBE + Reprises sur amortissements et provisions + Autres produits − Dotations aux amortissements et provisions − Autres charges = Résultat d’exploitation</div>
-<div class="verb">Résultat d’exploitation + Produits financiers − Charges financières (± quotes-parts sur opérations faites en commun) = Résultat courant avant impôts</div>
-<div class="verb">Produits exceptionnels − Charges exceptionnelles = Résultat exceptionnel</div>
-<div class="verb">RCAI + Résultat exceptionnel − Participation des salariés − Impôt sur les bénéfices = Résultat de l’exercice</div>
-<div class="formula">VA (méthode additive) = Résultat + Impôts et taxes (63) + Charges de personnel (64) + Charges financières (66) + DAP (68) (± 65, 67, 69)</div>
-<p class="mini">La méthode additive sert de <b>contrôle</b> : on doit retrouver la même VA que par la soustraction.</p>
+<section class="card"><div class="lab">Les formules, marche par marche</div>
+<div class="fslot" data-f="mc"></div><div class="fslot" data-f="txmarge"></div><div class="fslot" data-f="txmarque"></div><div class="fslot" data-f="prod"></div><div class="fslot" data-f="va"></div><div class="fslot" data-f="ebe"></div><div class="fslot" data-f="re"></div><div class="fslot" data-f="rcai"></div><div class="fslot" data-f="rex"></div><div class="fslot" data-f="rn"></div><div class="fslot" data-f="vaadd"></div>
 </section>
-
-<section class="card"><div class="lab">3 · Ce que chaque solde dit</div><h2>Une question par solde</h2>
-<div class="tbw"><table class="tb"><tr><th>Solde</th><th>La question à laquelle il répond</th><th>Ce que tu écris</th></tr>
-<tr><td><b>Marge commerciale</b></td><td>L’entreprise revend-elle assez cher ce qu’elle achète ?</td><td>« La MC couvre le coût d’achat des marchandises vendues ; son taux passe de x à y % »</td></tr>
-<tr><td><b>Production</b></td><td>Quel est le niveau d’activité de fabrication ?</td><td>Comparer avec le CA : une production stockée forte signale des invendus.</td></tr>
-<tr><td><b>Valeur ajoutée</b></td><td>Quelle richesse l’entreprise crée-t-elle ? Quel est son poids économique ?</td><td>Taux de VA = VA / CA (ou / production). Il baisse si les consommations des tiers progressent plus vite que l’activité.</td></tr>
-<tr><td><b>EBE</b></td><td>L’exploitation, avant toute politique d’investissement, de financement et fiscale, est-elle rentable ?</td><td>C’est la <b>ressource de trésorerie potentielle</b> de l’exploitation. Négatif = insuffisance brute d’exploitation (IBE) : l’activité ne paie même pas son personnel.</td></tr>
-<tr><td><b>Résultat d’exploitation</b></td><td>Performance industrielle et commerciale, amortissements compris, <b>indépendamment de la politique financière</b>.</td><td>L’écart EBE → RE montre le poids des amortissements (donc des investissements).</td></tr>
-<tr><td><b>RCAI</b></td><td>Résultat des opérations normales et habituelles, financement compris.</td><td>L’écart RE → RCAI mesure le coût de l’endettement.</td></tr>
-<tr><td><b>Résultat exceptionnel</b></td><td>Qu’est-ce qui ne se reproduira pas ?</td><td>À neutraliser mentalement pour juger la tendance.</td></tr>
-<tr><td><b>Résultat net</b></td><td>Ce qui revient aux associés.</td><td>Souvent le seul chiffre connu des tiers ; trompeur s’il est gonflé par l’exceptionnel.</td></tr>
-</table></div>
-<div class="grid g2">
-<div class="mini-card"><h3>Taux de marge</h3><div class="verb">Taux de marge = Marge commerciale × 100 / Coût d’achat des marchandises vendues</div></div>
-<div class="mini-card"><h3>Taux de marque</h3><div class="verb">Taux de marque = Marge commerciale × 100 / CA</div></div>
-</div>
-<div class="vig"><small>Piège n°1 du chapitre</small>Le taux de <b>marge</b> se calcule sur le <b>coût d’achat</b>, le taux de <b>marque</b> sur le <b>prix de vente</b> (CA). Moyen mnémotechnique : <b>marQue</b> comme « ce que le client paie » est sur l’étiquette ; le taux de marge est toujours plus élevé que le taux de marque.</div>
-</section>
-
-<section class="card"><div class="lab">4 · Présentation 2025</div><h2>La réforme qui déplace trois lignes</h2>
-<p>Depuis la présentation OEC 2025 (celle de ta prof, cf. « Tableau des SIG Version 2025 » du cas Courrier), trois éléments <b>remontent dans l’exploitation</b> :</p>
-<ul><li><b>757</b> produits de cession d’immobilisations incorporelles et corporelles (PCI) et <b>657</b> leur valeur comptable (VCI) → dans le <b>résultat d’exploitation</b> ;</li><li><b>747</b> quote-part des subventions d’investissement virée au résultat → dans le <b>résultat d’exploitation</b>.</li></ul>
-<p>Les cessions d’immobilisations <b>financières</b> (7671/7672 et 6671/6672) restent dans le financier.</p>
-<div class="vig"><small>Piège</small>Dans un compte de résultat d’ancien format (comme celui de <b>Vinpai</b>), les cessions sont encore dans l’<b>exceptionnel</b> (« produits / charges exceptionnels sur opérations en capital »). Peu importe la ligne : en CAF, on les <b>neutralise</b> toujours (− PCI, + VCI).</div>
-</section>
-
-<section class="card"><div class="lab">5 · Retraitements Centrale des bilans (CDB)</div><h2>Rendre deux entreprises comparables</h2>
-<p>Deux entreprises identiques, l’une propriétaire de ses machines, l’autre en crédit-bail, n’ont pas la même VA en PCG : le loyer de crédit-bail est une consommation externe, alors que l’amortissement ne l’est pas. La Banque de France corrige cette distorsion. Résumé (détail au chapitre 4) :</p>
-<div class="tbw"><table class="tb"><tr><th>Retraitement</th><th>Ce qu’on fait</th><th>Effet</th></tr>
-<tr><td><b>Personnel extérieur</b> (intérim)</td><td>Retiré des charges externes, ajouté aux charges de personnel</td><td>VA ↑ ; EBE <b>inchangé</b></td></tr>
-<tr><td><b>Crédit-bail</b></td><td>Loyer retiré des charges externes → <b>dotation</b> (valeur d’origine / durée) + <b>intérêts</b> (loyer − dotation)</td><td>VA ↑ et EBE ↑ du loyer ; RE ↑ des intérêts ; RCAI <b>inchangé</b></td></tr>
-<tr><td><b>Subvention d’exploitation</b> (compensation de prix)</td><td>Traitée comme un complément de CA, ajoutée avant la VA</td><td>VA ↑ ; EBE inchangé</td></tr>
-<tr><td><b>Sous-traitance de fabrication</b> (611)</td><td>Retirée de la production → production propre</td><td>Production ↓ ; VA inchangée</td></tr>
-</table></div>
-<div class="why"><small>La logique à dire</small>On traite l’entreprise en crédit-bail <b>comme si elle avait acheté le bien en s’endettant</b> : elle aurait alors supporté un amortissement (pas une consommation externe) et des intérêts (pas une consommation externe non plus).</div>
-<p class="mini">Exemple du cours (SEBIE) : bien de 25 000 sur 5 ans, loyer 7 000 → dotation 5 000, intérêts 2 000. Dans le corrigé Courrier, faute de valeur d’origine exploitable, ta prof découpe le loyer en <b>80 % dotation / 20 % intérêts</b> (2 330 → 1 864 + 466) : c’est une convention d’énoncé, à n’utiliser que si rien d’autre n’est donné.</p>
+<section class="card"><div class="lab">Les jumelles du chapitre</div><div class="tbw"><table class="tb tw"><tr><th>On confond…</th><th>…et pourtant</th><th>Le truc</th></tr>
+<tr><td>Taux de marge / taux de marque</td><td>Même marge ; base = coût d’achat / base = prix de vente</td><td>Ma<b>R</b>ge → p<b>R</b>ix d’achat ; mar<b>Q</b>ue → étiQuette</td></tr>
+<tr><td>Marge commerciale / production</td><td>Revendre tel quel / fabriquer</td><td>Le bouquiniste / le boulanger</td></tr>
+<tr><td>VA / EBE</td><td>La VA est le gâteau ; l’EBE, ce qui reste après avoir servi salariés et État</td><td>EBE = VA − personnel − impôts (+ subventions)</td></tr>
+<tr><td>EBE / résultat d’exploitation</td><td>Avant / après les amortissements</td><td>« B » de brut : avant l’usure</td></tr>
+</table></div></section>
+<section class="card"><div class="lab">Présentation 2025 et ancien format</div>
+<p>Dans la présentation 2025 (celle de ta prof : « Tableau des SIG Version 2025 » dans Courrier), les <b>cessions d’immobilisations</b> (757 / 657) et la <b>quote-part des subventions d’investissement</b> (747) remontent dans le <b>résultat d’exploitation</b>. Dans un compte de résultat d’ancien format, comme celui de <b>Vinpai</b>, les cessions sont encore dans l’<b>exceptionnel</b> (« opérations en capital »). Peu importe la ligne : dans la CAF, on les neutralise toujours.</p>
 </section>
 </div>
 
 <!-- ═════════ CHAPITRE 2 · CAF ═════════ -->
 <div class="chap" data-c="c2">
-<section class="card"><div class="lab">1 · L’idée</div><h2>Le résultat est une opinion, la CAF est un fait (presque)</h2>
-<p>Le résultat contient des charges qui ne sortent jamais de la caisse : les <b>dotations</b> (on « constate » l’usure d’une machine, on ne paie personne). La CAF retire ces écritures <b>calculées</b> pour retrouver <b>le surplus monétaire potentiel</b> que l’activité de l’exercice laisse à l’entreprise pour se financer : investir, rembourser ses emprunts, verser des dividendes.</p>
-<div class="chain"><span>Résultat net</span><i>→</i><span>+ charges calculées (dotations)</span><i>→</i><span>− produits calculés (reprises)</span><i>→</i><span>neutraliser les cessions</span><i>→</i><span><b>CAF</b></span></div>
-<div class="why"><small>« Potentiel » : le mot que l’examinateur attend</small>La CAF n’est pas la trésorerie : un produit encaissable n’est pas forcément encaissé (le client peut ne pas avoir payé). C’est une <b>ressource interne potentielle</b>.</div>
+<section class="card"><div class="lab">L’idée</div><h2>Le résultat contient de l’argent qui n’a jamais bougé</h2>
+<p>Imagine que tu possèdes une voiture de 10 000 € qui s’use sur 5 ans. Chaque année, la comptabilité enregistre 2 000 € de « charge » d’usure : c’est la <b>dotation aux amortissements</b>. Ton résultat baisse de 2 000 €… mais tu n’as rien payé cette année-là : l’argent est resté sur ton compte. Ces écritures sans mouvement d’argent s’appellent des <b>charges calculées</b> (dotations) et des <b>produits calculés</b> (reprises).</p>
+<p>La <b>capacité d’autofinancement</b> (CAF) corrige le résultat de ces écritures pour retrouver <b>l’argent que l’activité de l’année a réellement laissé à l’entreprise</b>, celui qui lui permet de se financer elle-même : investir, rembourser ses emprunts, verser des dividendes.</p>
+<div class="chain"><span>Résultat net</span><i>→</i><span>+ dotations<br><small>charges sans sortie d’argent</small></span><i>→</i><span>− reprises<br><small>produits sans entrée d’argent</small></span><i>→</i><span>neutraliser les cessions<br><small>c’est de l’investissement</small></span><i>→</i><span>− quote-part de subvention<br><small>l’argent est arrivé avant</small></span><i>→</i><span><b>CAF</b></span></div>
+<div class="why"><small>Le test de contrôle</small>Devant chaque ligne du compte de résultat, demande-toi : <b>« de l’argent est-il entré ou sorti ? »</b> Si non, elle sort de la CAF. Les dotations et reprises se trouvent à <b>trois étages</b> : exploitation, financier, exceptionnel. Les trois comptent.</div>
 </section>
-
-<section class="card"><div class="lab">2 · Méthode additive (à partir du résultat) — la plus rapide</div>
-<div class="verb">CAF = Résultat net + Dotations aux amortissements et provisions (68) − Reprises sur amortissements et provisions (78) + Valeur comptable des éléments d’actif cédés (657 / 675) − Produits de cession des éléments d’actif (757 / 775) − Quote-part des subventions d’investissement virée au résultat (747 / 777)</div>
-<ol class="steps"><li>Pars du <b>résultat net</b> (avec son signe).</li><li>Ajoute <b>toutes</b> les dotations : exploitation, financières, exceptionnelles.</li><li>Retire <b>toutes</b> les reprises : exploitation, financières, exceptionnelles.</li><li>+ VCEAC, − PCEA (ou, si l’on te donne la plus-value : − plus-value).</li><li>− quote-part de subvention d’investissement.</li></ol>
-<div class="vig"><small>Les trois oublis classiques</small>① les dotations et reprises <b>financières</b> et <b>exceptionnelles</b> (on ne pense qu’à l’exploitation) ; ② la quote-part de subvention ; ③ dans un retraitement CDB, la <b>dotation du crédit-bail</b> à ajouter (corrigé Courrier : « + DAP crédit-bail 1 864 »).</div>
-</section>
-
-<section class="card"><div class="lab">3 · Méthode soustractive (à partir de l’EBE) — la vérification</div>
-<div class="verb">CAF = EBE + autres produits d’exploitation (75 sauf 755/757) − autres charges d’exploitation (65 sauf 655/657) ± quotes-parts sur opérations en commun + produits financiers encaissables − charges financières décaissables + produits exceptionnels encaissables − charges exceptionnelles décaissables − participation des salariés − impôt sur les bénéfices</div>
-<p>Ici on part de la richesse brute et l’on retire les « droits des tiers » (prêteurs, État, salariés) : on ne garde que les lignes <b>monétaires</b>. Les deux méthodes donnent <b>le même chiffre</b> ; si ce n’est pas le cas, tu as oublié une ligne.</p>
-</section>
-
-<section class="card"><div class="lab">4 · Lire la CAF</div><h2>Ce qu’il faut écrire</h2>
-<div class="grid g2">
-<div class="mini-card"><h3>En général</h3><p>« La CAF représente la ressource interne potentielle dégagée par l’activité de l’exercice, disponible pour financer les investissements, rembourser les emprunts et rémunérer les associés. »</p></div>
-<div class="mini-card"><h3>Si elle est négative</h3><p>On parle d’<b>insuffisance d’autofinancement</b> : l’activité <b>consomme</b> des ressources au lieu d’en produire. L’entreprise ne peut ni rembourser ni investir par elle-même ; elle dépend d’apports extérieurs (augmentation de capital, emprunts).</p></div>
+<section class="card"><div class="lab">Les formules</div><div class="fslot" data-f="cafadd"></div><div class="fslot" data-f="cafsous"></div><div class="fslot" data-f="autof"></div></section>
+<section class="card"><div class="lab">Les trois oublis classiques, expliqués</div>
+<div class="grid g3">
+<div class="mini-card"><h3>① Les trois étages</h3><p>Vinpai 2023 : dotations d’exploitation 571 863, <b>financières 105 299</b>, <b>exceptionnelles 163 561</b> ; reprises 195 474, <b>5 489</b>, <b>19 000</b>. Ne regarder que l’exploitation fausse la CAF de 244 371.</p></div>
+<div class="mini-card"><h3>② La quote-part de subvention</h3><p>Une subvention de 30 000 pour une machine amortie sur 5 ans : l’argent arrive une fois ; ensuite, chaque année, 6 000 passent en produit sans aucun encaissement. Reflet de la dotation : on l’ajoute, donc on retire la quote-part.</p></div>
+<div class="mini-card"><h3>③ Le crédit-bail retraité</h3><p>Si l’on fait « comme si » l’entreprise avait acheté le bien, une partie du loyer devient une <b>dotation</b> : comme toute dotation, on l’ajoute. Courrier : + 1 864. Uniquement si le retraitement est demandé.</p></div>
 </div>
-<div class="formula">Autofinancement = CAF − dividendes distribués · Taux de CAF = CAF / CA · Capacité de remboursement = Dettes financières MLT / CAF (en années)</div>
-<div class="vig"><small>Piège du signe de l’IS</small>Un « impôt sur les bénéfices » <b>négatif</b> (Vinpai : −137 305) est un <b>produit</b> (souvent un crédit d’impôt recherche). Dans la méthode additive, il est déjà dans le résultat : ne le touche pas. Dans la soustractive, « − IS » devient « + 137 305 ».</div>
+</section>
+<section class="card"><div class="lab">Ce que tu écris</div>
+<div class="grid g2"><div class="mini-card"><h3>Définition générale</h3><p>« La CAF représente la ressource interne potentielle dégagée par l’activité de l’exercice, disponible pour financer les investissements, rembourser les emprunts et rémunérer les associés. »</p></div>
+<div class="mini-card"><h3>Si elle est négative</h3><p>« Il s’agit d’une insuffisance d’autofinancement : l’activité consomme des ressources au lieu d’en produire ; l’entreprise ne peut ni investir ni rembourser par elle-même et dépend d’apports extérieurs. »</p></div></div>
 </section>
 </div>
 
 <!-- ═════════ CHAPITRE 3 · BILAN FONCTIONNEL ═════════ -->
 <div class="chap" data-c="c3">
-<section class="card"><div class="lab">1 · L’idée</div><h2>Trier le bilan par cycles, pas par propriétaire</h2>
-<p>Le bilan comptable est un inventaire juridique. Le bilan fonctionnel le reclasse selon <b>trois cycles</b> : investissement (long terme), financement (long terme), exploitation (court terme). La question devient : <b>les emplois durables sont-ils financés par des ressources durables, et que reste-t-il pour l’exploitation ?</b></p>
-<div class="tbw"><table class="tb"><tr><th>Emplois (actif)</th><th>Ressources (passif)</th></tr>
-<tr><td><b>Emplois stables</b> : immobilisations en <b>valeurs brutes</b> (+ crédit-bail en valeur d’origine)</td><td><b>Ressources stables</b> : capitaux propres + <b>amortissements et dépréciations</b> + provisions pour risques et charges (non justifiées) + dettes financières (hors concours bancaires)</td></tr>
-<tr><td><b>Actif circulant d’exploitation</b> (brut) : stocks, avances versées, créances clients, <b>+ EENE</b>, charges constatées d’avance</td><td><b>Dettes d’exploitation</b> : fournisseurs, dettes fiscales et sociales, avances reçues, produits constatés d’avance</td></tr>
-<tr><td><b>Actif circulant hors exploitation</b> : créances diverses, créances sur immobilisations, acomptes d’IS</td><td><b>Dettes hors exploitation</b> : dettes sur immobilisations, dette d’IS, intérêts courus</td></tr>
-<tr><td><b>Trésorerie active</b> : disponibilités, VMP</td><td><b>Trésorerie passive</b> : concours bancaires courants, soldes créditeurs, <b>EENE</b></td></tr>
+<section class="card"><div class="lab">L’idée</div><h2>Ranger le bilan par durée : ce qui reste longtemps, ce qui tourne vite</h2>
+<p>Le bilan comptable classe les postes par nature juridique. Le <b>bilan fonctionnel</b> les reclasse selon leur <b>fonction</b> et leur <b>durée</b>, en trois étages :</p>
+<ul><li><b>En haut, le long terme</b> : les <b>emplois stables</b> (immobilisations : ce qui sert plusieurs années) face aux <b>ressources stables</b> (capitaux propres, emprunts à long terme, amortissements : l’argent qui reste longtemps).</li><li><b>Au milieu, l’exploitation</b> : l’<b>actif circulant</b> (stocks, créances clients : de l’argent en attente) face aux <b>dettes circulantes</b> (fournisseurs, dettes fiscales et sociales : de l’argent qu’on doit bientôt).</li><li><b>En bas, la trésorerie</b> : les disponibilités face aux concours bancaires (découvert).</li></ul>
+<figure class="ill"><svg viewBox="0 0 640 300" role="img" aria-label="Bilan fonctionnel en trois étages">
+<g><rect x="40" y="20" width="200" height="120" rx="8" class="be"/><text x="140" y="75" class="svt" text-anchor="middle">Emplois stables</text><text x="140" y="94" class="svs" text-anchor="middle">immobilisations (brut)</text>
+<rect x="260" y="20" width="200" height="160" rx="8" class="br"/><text x="360" y="85" class="svt" text-anchor="middle">Ressources stables</text><text x="360" y="104" class="svs" text-anchor="middle">CP, amortissements, emprunts</text>
+<rect x="40" y="150" width="200" height="100" rx="8" class="ba"/><text x="140" y="195" class="svt" text-anchor="middle">Actif circulant</text><text x="140" y="213" class="svs" text-anchor="middle">stocks, clients (+ EENE)</text>
+<rect x="260" y="190" width="200" height="60" rx="8" class="bd"/><text x="360" y="218" class="svt" text-anchor="middle">Dettes circulantes</text><text x="360" y="236" class="svs" text-anchor="middle">fournisseurs, fiscales, sociales</text>
+<rect x="40" y="260" width="200" height="30" rx="8" class="bt"/><text x="140" y="280" class="svs" text-anchor="middle">Trésorerie active</text>
+<rect x="260" y="260" width="200" height="30" rx="8" class="bt"/><text x="360" y="280" class="svs" text-anchor="middle">Trésorerie passive (CBC + EENE)</text>
+<path d="M470 20 v160" class="brace"/><path d="M470 140 v40" class="brace2"/><text x="480" y="165" class="svf">FRNG</text><text x="480" y="181" class="svs">ressources stables</text><text x="480" y="195" class="svs">qui dépassent</text>
+<path d="M30 150 v100" class="brace3"/><text x="20" y="300" class="svs"> </text>
+<text x="480" y="228" class="svf">BFR</text><text x="480" y="244" class="svs">actif circulant</text><text x="480" y="258" class="svs">− dettes circulantes</text></g>
+</svg><figcaption>Le FRNG, c’est le morceau des ressources stables qui « déborde » sous les emplois stables et descend financer l’exploitation. Le BFR, c’est la partie de l’actif circulant que les dettes circulantes ne couvrent pas.</figcaption></figure>
+</section>
+<section class="card"><div class="lab">Pourquoi des valeurs brutes ?</div>
+<p>Au bilan comptable, une machine achetée 100 et amortie de 40 apparaît pour 60. Mais l’entreprise a bien dû <b>financer 100</b>. Les 40 d’amortissement ne sont pas une perte d’argent : ce sont des charges qui n’ont pas été décaissées, donc de l’argent <b>mis de côté</b> par l’entreprise. Au bilan fonctionnel, on remet donc la machine à 100 à l’actif, et on place les 40 au passif, dans les <b>ressources stables</b>. Conséquence utile : reconstituer les valeurs brutes <b>ne change pas le FRNG</b> (+ 40 de chaque côté).</p>
+</section>
+<section class="card"><div class="lab">Le cycle d’exploitation : d’où vient le BFR</div>
+<figure class="ill"><svg viewBox="0 0 640 170" role="img" aria-label="Décalage entre décaissement et encaissement">
+<line x1="40" y1="70" x2="610" y2="70" class="axis"/>
+<g class="tk"><line x1="60" y1="62" x2="60" y2="78"/><line x1="230" y1="62" x2="230" y2="78"/><line x1="330" y1="62" x2="330" y2="78"/><line x1="560" y1="62" x2="560" y2="78"/></g>
+<text x="60" y="52" class="svs" text-anchor="middle">J0 · achat des roses</text><text x="230" y="52" class="svs" text-anchor="middle">J30 · fournisseur payé</text><text x="330" y="52" class="svs" text-anchor="middle">J40 · vente</text><text x="560" y="52" class="svs" text-anchor="middle">J90 · client paie</text>
+<rect x="60" y="88" width="170" height="18" rx="4" class="gok"/><text x="145" y="101" class="svs" text-anchor="middle">le fournisseur fait crédit</text>
+<rect x="230" y="114" width="330" height="22" rx="4" class="gko"/><text x="395" y="129" class="svt" text-anchor="middle">60 jours où l’entreprise a payé sans être payée = BFR</text>
+<text x="60" y="160" class="svs">Stock (J0 → J40) + crédit client (J40 → J90) − crédit fournisseur (J0 → J30)</text>
+</svg><figcaption>Le BFR n’est pas une perte : c’est de l’argent « en transit », avancé en permanence. Plus l’activité grandit, plus il grandit.</figcaption></figure>
+</section>
+<section class="card"><div class="lab">Les formules</div><div class="fslot" data-f="frng"></div><div class="fslot" data-f="bfre"></div><div class="fslot" data-f="bfrhe"></div><div class="fslot" data-f="bfr"></div><div class="fslot" data-f="tn"></div></section>
+<section class="card"><div class="lab">Lire les configurations</div>
+<div class="tbw"><table class="tb"><tr><th>FRNG</th><th>BFR</th><th>T</th><th>Ce que tu écris</th></tr>
+<tr><td>+</td><td>+ mais &lt; FRNG</td><td>+</td><td>Équilibre : le long terme finance les investissements <b>et</b> le besoin d’exploitation ; il reste un excédent de trésorerie.</td></tr>
+<tr><td>+</td><td>+ et &gt; FRNG</td><td>−</td><td>Le fonds de roulement ne suffit pas : la banque finance le reste à court terme (concours bancaires, escompte) : dépendance, coût, risque. <b>Cas Vinpai.</b></td></tr>
+<tr><td>+</td><td>−</td><td>+</td><td>L’exploitation dégage de l’argent : trésorerie abondante (grande distribution).</td></tr>
+<tr><td>−</td><td>−</td><td>+</td><td>Des immobilisations financées par l’exploitation : viable si le BFR négatif est <b>structurel</b>. <b>Cas Courrier, MINI STEF.</b></td></tr>
+<tr><td>−</td><td>+</td><td>−</td><td>Déséquilibre grave : il faut renforcer les ressources stables.</td></tr>
 </table></div>
-<div class="why"><small>Pourquoi des valeurs brutes ?</small>L’amortissement n’est pas une perte de financement : c’est une ressource que l’entreprise a <b>mise de côté</b> (une charge qui n’a pas été décaissée). On remet donc l’actif à son coût d’origine, et on place les amortissements cumulés <b>au passif, dans les ressources stables</b>. Conséquence que tu peux écrire : reconstituer les valeurs brutes <b>ne change pas le FRNG</b> (même montant ajouté des deux côtés).</div>
+<div class="eco"><small>Le paradoxe à savoir raconter</small>Une entreprise <b>rentable</b> peut faire faillite : la faillite vient d’un manque de <b>liquidités</b> (cessation des paiements), pas d’un manque de bénéfice. En forte croissance, stocks et créances clients grossissent avec le chiffre d’affaires : le BFR absorbe la trésorerie plus vite que l’activité n’en génère (cas YAMAHO : CA × 2, BFR × 2).</div>
+<p class="mini">Dans le corrigé Courrier, le BFRE exclut les autres créances, les dettes sur immobilisations et les autres dettes (hors exploitation). Si seul le BFR global est demandé (Vinpai), inutile de séparer.</p>
 </section>
-
-<section class="card"><div class="lab">2 · Les trois grandeurs</div>
-<div class="verb">FRNG = Ressources stables − Emplois stables</div>
-<div class="verb">BFRE = Actifs circulants d’exploitation − Dettes d’exploitation · BFRHE = Créances diverses − Dettes diverses · BFR = BFRE + BFRHE</div>
-<div class="verb">Trésorerie nette = Trésorerie active − Trésorerie passive</div>
-<div class="verb">FRNG − BFR = T</div>
-<div class="elev"><div class="col"><div class="fl">FRNG<small>ce que le long terme laisse</small></div></div><div class="mid">−<small>moins</small></div><div class="col"><div class="fl">BFR<small>ce que l’exploitation immobilise</small></div></div></div>
-<p>Retiens l’image du <b>réservoir</b> : le FRNG remplit, le BFR pompe, la trésorerie est ce qui reste au fond. Calcule toujours T <b>des deux façons</b> (FRNG − BFR, puis TA − TP) : si les deux chiffres diffèrent, ton classement est faux.</p>
-</section>
-
-<section class="card"><div class="lab">3 · Lire les configurations</div>
-<div class="tbw"><table class="tb"><tr><th>FRNG</th><th>BFR</th><th>T</th><th>Lecture</th></tr>
-<tr><td>+</td><td>+ mais &lt; FRNG</td><td>+</td><td>Situation équilibrée : le long terme finance l’investissement <b>et</b> le besoin d’exploitation ; excédent de trésorerie (à placer si durable).</td></tr>
-<tr><td>+</td><td>+ et &gt; FRNG</td><td>−</td><td>Le FRNG ne couvre pas tout le BFR : la banque finance le reste à court terme. <b>Dépendance aux concours bancaires</b>, risque si la banque coupe.</td></tr>
-<tr><td>+</td><td>−</td><td>+</td><td>L’exploitation <b>dégage</b> des ressources (EFR) : trésorerie abondante (grande distribution, presse payée d’avance).</td></tr>
-<tr><td>−</td><td>−</td><td>+ ou −</td><td>Une partie des immobilisations est financée par l’exploitation (cas Courrier). Viable seulement si le BFR négatif est <b>structurel</b>.</td></tr>
-<tr><td>−</td><td>+</td><td>−</td><td>Déséquilibre grave : des immobilisations financées à court terme. Il faut renforcer les ressources stables.</td></tr>
-</table></div>
-<div class="eco"><small>Le paradoxe à savoir raconter</small>Une entreprise <b>rentable</b> peut faire faillite : la faillite ne vient pas d’un manque de bénéfice mais d’un manque de <b>liquidités</b> (cessation des paiements). En forte croissance, stocks et créances clients grossissent avec le CA : le BFR augmente plus vite que la trésorerie générée. Plus on vend, plus on « avance » d’argent. C’est le cas YAMAHO du support (CA ×2 → BFR ×2).</div>
-<h3>Réduire le BFR : les leviers</h3>
-<ul><li><b>Stocks</b> : flux tendus, meilleure gestion des approvisionnements ;</li><li><b>Clients</b> : raccourcir les délais, escompte, affacturage, acomptes à la commande ;</li><li><b>Fournisseurs</b> : négocier des délais plus longs (dans la limite légale) ;</li><li>l’ensemble se lit dans les <b>ratios de rotation</b> (chapitre 5).</li></ul>
-</section>
+<section class="card"><div class="lab">Les jumelles du chapitre</div><div class="tbw"><table class="tb tw"><tr><th>On confond…</th><th>…et pourtant</th><th>Le truc</th></tr>
+<tr><td>FRNG / BFR</td><td>Le FRNG est une <b>ressource</b> (le long terme apporte) ; le BFR est un <b>besoin</b> (l’exploitation consomme)</td><td>Robinet / pompe</td></tr>
+<tr><td>BFR / trésorerie</td><td>T = FRNG − BFR : la trésorerie est ce qui reste</td><td>L’eau au fond du réservoir</td></tr>
+<tr><td>Trésorerie active / passive</td><td>Disponibilités (+ VMP) / concours bancaires + EENE</td><td>Ce que j’ai en poche / ce que la banque m’avance au jour le jour</td></tr>
+</table></div></section>
 </div>
 
 <!-- ═════════ CHAPITRE 4 · RETRAITEMENTS ═════════ -->
 <div class="chap" data-c="c4">
-<section class="card err-card"><div class="lab">Le chapitre qui rapporte le plus de points</div><h2>Un retraitement = une phrase de l’énoncé que tu as transformée</h2>
-<p>Les retraitements ne s’apprennent pas comme une liste : chacun répond à une <b>phrase de l’énoncé</b>. La méthode infaillible : avant tout calcul, <b>surligne chaque information complémentaire</b> et demande-toi : « où va ce montant dans le bilan fonctionnel, et touche-t-il les SIG ou la CAF ? ». Tant qu’une information de l’annexe n’a pas servi, tu as oublié un retraitement.</p>
-<div class="chain"><span>Lire l’annexe « informations complémentaires »</span><i>→</i><span>repérer le mot-clé</span><i>→</i><span>appliquer la fiche</span><i>→</i><span>vérifier que tout est utilisé</span><i>→</i><span>TA − TP = FRNG − BFR ?</span></div>
+<section class="card err-card"><div class="lab">Pourquoi retraiter ?</div><h2>Seulement les 9 retraitements des exercices</h2>
+<p>Le bilan comptable obéit à des règles juridiques ; l’analyste veut voir la <b>réalité économique</b>. Retraiter, c’est déplacer un montant pour le mettre là où il se trouve économiquement : un découvert caché dans les emprunts, une créance « vendue » à la banque qui n’a pas vraiment disparu, une machine louée qui sert comme une machine achetée.</p>
+<p>Ce chapitre ne garde <b>que les retraitements qui apparaissent dans Vinpai, MINI STEF et Courrier</b>. Chacun répond à une <b>phrase de l’énoncé</b> : repère la phrase, applique la fiche.</p>
+<div class="tbw"><table class="tb"><tr><th>Retraitement</th><th>Vinpai</th><th>MINI STEF</th><th>Courrier</th></tr>
+<tr><td>Valeurs brutes (amortissements et dépréciations cumulés)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Concours bancaires courants</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Effets escomptés non échus</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Crédit-bail</td><td></td><td>non retraité (consigne)</td><td>✓</td></tr>
+<tr><td>Provisions pour charges injustifiées</td><td></td><td>✓</td><td></td></tr>
+<tr><td>Comptes courants d’associés</td><td></td><td></td><td>✓</td></tr>
+<tr><td>Provisions réglementées</td><td></td><td></td><td>✓</td></tr>
+<tr><td>Charges et produits constatés d’avance</td><td></td><td></td><td>✓</td></tr>
+<tr><td>Personnel intérimaire</td><td></td><td></td><td>✓</td></tr>
+</table></div>
 </section>
-
-<section class="card"><div class="lab">La checklist anti-oubli (8 questions, 2 minutes)</div>
+<section class="card"><div class="lab">La checklist anti-oubli (avant tout calcul)</div>
 <ol class="reflex">
-<li><b>Ai-je les valeurs brutes ?</b> Sinon, l’énoncé donne-t-il les amortissements cumulés (Vinpai 2022, Ministef N-1) ? → actif brut, amortissements en ressources stables.</li>
-<li><b>Y a-t-il des concours bancaires courants cachés</b> dans les emprunts (« dont concours bancaires courants ») ? → sortir des dettes financières, mettre en trésorerie passive.</li>
-<li><b>Des effets escomptés non échus ?</b> → + créances clients <b>et</b> + trésorerie passive.</li>
-<li><b>Un crédit-bail ?</b> → bilan (immobilisation + amortissements + dette) <b>et</b> SIG/CAF (loyer découpé).</li>
-<li><b>Les provisions pour risques et charges</b> sont-elles justifiées ou non ? Et les dépréciations d’actif circulant ?</li>
-<li><b>Des comptes courants d’associés</b> (« emprunts et dettes financières divers ») ? stables ?</li>
-<li><b>Du personnel extérieur / intérimaire ?</b> → SIG CDB.</li>
-<li><b>Exploitation ou hors exploitation ?</b> charges et produits constatés d’avance, autres créances, autres dettes, dettes fiscales (IS), dettes sur immobilisations, VMP.</li>
+<li><b>Valeurs brutes ?</b> Si le bilan est en net, l’énoncé donne les amortissements cumulés (Vinpai 2022, MINI STEF N-1).</li>
+<li><b>« Dont concours bancaires courants » ?</b> Le renvoi en petit sous les emprunts.</li>
+<li><b>Effets escomptés non échus ?</b> Dans l’annexe.</li>
+<li><b>Crédit-bail ?</b> Bilan <b>et</b> SIG / CAF (sauf consigne contraire).</li>
+<li><b>Provisions, comptes courants, constatés d’avance, intérim ?</b> Lire les « informations complémentaires » ligne à ligne.</li>
 </ol>
+<p class="mini">Règle d’or : tant qu’une ligne des informations complémentaires n’a pas servi, tu as oublié un retraitement. Et la vérification finale : <b>trésorerie active − trésorerie passive = FRNG − BFR</b>.</p>
 </section>
-
-<section class="card"><div class="lab">Les fiches de retraitement</div><p class="lead">Mot-clé de l’énoncé → traitement dans le bilan fonctionnel → effet sur les SIG / la CAF → effet sur les ratios.</p>
-<div id="rtFiches"></div>
-</section>
-
-<section class="card"><div class="lab">Ce que les corrigés de ta prof montrent</div>
-<ul>
-<li><b>MINI STEF</b> : actif immobilisé N-1 = net 299,8 + amortissements cumulés 139 = 438,8 ; clients = net 820,8 + dépréciation 1,6 ; les amortissements et dépréciations (139 + 1,6 = 140,6) vont en ressources stables ; « dettes LT = dettes bancaires − CBC » ; provisions pour risques et charges dans les ressources stables (énoncé : « provisions pour charges injustifiées »).</li>
-<li><b>Courrier de l’Ain</b> : crédit-bail 8 000 ajouté à l’actif immobilisé et aux dettes MLT (« 185 000 − 1 000 + 8 000 = 192 000 ») ; EENE 50 000 ajoutés aux clients <b>et</b> à la trésorerie passive ; comptes courants d’associés (2 249 384) classés en <b>quasi-capitaux propres</b> ; provisions réglementées dans les capitaux propres ; charges et produits constatés d’avance en exploitation ; dans le BFRE, les autres créances, dettes sur immobilisations et autres dettes sont exclues ; intérim (20 000) basculé en charges de personnel ; loyer de crédit-bail 2 330 découpé 1 864 / 466.</li>
-<li><b>Ressources propres</b> (taux d’endettement) : dans le corrigé Courrier, capitaux propres + comptes courants d’associés (971 319 + 2 249 384 = 3 220 703), <b>sans</b> les amortissements. <b>Endettement</b> = dettes financières MLT + CBC + EENE (192 000 + 1 000 + 50 000 = 243 000).</li>
-</ul>
-</section>
+<section class="card"><div class="lab">Les 9 fiches</div><p class="lead">Mot-clé de l’énoncé → l’explication → le traitement dans le bilan fonctionnel → l’effet sur les SIG et la CAF → l’effet sur les ratios.</p><div id="rtFiches"></div></section>
 </div>
 
 <!-- ═════════ CHAPITRE 5 · RATIOS ═════════ -->
 <div class="chap" data-c="c5">
-<section class="card"><div class="lab">1 · L’idée</div><h2>Un ratio seul ne dit rien ; une évolution ou une comparaison dit tout</h2>
-<p>Un ratio est une mise en rapport <b>significative</b> de deux grandeurs <b>cohérentes</b>. Ce qui compte : son <b>évolution</b> dans le temps, sa comparaison au <b>secteur</b>, et l’<b>explication</b> que tu en donnes. Une dizaine de ratios suffisent : apprends-les par familles, chaque famille répond à une question.</p>
-<div class="tbw"><table class="tb"><tr><th>Famille</th><th>La question</th><th>Ratios</th></tr>
-<tr><td><b>Financement des emplois stables</b></td><td>Le long terme est-il financé par du long terme ?</td><td>Couverture des emplois stables · couverture des capitaux investis</td></tr>
-<tr><td><b>Indépendance financière</b></td><td>L’entreprise dépend-elle trop des prêteurs ? Peut-elle rembourser ?</td><td>Taux d’endettement · dettes MLT / CP · capacité de remboursement · poids des frais financiers</td></tr>
-<tr><td><b>Rotation du BFR</b></td><td>D’où vient le besoin d’exploitation ?</td><td>Poids du BFRE · délais stocks, clients, fournisseurs</td></tr>
-<tr><td><b>Activité et profitabilité</b></td><td>L’entreprise crée-t-elle de la richesse, et la garde-t-elle ?</td><td>Taux de VA, d’EBE, de CAF, de résultat net · charges de personnel / CA</td></tr>
+<section class="card"><div class="lab">L’idée</div><h2>Un ratio, c’est une comparaison qui a du sens</h2>
+<p>Dire qu’une entreprise a 600 000 € de dettes ne veut rien dire : c’est énorme pour une boulangerie, dérisoire pour Airbus. Un <b>ratio</b> rapporte une grandeur à une autre pour la rendre <b>comparable</b> : 600 000 € de dettes pour 500 000 € de capitaux propres (120 %), c’est parlant quelle que soit la taille de l’entreprise.</p>
+<p>Trois règles du cours :</p>
+<ul><li><b>Un ratio seul ne dit rien</b> : on le compare <b>dans le temps</b> (N-1 → N) et <b>au secteur</b>.</li><li><b>Une dizaine suffit</b> : chaque famille répond à une question précise.</li><li><b>Toujours expliquer</b> : le chiffre compte moins que sa cause.</li></ul>
+<p>Les familles suivent le tableau flux / stock du chapitre 0 : <b class="kS">stock</b> / <b class="kS">stock</b> pour la structure, <b class="kF">flux</b> / <b class="kF">flux</b> pour l’activité, <b class="kS">stock</b> / <b class="kF">flux</b> pour la rotation et le remboursement.</p>
+</section>
+<section class="card"><div class="lab">Famille 1 · Le financement des emplois stables</div><h3>La question : les investissements sont-ils financés par de l’argent long ?</h3>
+<p>Une machine qui sert dix ans ne doit pas être financée par un découvert qu’il faut rembourser le mois prochain : c’est la <b>règle de l’équilibre financier minimum</b>. Ces ratios la vérifient.</p>
+<div class="fslot" data-f="couves"></div><div class="fslot" data-f="couvci"></div></section>
+<section class="card"><div class="lab">Famille 2 · L’indépendance financière</div><h3>La question : l’entreprise dépend-elle trop de ses prêteurs, et peut-elle les rembourser ?</h3>
+<p>Une entreprise trop endettée paie des intérêts quoi qu’il arrive, perd sa liberté de décision (les banques imposent leurs conditions) et ne trouve plus de nouveaux prêteurs. On mesure donc le <b>poids</b> des dettes (face aux capitaux propres), la <b>capacité à les rembourser</b> (face à la CAF) et leur <b>coût</b> (face à l’EBE).</p>
+<div class="fslot" data-f="endet"></div><div class="fslot" data-f="dmltcp"></div><div class="fslot" data-f="caprem"></div><div class="fslot" data-f="desend"></div><div class="fslot" data-f="couvcap"></div><div class="fslot" data-f="ff"></div></section>
+<section class="card"><div class="lab">Famille 3 · La rotation du BFR</div><h3>La question : d’où vient le besoin en fonds de roulement ?</h3>
+<p>Le BFR naît de trois décalages : les <b>stocks</b> (production pas encore vendue), les <b>clients</b> (ventes pas encore encaissées), les <b>fournisseurs</b> (achats pas encore payés, qui eux réduisent le besoin). Ces ratios mesurent chaque décalage en <b>jours</b> : ils combinent un <b class="kS">stock</b> du bilan et un <b class="kF">flux</b> du compte de résultat. Quand le poids du BFRE augmente, les délais disent <b>pourquoi</b>.</p>
+<div class="fslot" data-f="pbfr"></div><div class="fslot" data-f="dstock"></div><div class="fslot" data-f="dcli"></div><div class="fslot" data-f="dfou"></div>
+<p class="mini">Limite des ratios de rotation (question de cours) : ils sont calculés sur un bilan de fin d’année ; pour une activité <b>saisonnière</b>, le niveau des stocks et des créances au 31/12 peut ne pas être représentatif.</p></section>
+<section class="card"><div class="lab">Famille 4 · L’activité et la profitabilité</div><h3>La question : l’entreprise crée-t-elle de la richesse, et la garde-t-elle ?</h3>
+<p>Ce sont des rapports entre deux <b class="kF">flux</b> du compte de résultat, presque toujours rapportés au CA. Ils servent surtout à <b>comparer au secteur</b> (cas Courrier) et à montrer les <b>effets ciseaux</b> (le CA progresse plus vite que la VA : les coûts dérapent).</p>
+<div class="fslot" data-f="txva"></div><div class="fslot" data-f="txebe"></div><div class="fslot" data-f="txpers"></div><div class="fslot" data-f="txcaf"></div><div class="fslot" data-f="varca"></div></section>
+<section class="card"><div class="lab">Les jumelles du chapitre</div><div class="tbw"><table class="tb tw"><tr><th>On confond…</th><th>…et pourtant</th><th>Le truc</th></tr>
+<tr><td>Couverture des emplois stables / des capitaux investis</td><td>RS / ES contre RS / (ES + BFRE)</td><td>La maison / la maison <b>et</b> le garage</td></tr>
+<tr><td>Taux d’endettement / capacité de remboursement</td><td>Dettes face aux capitaux propres (%) / dettes face à la CAF (années)</td><td>« Combien je dois ? » / « En combien de temps je rembourse ? »</td></tr>
+<tr><td>Endettement / dettes MLT</td><td>Avec CBC et EENE / sans</td><td>Taux d’endettement : tout ; capacité de remboursement : le long terme</td></tr>
+<tr><td>Délai clients / délai fournisseurs</td><td>Créances / CA TTC contre fournisseurs / achats TTC</td><td>Ce que j’attends / ce que je fais attendre</td></tr>
+<tr><td>Délai stocks / délais clients et fournisseurs</td><td>HT / TTC</td><td>Un stock n’a pas de TVA</td></tr>
 </table></div>
-</section>
-<section class="card"><div class="lab">2 · Structure et indépendance</div>
-<div class="verb">Ratio de couverture des emplois stables = Ressources stables / Emplois stables</div>
-<div class="verb">Ratio de couverture des capitaux investis = Ressources stables / (Emplois stables + BFRE)</div>
-<div class="verb">Taux d’endettement = Endettement / Ressources propres</div>
-<p class="mini">Endettement (définition Centrale des bilans) = dettes financières + soldes créditeurs de banques, <b>y compris les EENE</b> et les créances cédées.</p>
-<div class="verb">Ratio de capacité de remboursement = Dettes MLT / CAF</div>
-<p class="mini">Exprimé en <b>années</b> : délai théorique pour rembourser les dettes à moyen et long terme avec la CAF. Variante MINI STEF : comparer <b>4 × CAF</b> aux dettes MLT (si 4 × CAF ≥ DMLT, l’endettement est soutenable).</p>
-<div class="verb">Poids des frais financiers = Frais financiers / EBE (ou / VA, ou / CA)</div>
-<div class="vig"><small>Piège Vinpai</small>L’annexe 4 de Vinpai écrit la couverture des capitaux investis avec le <b>BFR</b> (global), le cours avec le <b>BFRE</b>. À l’examen : <b>applique la formule de l’énoncé</b> et signale-le en une ligne. Remarque qui fait gagner un point : RS − (ES + BFR) = FRNG − BFR = T. Un ratio sous 100 % équivaut donc à une trésorerie négative.</div>
-</section>
-<section class="card"><div class="lab">3 · Rotation</div>
-<div class="verb">Poids du BFR d’exploitation = BFRE / CA (× 360 pour l’exprimer en jours de CA)</div>
-<div class="verb">Délai d’écoulement des stocks = Stocks moyens / Coût annuel des achats (ou de la production) × 360</div>
-<div class="verb">Délai de règlement clients = (Clients et comptes rattachés + EENE) / Chiffre d’affaires annuel TTC × 360</div>
-<div class="verb">Délai de règlement des fournisseurs = Fournisseurs et comptes rattachés / (Achats TTC + services extérieurs TTC) × 360</div>
-<div class="vig"><small>Trois pièges de cohérence</small>① Clients et fournisseurs sont <b>TTC</b> au bilan : le dénominateur doit l’être aussi (CA × 1,2). ② Stocks : un stock <b>moyen</b> ((SI + SF) / 2) rapporté à un flux <b>HT</b>, sans TVA. ③ Les EENE s’ajoutent aux clients (la créance n’a pas disparu économiquement).</div>
-</section>
-<section class="card"><div class="lab">4 · Repères de lecture</div>
-<div class="tbw"><table class="tb"><tr><th>Ratio</th><th>Repère</th><th>Source</th></tr>
-<tr><td>Couverture des emplois stables</td><td>&gt; 1</td><td>Ton support (YAMAHO : « ratio devant être supérieur à 1 »)</td></tr>
-<tr><td>Capitaux empruntés / capitaux propres</td><td>≤ 1</td><td>Ton support (YAMAHO : « ne devant pas être supérieur à 1 »)</td></tr>
-<tr><td>Capacité de remboursement</td><td>4 × CAF ≥ dettes MLT, soit ≤ 4 ans</td><td>Corrigé MINI STEF</td></tr>
-<tr><td>Frais financiers / EBE</td><td>Au-delà d’environ 30 %, alerte ; Courrier : 96 % jugé excessif</td><td>Repère usuel bancaire (hors support) + corrigé Courrier</td></tr>
-<tr><td>Frais financiers / CA</td><td>Sous 3 % : supportable ; au-delà de 5 % : lourd</td><td>Repère usuel (hors support)</td></tr>
-<tr><td>Délais</td><td>À comparer au secteur et à l’année précédente</td><td>Ton support : « variable selon les secteurs »</td></tr>
-</table></div>
-<p class="mini">Les limites des ratios (à citer en question de cours) : données historiques, comptables (pas de valeur de marché), dates de clôture qui peuvent être choisies (saisonnalité), comparabilité entre entreprises (méthodes, crédit-bail), ratio isolé non significatif.</p>
-</section>
+<div class="tbw"><table class="tb"><tr><th>Repère</th><th>Source</th></tr><tr><td>Couverture des emplois stables &gt; 1</td><td>Support (YAMAHO)</td></tr><tr><td>Capitaux empruntés / capitaux propres ≤ 1</td><td>Support (YAMAHO)</td></tr><tr><td>4 × CAF ≥ dettes MLT</td><td>Corrigé MINI STEF</td></tr><tr><td>Frais financiers / EBE au-delà d’environ 30 % : alerte</td><td>Repère usuel (hors support) ; Courrier : 96 % jugé excessif</td></tr><tr><td>Frais financiers / CA : supportable sous 3 %, lourd au-delà de 5 %</td><td>Repère usuel (hors support)</td></tr></table></div>
+<p class="mini">Limites de l’analyse par ratios : données historiques et comptables, date de clôture parfois choisie (saisonnalité), comparaison délicate entre entreprises aux méthodes différentes (crédit-bail), ratio isolé non significatif.</p></section>
 </div>
 
 <!-- ═════════ CHAPITRE 6 · RENTABILITÉ ═════════ -->
 <div class="chap" data-c="c6">
-<section class="card"><div class="lab">1 · Rentabilité ou profitabilité ?</div>
-<div class="grid g2"><div class="mini-card"><h3>Rentabilité</h3><div class="verb">Taux de rentabilité = Revenu / Capitaux investis</div><p>Ce que rapporte <b>l’argent engagé</b>.</p></div><div class="mini-card"><h3>Profitabilité</h3><div class="verb">Taux de profitabilité = Revenu / Ventes</div><p>Ce que rapporte <b>chaque euro vendu</b>.</p></div></div>
-<div class="verb">Rentabilité économique = Résultat économique / Actif économique (Capitaux propres + Dettes financières)</div>
-<div class="verb">Rentabilité financière = Résultat net comptable / Capitaux propres</div>
+<section class="card"><div class="lab">L’idée</div><h2>Rentable pour qui ? Risqué jusqu’où ?</h2>
+<p>Deux questions différentes. La <b>rentabilité</b> compare un gain à l’argent engagé ; la <b>profitabilité</b> le compare aux ventes. Une épicerie peut être peu profitable (2 % sur chaque vente) mais très rentable si elle tourne vite avec peu de capital. Ensuite, l’endettement modifie la rentabilité des associés (effet de levier), et la structure des charges modifie le risque (levier d’exploitation).</p>
 </section>
-<section class="card"><div class="lab">2 · L’effet de levier</div><h2>Emprunter peut doper la rentabilité des associés… ou la détruire</h2>
-<div class="verb">Rf = Re + (Re − i) × D/C</div>
-<p class="mini">Re : rentabilité économique <b>après impôt</b> ; i : coût de la dette <b>après impôt</b> ; D : endettement net ; C : capitaux propres. D/C est le <b>bras de levier</b> ; (Re − i) × D/C est l’<b>effet de levier</b>.</p>
-<div class="formula">Forme développée : rf = re (1 − t) + (re − i)(1 − t) × D/C (re et i avant impôt, t taux d’IS)</div>
-<div class="chain"><span>Re &gt; i</span><i>→</i><span>chaque euro emprunté rapporte plus qu’il ne coûte</span><i>→</i><span>le surplus va aux seuls associés</span><i>→</i><span><b>Rf &gt; Re</b> : levier favorable</span></div>
-<div class="chain"><span>Re &lt; i</span><i>→</i><span>la dette coûte plus qu’elle ne rapporte</span><i>→</i><span><b>effet massue</b> : Rf &lt; Re, aggravé par l’endettement</span></div>
-<p>Exemple du cours : actif 1 000, Re 15 %, i 10 %, IS 25 %. Tout en capitaux propres : Rf = 112,5 / 1 000 = <b>11,25 %</b>. Moitié dette : résultat 150 − 50 = 100, net 75, Rf = 75 / 500 = <b>15 %</b>.</p>
-<div class="eco"><small>Ce que l’article du support illustre</small>Porsche, endettée pour racheter Volkswagen, rachetée par sa proie quand les ventes baissent ; les LBO de 2008 : le levier dope en croissance et étrangle quand la conjoncture se retourne, car les frais financiers sont des <b>charges fixes</b> qui relèvent le point mort.</div>
-</section>
-<section class="card"><div class="lab">3 · Seuil de rentabilité et levier d’exploitation</div>
-<div class="verb">Seuil de rentabilité = Charges fixes / Taux de marge sur coût variable</div>
-<div class="verb">Marge de sécurité = CA − Seuil de rentabilité · Indice de sécurité = Marge de sécurité / CA</div>
-<div class="verb">Levier d’exploitation = (ΔRE / RE) / (ΔQ / Q) = MCV / Résultat = 1 / Indice de sécurité</div>
-<p>Exemple SOTRACO : ventes 25 000, MCV 8 600, charges fixes 6 400, résultat 2 200 → taux de MCV 34,4 %, SR ≈ 18 605, marge de sécurité 6 395, indice ≈ 25,5 %, levier = 8 600 / 2 200 ≈ <b>3,9</b> : une hausse des ventes de 10 % fait monter le résultat de 39 %.</p>
-<div class="why"><small>Ce qu’il faut dire</small>Plus les charges fixes sont lourdes, plus le levier est fort : l’entreprise gagne beaucoup en croissance, perd beaucoup en récession. C’est le <b>risque d’exploitation</b> (cas POLTA : fabriquer en interne = plus de charges fixes = plus de risque).</div>
-<p class="mini">Coquille du support (SOTRACO) : « Taux MCV = 8600/25000 = 33.4 % » — le calcul donne 34,4 %, valeur bien utilisée ensuite.</p>
-</section>
+<section class="card"><div class="lab">Les formules</div><div class="fslot" data-f="rentab"></div><div class="fslot" data-f="profit"></div><div class="fslot" data-f="reco"></div><div class="fslot" data-f="rfin"></div><div class="fslot" data-f="levier"></div>
+<p>Exemple du cours : actif 1 000, Re 15 % avant impôt, i 10 %, IS 25 %. Tout en capitaux propres : 150 × 0,75 / 1 000 = <b>11,25 %</b>. Moitié dette : (150 − 50) × 0,75 = 75, et 75 / 500 = <b>15 %</b>. La dette a fait gagner 3,75 points aux associés.</p>
+<div class="eco"><small>L’article du support</small>Porsche s’endette pour racheter Volkswagen et se fait racheter par sa proie quand les ventes baissent ; les LBO de 2008 étranglés par leurs intérêts : le levier dope en croissance et étrangle quand la conjoncture se retourne, car les frais financiers sont des <b>charges fixes</b>.</div></section>
+<section class="card"><div class="lab">Seuil et levier d’exploitation</div><div class="fslot" data-f="sr"></div><div class="fslot" data-f="ms"></div><div class="fslot" data-f="isec"></div><div class="fslot" data-f="lo"></div>
+<p class="mini">Coquille du support (SOTRACO) : « taux MCV = 8600/25000 = 33,4 % » ; le calcul donne 34,4 %, valeur bien utilisée ensuite.</p></section>
+<section class="card"><div class="lab">Les jumelles du chapitre</div><div class="tbw"><table class="tb tw"><tr><th>On confond…</th><th>…et pourtant</th><th>Le truc</th></tr>
+<tr><td>Rentabilité / profitabilité</td><td>Revenu / capitaux investis contre revenu / ventes</td><td>Le livret A / la baguette</td></tr>
+<tr><td>Rentabilité économique / financière</td><td>Tous les capitaux / les seuls capitaux propres</td><td>Le taxi / l’apport du chauffeur</td></tr>
+<tr><td>Effet de levier / levier d’exploitation</td><td>Effet de la <b>dette</b> sur Rf / effet des <b>charges fixes</b> sur le résultat</td><td>Levier financier / levier industriel</td></tr>
+</table></div></section>
 </div>
 
 <!-- ═════════ CHAPITRE 7 · TABLEAU DE FINANCEMENT ═════════ -->
 <div class="chap" data-c="c7">
-<section class="card"><div class="lab">1 · L’idée</div><h2>Le bilan est une photo ; le tableau de financement est le film entre deux photos</h2>
-<div class="verb">Variation du FRNG = Variation des ressources stables − Variation des emplois stables</div>
-<div class="formula">ΔFRNG = ΔBFRE + ΔBFRHE + ΔTrésorerie nette</div>
-<div class="tbw"><table class="tb"><tr><th></th><th>Augmentation</th><th>Diminution</th></tr><tr><td><b>Ressources stables</b></td><td>Ressource (nouvel emprunt, augmentation de capital)</td><td>Emploi (remboursement d’emprunt, réduction de capital)</td></tr><tr><td><b>Emplois stables</b></td><td>Emploi (acquisition, prêt accordé)</td><td>Ressource (cession, prêt remboursé)</td></tr></table></div>
+<section class="card"><div class="lab">L’idée</div><h2>Deux photos ne disent pas ce qui s’est passé entre elles</h2>
+<p>Le bilan de fin N-1 et celui de fin N sont deux photos ; le tableau de financement est le <b>film</b> entre les deux. Il explique pourquoi le FRNG a varié (tableau I : les ressources et emplois stables de l’année) et ce qu’est devenue cette variation (tableau II : BFR et trésorerie).</p>
+<div class="tbw"><table class="tb"><tr><th></th><th>Augmentation</th><th>Diminution</th></tr><tr><td><b>Ressources stables</b></td><td>Ressource (nouvel emprunt, augmentation de capital)</td><td>Emploi (remboursement d’emprunt)</td></tr><tr><td><b>Emplois stables</b></td><td>Emploi (acquisition)</td><td>Ressource (cession)</td></tr></table></div>
 </section>
-<section class="card"><div class="lab">2 · Tableau I : emplois / ressources</div>
+<section class="card"><div class="lab">Les formules</div><div class="fslot" data-f="dfrng"></div><div class="fslot" data-f="tf2"></div></section>
+<section class="card"><div class="lab">Tableau I · emplois et ressources</div>
 <div class="tbw"><table class="tb"><tr><th>Emplois</th><th>Ressources</th></tr>
-<tr><td>Distributions mises en paiement</td><td><b>CAF</b> de l’exercice</td></tr>
-<tr><td>Acquisitions d’immobilisations (incorporelles, corporelles, financières)</td><td>Cessions d’immobilisations <b>au prix de cession</b></td></tr>
-<tr><td>Charges à répartir</td><td>Augmentation des capitaux propres (capital, apports, autres)</td></tr>
-<tr><td>Réduction des capitaux propres</td><td>Augmentation des dettes financières (<b>hors concours bancaires courants</b>, hors primes de remboursement)</td></tr>
-<tr><td>Remboursement des dettes financières</td><td></td></tr>
-<tr><td colspan="2" style="text-align:center"><b>Ressources − Emplois = Variation du FRNG</b></td></tr></table></div>
-<div class="vig"><small>Pièges</small>① Les cessions s’inscrivent au <b>prix de cession</b>, pas à la VNC. ② Les CBC ne sont jamais un « nouvel emprunt » : ils sont dans la trésorerie. ③ Un résultat ne figure pas tel quel : c’est la <b>CAF</b> qui entre, les dividendes sortent.</div>
+<tr><td>Dividendes mis en paiement</td><td><b>CAF</b> de l’exercice</td></tr>
+<tr><td>Acquisitions d’immobilisations</td><td>Cessions d’immobilisations <b>au prix de cession</b></td></tr>
+<tr><td>Réduction des capitaux propres</td><td>Augmentation des capitaux propres</td></tr>
+<tr><td>Remboursement des dettes financières</td><td>Nouveaux emprunts (<b>hors concours bancaires courants</b>)</td></tr>
+<tr><td colspan="2" style="text-align:center"><b>Ressources − Emplois = variation du FRNG</b></td></tr></table></div>
+<div class="vig"><small>Pièges</small>① Cessions au <b>prix de cession</b>, pas à la valeur comptable. ② Les concours bancaires ne sont jamais un « nouvel emprunt ». ③ Le résultat n’y figure pas : c’est la <b>CAF</b> qui entre, les dividendes qui sortent.</div>
 </section>
-<section class="card"><div class="lab">3 · Tableau II : utilisation de la variation du FRNG</div>
-<p>Variations <b>brutes</b> (brut N − brut N-1). <b>Règle</b> : un actif qui augmente = besoin ; un actif qui diminue = dégagement ; un passif qui augmente = dégagement ; un passif qui diminue = besoin.</p>
-<p>Ordre : A. variation nette exploitation (stocks, créances, dettes d’exploitation) → B. hors exploitation → A + B = variation du BFR → C. trésorerie → A + B + C = variation du FRNG.</p>
+<section class="card"><div class="lab">Tableau II · ce qu’est devenue la variation</div>
+<p>Variations <b>brutes</b> (brut N − brut N-1). Un actif qui augmente = un <b>besoin</b> (de l’argent s’y immobilise) ; un passif qui augmente = un <b>dégagement</b> (quelqu’un nous fait crédit). Ordre : exploitation, hors exploitation, trésorerie ; le total égale la variation du FRNG.</p>
 </section>
 </div>
 </div>
@@ -679,84 +698,323 @@ table.tb.calc td:not(:first-child),table.tb.calc th:not(:first-child){text-align
 <div id="toasts" aria-live="polite"></div>
 <script>window.__HUB={"key":"ana_fi","pref":"ana_fi_"};</script>
 <script>
-/* ═════ DONNÉES · retraitements, formules, arbre, tri ═════ */
-var RT=[
-{t:"Valeurs brutes et amortissements cumulés",k:"« amortissements cumulés fin N-1 », colonnes Brut / Amort. / Net, « bilan donné en valeurs nettes »",
- bf:"Actif à sa valeur <b>brute</b> (net + amortissements et dépréciations). Les amortissements et dépréciations cumulés vont en <b>ressources stables</b>. Vaut aussi pour les dépréciations de stocks et de clients (MINI STEF : clients 820,8 + 1,6).",
- sig:"Aucun effet.",r:"FRNG <b>inchangé</b> (+ même montant de chaque côté) ; totaux du bilan et ratios de couverture légèrement modifiés.",
- p:"Vinpai 2022 : le bilan ne donne que le net ; l’annexe 3 donne les amortissements cumulés. Les oublier fausse les emplois et les ressources stables, mais pas le FRNG.",ex:"Vinpai 2022 : incorporelles 3 257 176 + 200 000 = 3 457 176 en emplois stables ; 200 000 en ressources stables."},
-{t:"Concours bancaires courants (CBC)",k:"« dont concours bancaires courants », « soldes créditeurs de banques »",
- bf:"Retirés des dettes financières, placés en <b>trésorerie passive</b>.",sig:"Aucun.",r:"Dettes MLT = emprunts − CBC (capacité de remboursement). L’endettement (taux d’endettement), lui, <b>inclut</b> les CBC.",
- p:"Le renvoi (1) sous le passif : il est en petit, et tout le monde l’oublie. Vinpai 2023 : 4 074 ; 2022 : 207 482.",ex:"Vinpai 2022 : dettes bancaires stables = 4 189 829 − 207 482 = 3 982 347."},
-{t:"Effets escomptés non échus (EENE)",k:"« effets escomptés non échus », « créances cédées »",
- bf:"<b>Deux écritures</b> : + EENE dans l’actif circulant d’exploitation (créances clients) <b>et</b> + EENE dans la trésorerie passive. Le total du bilan augmente.",sig:"Aucun.",
- r:"+ EENE dans l’<b>endettement</b> (taux d’endettement « dont EENE ») et dans le <b>délai clients</b>. BFR ↑ et T ↓ du même montant : FRNG inchangé.",
- p:"Mettre l’EENE d’un seul côté déséquilibre le bilan. Logique à dire : la banque a avancé l’argent, mais si le client ne paie pas à l’échéance, c’est l’entreprise qui rembourse — économiquement, c’est un crédit de trésorerie.",ex:"Vinpai : 300 000 en 2022 et 2023, ajoutés aux clients et à la trésorerie passive."},
-{t:"Crédit-bail",k:"« contrat de crédit-bail », « valeur du matériel », « loyer », « redevances », « immobilisations en crédit-bail »",
- bf:"Emplois stables : + <b>valeur d’origine</b>. Ressources stables : + <b>amortissements</b> théoriques cumulés (VO / durée × années écoulées) + <b>dette</b> de crédit-bail (VO − amortissements cumulés). Au total, les ressources stables augmentent de la VO.",
- sig:"Loyer retiré des charges externes → <b>dotation</b> (VO / durée) + <b>intérêts</b> (loyer − dotation). VA et EBE ↑ du loyer, RE ↑ des intérêts, RCAI inchangé. CAF CDB = CAF + dotation du crédit-bail.",
- r:"Dettes financières ↑ (endettement, capacité de remboursement) ; frais financiers ↑ des intérêts.",
- p:"Oublier la seconde moitié : bilan <b>et</b> SIG. Courrier : sans amortissement cumulé exploitable, la prof porte la VO entière (8 000) en dettes MLT et découpe le loyer 80 / 20.",ex:"SEBIE : VO 25 000, 5 ans, loyer 7 000 → dotation 5 000, intérêts 2 000."},
-{t:"Provisions pour risques et charges",k:"« provisions justifiées / injustifiées », « couvrent des engagements à long terme »",
- bf:"<b>Non justifiées</b> (sans objet réel) : ce sont des réserves déguisées → <b>ressources stables</b> (avec les capitaux propres). <b>Justifiées</b> à court terme : <b>dettes hors exploitation</b> (tableau retraité du cours). Justifiées à long terme : ressources stables. Sans indication : ressources stables (corrigé MINI STEF).",
- sig:"Dotations et reprises : à neutraliser en CAF.",r:"Si non justifiées : elles renforcent les ressources propres.",
- p:"Lire le mot exact : « injustifiées » → ressources stables ; « justifiée, décaissée dans l’année » → dettes. SA MOUSSE : justifiée mais décaissée dans 5 ans → long terme.",ex:"MINI STEF : 25,4 en ressources stables."},
-{t:"Comptes courants d’associés (CCA)",k:"« emprunts et dettes financières divers = comptes courants d’associés », « bloqués »",
- bf:"S’ils sont stables (bloqués), <b>quasi-capitaux propres</b> dans les ressources stables. Sinon, dettes financières.",sig:"Leurs intérêts sont des charges financières.",
- r:"Corrigé Courrier : ressources propres = CP + CCA (3 220 703) ; la banque accepte de les assimiler à des fonds propres.",p:"Endettement apparent énorme si on les laisse en dettes : il faut les reclasser et l’expliquer (montage de la société mère).",ex:"Courrier : 2 249 384 en quasi-capitaux propres."},
-{t:"Provisions réglementées",k:"« provisions réglementées », « amortissements dérogatoires »",bf:"Dans les <b>capitaux propres</b>.",sig:"Dotations / reprises neutralisées en CAF.",r:"Capacité bénéficiaire = RN + dotations aux provisions réglementées.",p:"Ne pas les traiter comme des provisions pour risques.",ex:"Courrier : 702 127 inclus dans les capitaux propres (971 319)."},
-{t:"Capital souscrit non appelé",k:"« capital souscrit non appelé » (1re ligne de l’actif)",bf:"<b>Retiré de l’actif</b> et <b>déduit des capitaux propres</b> : ce n’est pas une ressource disponible.",sig:"Aucun.",r:"Ressources stables ↓.",p:"Le laisser à l’actif gonfle les deux côtés.",ex:""},
-{t:"Charges et produits constatés d’avance",k:"« concernent l’exploitation »",bf:"CCA (charges constatées d’avance) → actif circulant d’<b>exploitation</b> ; PCA → dettes d’<b>exploitation</b> (sauf indication contraire).",sig:"Aucun.",r:"Entrent dans le BFRE.",p:"Les oublier car ils sont en bas, en « comptes de régularisation ».",ex:"Courrier : CCA 8 087 et PCA 242 dans le BFRE."},
-{t:"Intérêts courus",k:"« intérêts courus inclus dans les emprunts / les prêts »",bf:"Sur emprunts : retirés des dettes financières → <b>dettes hors exploitation</b>. Sur prêts : retirés des immobilisations financières → <b>créances hors exploitation</b>.",sig:"Aucun.",r:"Dettes MLT ↓.",p:"Cas BANKIZ : 4 000 dans les emprunts, 3 000 dans les prêts.",ex:""},
-{t:"VMP non disponibles",k:"« les VMP ne peuvent pas être considérées comme réalisables immédiatement et sans risque »",bf:"Normalement en <b>trésorerie active</b>. Avec cette phrase : en <b>actif circulant hors exploitation</b>.",sig:"Aucun.",r:"T ↓, BFRHE ↑.",p:"Cas VOUCHERS du support.",ex:""},
-{t:"Écarts de conversion",k:"« écarts de conversion actif / passif relatifs aux créances / dettes d’exploitation »",bf:"Actif circulant d’exploitation : + écart de conversion actif sur créances, − écart de conversion passif sur créances. Dettes d’exploitation : + écart de conversion passif sur dettes, − écart de conversion actif sur dettes. But : remettre créances et dettes à leur valeur d’origine.",sig:"Aucun.",r:"BFRE.",p:"Cas BANKIZ.",ex:""},
-{t:"Personnel extérieur (intérim)",k:"« personnel intérimaire », « personnel extérieur »",bf:"Aucun.",sig:"CDB : retiré des charges externes, ajouté aux charges de personnel. VA ↑, EBE inchangé.",r:"Charges de personnel / CA ↑ (Courrier : 2 645 + 1 053 + 20).",p:"Croire que l’EBE change : il ne bouge pas, on déplace une charge au-dessus de lui.",ex:"Courrier : 20 000."},
-{t:"Hors exploitation : le tri",k:"« les autres créances / dettes ne concernent pas l’exploitation », « dettes fiscales hors exploitation pour… »",bf:"Créances diverses, créances sur cessions, acomptes d’IS → actif HE ; dettes sur immobilisations, dette d’IS, dettes diverses → dettes HE.",sig:"Aucun.",r:"BFRE vs BFRHE.",p:"Si la question ne demande que le BFR global (Vinpai), ce tri ne change pas le résultat : ne perds pas de temps.",ex:"VOUCHERS : dettes fiscales HE pour 700 000 en N."}
+/* ═════ FORMULES : source unique (cours + formulaire + flash) ═════
+   f : formule mise en couleur — <b class="kS"> = donnée du BILAN (un stock, photo au 31/12) ; <b class="kF"> = donnée du COMPTE DE RÉSULTAT (un flux de l’année)
+   s : en une phrase · r : le raisonnement · img : l’image pour s’en souvenir · ex : exemple chiffré · l : lecture · p : piège · tw : ne pas confondre avec
+   q : quand la sortir · o : où trouver les chiffres · ty : type de ratio */
+var FORM=[
+/* ── chapitre 1 · SIG ── */
+{id:"mc",ch:1,n:"Marge commerciale",sig:"MC",
+ f:"<b class=\"kF\">Ventes de marchandises</b> − <b class=\"kF\">Coût d’achat des marchandises vendues</b>",
+ s:"Ce que l’entreprise gagne en revendant, sans les transformer, des produits qu’elle a achetés.",
+ r:"Un commerçant achète des marchandises et les revend plus cher. La différence entre le prix de vente et ce que lui ont coûté <b>les marchandises effectivement vendues</b> est sa marge. On prend le coût des marchandises <b>vendues</b> (pas des marchandises achetées) : celles qui dorment en stock n’ont pas encore servi à réaliser une vente. D’où la correction par la variation de stock : coût d’achat des marchandises vendues = achats ± variation de stock.",
+ img:"Le bouquiniste : il achète un livre 6 €, le revend 10 € → 4 € de marge. Les livres encore sur l’étal ne comptent pas.",
+ ex:"Ventes 1 110 ; achats 713 ; variation de stock + 12 (déstockage : on a vendu des marchandises achetées l’an dernier) → coût d’achat des marchandises vendues 725 → MC = <b>385</b>.",
+ l:"Plus elle progresse, mieux l’entreprise valorise son activité de négoce. À comparer avec l’évolution des ventes.",
+ p:"Une variation de stock <b>positive</b> au compte de résultat (stock initial > stock final) <b>augmente</b> le coût : l’entreprise a puisé dans son stock.",
+ tw:"La <b>production</b> concerne ce que l’entreprise <b>fabrique</b> ; la marge commerciale, ce qu’elle <b>revend tel quel</b>.",
+ q:"Dès qu’il y a des « ventes de marchandises » au compte de résultat.",o:"Compte de résultat : ventes de marchandises, achats de marchandises, variation de stock de marchandises."},
+{id:"txmarge",ch:1,n:"Taux de marge",sig:"",
+ f:"<b class=\"kF\">Marge commerciale</b> × 100 / <b class=\"kF\">Coût d’achat des marchandises vendues</b>",
+ s:"Combien l’entreprise gagne pour 100 € de marchandises achetées.",
+ r:"On rapporte la marge à ce que la marchandise a <b>coûté</b> : c’est le point de vue de l’acheteur, qui se demande de combien il majore son prix d’achat.",
+ img:"Ma<b>R</b>ge → p<b>R</b>ix d’achat (deux R : la marge se calcule sur le prix d’achat).",
+ ex:"MC 300 ; coût d’achat des marchandises vendues 1 200 → 300 × 100 / 1 200 = <b>25 %</b>.",
+ l:"Taux élevé : l’entreprise revend nettement plus cher qu’elle n’achète.",p:"Il est toujours <b>plus élevé</b> que le taux de marque (même marge, base plus petite).",
+ tw:"<b>Taux de marque</b> = MC × 100 / CA : même numérateur, mais sur le prix de <b>vente</b>.",
+ q:"Activité commerciale ; cas DAUPHIN.",o:"Tableau des SIG."},
+{id:"txmarque",ch:1,n:"Taux de marque",sig:"",
+ f:"<b class=\"kF\">Marge commerciale</b> × 100 / <b class=\"kF\">CA</b>",
+ s:"La part de marge contenue dans 100 € de prix de vente.",
+ r:"Cette fois on se place du côté du vendeur, qui regarde l’<b>étiquette</b> : sur un article vendu 100 €, combien sont de la marge ?",
+ img:"La <b>marque</b> est sur l’<b>étiquette</b> → elle se calcule sur le prix de vente.",
+ ex:"MC 300 ; ventes 1 500 → 300 × 100 / 1 500 = <b>20 %</b>.",
+ l:"Comparable entre commerçants de même secteur.",p:"Ici, CA = ventes de marchandises (on ne mélange pas avec la production vendue).",
+ tw:"<b>Taux de marge</b> : base = coût d’achat. Exemple : 25 % de marge = 20 % de marque.",
+ q:"Activité commerciale.",o:"Tableau des SIG."},
+{id:"prod",ch:1,n:"Production de l’exercice",sig:"",
+ f:"<b class=\"kF\">Production vendue</b> + <b class=\"kF\">Production stockée</b> (ou − déstockage) + <b class=\"kF\">Production immobilisée</b>",
+ s:"Tout ce que l’entreprise a fabriqué dans l’année, quel que soit son sort.",
+ r:"Un fabricant peut, avec ce qu’il produit dans l’année, faire trois choses : le <b>vendre</b> (production vendue), le <b>garder en stock</b> pour plus tard (production stockée), ou le <b>garder pour lui</b> comme outil de travail (production immobilisée : une machine construite par ses ouvriers). L’addition des trois mesure l’activité réelle de l’atelier.",
+ img:"Le boulanger : pains vendus + pains en réserve pour demain + le four qu’il a construit lui-même.",
+ ex:"Production vendue 5 003 ; stockée + 71 ; immobilisée 40 → production <b>5 114</b>.",
+ l:"Si la production stockée grossit beaucoup plus vite que la production vendue : des invendus s’accumulent.",p:"La production stockée peut être <b>négative</b> (déstockage) : on vend plus qu’on ne fabrique.",
+ tw:"Le <b>CA</b> ne compte que ce qui est vendu ; la production compte aussi ce qui est stocké et immobilisé.",
+ q:"Activité industrielle (ventes de produits finis, production stockée…).",o:"Compte de résultat, produits d’exploitation."},
+{id:"va",ch:1,n:"Valeur ajoutée",sig:"VA",
+ f:"<b class=\"kF\">Marge commerciale</b> + <b class=\"kF\">Production de l’exercice</b> − <b class=\"kF\">Consommations en provenance des tiers</b>",
+ s:"La richesse que l’entreprise crée elle-même, au-delà de ce qu’elle achète aux autres entreprises.",
+ r:"Ce que l’entreprise vend contient du travail d’autres entreprises (la farine, l’électricité, le loyer). On retire donc tout ce qu’elle a <b>consommé</b> chez des tiers : ce qui reste est <b>sa</b> contribution, la richesse qu’elle a ajoutée. Cette richesse va ensuite être <b>partagée</b> : salaires (personnel), impôts (État), intérêts (banques), amortissements et bénéfice (entreprise).",
+ img:"Le gâteau : farine, œufs et électricité coûtent 4 € ; le gâteau se vend 10 € → le pâtissier a ajouté 6 € de valeur. Ces 6 € sont le gâteau qu’on va partager.",
+ ex:"MC 385 + production 5 114 − consommations (achats de matières ± variation + autres achats et charges externes) 2 900 → VA <b>2 599</b>.",
+ l:"Taux de VA (VA / CA) élevé : entreprise intégrée, qui fait beaucoup elle-même. S’il baisse, les consommations externes progressent plus vite que l’activité.",
+ p:"Les achats de <b>marchandises</b> sont déjà dans la marge commerciale : ne les retire pas une seconde fois. Les <b>charges de personnel</b> ne sont <b>pas</b> des consommations : elles se paient avec la VA.",
+ tw:"<b>EBE</b> = la VA après avoir payé le personnel et les impôts.",
+ q:"Toujours : c’est le pivot de l’analyse du compte de résultat.",o:"Compte de résultat : achats de matières premières, variation de stock de matières, autres achats et charges externes."},
+{id:"ebe",ch:1,n:"Excédent brut d’exploitation",sig:"EBE",
+ f:"<b class=\"kF\">Valeur ajoutée</b> + <b class=\"kF\">Subventions d’exploitation</b> − <b class=\"kF\">Impôts et taxes</b> − <b class=\"kF\">Charges de personnel</b>",
+ s:"Ce que l’exploitation rapporte une fois payés les salariés et les impôts, avant tout le reste.",
+ r:"On reprend la richesse créée (VA), on y ajoute les subventions qui aident l’exploitation, et on paie les deux partenaires indispensables de l’exploitation : les <b>salariés</b> et l’<b>État</b> (impôts liés à l’activité). On s’arrête <b>avant</b> les amortissements (choix d’investissement), les intérêts (choix de financement), l’exceptionnel et l’impôt sur les bénéfices. L’EBE est donc la performance « pure » du métier, comparable entre entreprises qui financent ou amortissent différemment.",
+ img:"Le restaurant après avoir payé les cuisiniers et les taxes, avant de rembourser le prêt du four : « est-ce que ma cuisine gagne de l’argent ? ».",
+ ex:"VA 2 599 + subvention 20 − impôts et taxes 110 − salaires et charges sociales 1 900 → EBE <b>609</b>.",
+ l:"Positif : l’exploitation dégage une ressource potentielle de trésorerie. Négatif, on parle d’<b>IBE</b> (insuffisance brute d’exploitation) : le métier ne paie même pas ses salariés.",
+ p:"Les <b>dotations aux amortissements ne sont pas dans l’EBE</b>. Charges de personnel = salaires <b>+</b> charges sociales.",
+ tw:"<b>Résultat d’exploitation</b> = EBE après amortissements. <b>CAF</b> = EBE après frais financiers, exceptionnel et impôt, mais sans les charges calculées.",
+ q:"« Calculez l’EBE » (Vinpai) ; point de départ de la CAF soustractive ; dénominateur du poids des frais financiers.",o:"Compte de résultat : subventions d’exploitation, impôts et taxes, salaires et traitements, charges sociales."},
+{id:"re",ch:1,n:"Résultat d’exploitation",sig:"RE",
+ f:"<b class=\"kF\">EBE</b> + <b class=\"kF\">Reprises</b> + <b class=\"kF\">Autres produits</b> − <b class=\"kF\">Dotations aux amortissements et provisions</b> − <b class=\"kF\">Autres charges</b>",
+ s:"La performance du métier une fois prise en compte l’usure des investissements.",
+ r:"Les machines s’usent : l’amortissement répartit leur coût sur leur durée de vie. En le retirant de l’EBE, on voit si l’activité rapporte assez pour <b>renouveler son outil</b>. On reste avant les intérêts : le résultat d’exploitation ne dépend pas de la façon dont l’entreprise est financée.",
+ img:"Le chauffeur VTC : ce qu’il gagne une fois mise de côté l’usure de sa voiture, avant de payer son crédit auto.",
+ ex:"EBE 609 + reprises 30 − dotations 250 − autres charges 9 → RE <b>380</b>.",
+ l:"L’écart EBE → RE montre le poids des investissements.",p:"Présentation 2025 : les cessions d’immobilisations (757 / 657) et la quote-part de subvention d’investissement (747) font partie du résultat d’exploitation.",
+ tw:"<b>EBE</b> : avant amortissements. <b>RCAI</b> : après intérêts.",
+ q:"Contrôle des SIG : doit égaler la ligne « résultat d’exploitation » du compte de résultat.",o:"Compte de résultat."},
+{id:"rcai",ch:1,n:"Résultat courant avant impôts",sig:"RCAI",
+ f:"<b class=\"kF\">Résultat d’exploitation</b> + <b class=\"kF\">Produits financiers</b> − <b class=\"kF\">Charges financières</b>",
+ s:"Le résultat des opérations normales et habituelles, financement compris.",
+ r:"On ajoute au métier sa façon de se financer : intérêts payés aux banques, revenus des placements. « Courant » : rien d’exceptionnel n’y figure.",
+ img:"Le VTC après avoir aussi payé les intérêts de son crédit auto.",ex:"RE 380 + produits financiers 5 − charges financières 60 → RCAI <b>325</b>.",
+ l:"L’écart RE → RCAI mesure le coût de l’endettement.",p:"",tw:"<b>Résultat net</b> = RCAI + exceptionnel − participation − impôt sur les bénéfices.",
+ q:"Tableau des SIG.",o:"Compte de résultat."},
+{id:"rex",ch:1,n:"Résultat exceptionnel",sig:"",
+ f:"<b class=\"kF\">Produits exceptionnels</b> − <b class=\"kF\">Charges exceptionnelles</b>",
+ s:"Ce qui ne relève pas de l’activité normale et ne devrait pas se reproduire.",
+ r:"C’est le seul solde qui ne se calcule pas à partir du précédent : il est autonome. On l’isole pour juger la tendance de fond sans le bruit des événements rares.",
+ img:"Le gain au loto ou l’amende : ça arrive, mais ce n’est pas le métier.",ex:"Vinpai 2023 : 40 397 − 1 499 348 = <b>− 1 458 951</b>.",
+ l:"À « neutraliser » mentalement dans le commentaire.",p:"",tw:"",q:"Tableau des SIG ; commentaire (Vinpai).",o:"Compte de résultat."},
+{id:"rn",ch:1,n:"Résultat de l’exercice",sig:"RN",
+ f:"<b class=\"kF\">RCAI</b> + <b class=\"kF\">Résultat exceptionnel</b> − <b class=\"kF\">Participation des salariés</b> − <b class=\"kF\">Impôt sur les bénéfices</b>",
+ s:"Ce qui revient finalement aux associés.",r:"Dernière marche de l’escalier : on retire la part des salariés (participation) et celle de l’État (impôt sur les bénéfices).",
+ img:"La part du gâteau qui reste aux propriétaires quand tout le monde s’est servi.",ex:"RCAI 325 − exceptionnel 15 − impôt 77 → RN <b>233</b>.",
+ l:"Trompeur s’il est gonflé ou plombé par l’exceptionnel.",p:"Un impôt <b>négatif</b> (Vinpai : − 137 305) est un produit (crédit d’impôt).",tw:"",q:"Contrôle final des SIG.",o:"Compte de résultat (dernière ligne) et passif du bilan."},
+{id:"vaadd",ch:1,n:"Valeur ajoutée par la méthode additive",sig:"",
+ f:"<b class=\"kF\">Résultat</b> + <b class=\"kF\">Impôts et taxes</b> + <b class=\"kF\">Charges de personnel</b> + <b class=\"kF\">Charges financières</b> + <b class=\"kF\">Dotations</b> (± autres)",
+ s:"Retrouver la VA en additionnant les parts de chacun.",r:"Si la VA est un gâteau partagé, on peut la retrouver en additionnant toutes les parts : État, salariés, banques, entreprise (dotations et résultat).",
+ img:"Recompter le gâteau en additionnant les assiettes.",ex:"",l:"Sert de contrôle.",p:"",tw:"",q:"Contrôle, ou si l’énoncé le demande.",o:"Compte de résultat."},
+/* ── chapitre 2 · CAF ── */
+{id:"cafadd",ch:2,n:"Capacité d’autofinancement (méthode additive)",sig:"CAF",
+ f:"<b class=\"kF\">Résultat net</b> + <b class=\"kF\">Dotations</b> − <b class=\"kF\">Reprises</b> + <b class=\"kF\">Valeur comptable des actifs cédés</b> − <b class=\"kF\">Produits de cession</b> − <b class=\"kF\">Quote-part des subventions d’investissement</b>",
+ s:"L’argent que l’activité de l’année laisse à l’entreprise pour se financer elle-même.",
+ r:"Le résultat contient des écritures qui ne font bouger <b>aucun argent</b> : les dotations (on constate une usure, on ne paie personne) et les reprises. On les annule : on <b>rajoute</b> les dotations, on <b>retire</b> les reprises. Les cessions relèvent de l’investissement et non de l’activité : on les neutralise (+ valeur comptable, − prix de cession). Même logique pour la quote-part de subvention : un produit sans encaissement cette année. Il reste le surplus monétaire potentiel de l’activité.",
+ img:"La tirelire : le salaire du mois moins les dépenses réellement payées. L’usure de ta voiture ne sort pas de ta poche ce mois-ci : elle ne réduit pas la tirelire.",
+ ex:"Courrier : − 57 360 + 403 124 − 332 220 + 1 040 − 670 = <b>13 914</b>.",
+ l:"Positive : ressource interne pour investir, rembourser, verser des dividendes. Négative : <b>insuffisance d’autofinancement</b>.",
+ p:"Dotations et reprises des <b>trois étages</b> (exploitation, financier, exceptionnel). Retraitement CDB : + dotation du crédit-bail.",
+ tw:"La <b>trésorerie</b> est l’argent réellement en caisse ; la CAF est un surplus <b>potentiel</b> (un client peut ne pas avoir payé).",
+ q:"« Calculez la CAF à partir du résultat » (Vinpai).",o:"Compte de résultat : dotations et reprises des trois niveaux, opérations en capital."},
+{id:"cafsous",ch:2,n:"Capacité d’autofinancement (méthode soustractive)",sig:"CAF",
+ f:"<b class=\"kF\">EBE</b> + produits encaissables − charges décaissables situés sous l’EBE (autres produits et charges, financier, exceptionnel, participation, impôt)",
+ s:"La même CAF, en partant du haut du compte de résultat.",
+ r:"On part de l’EBE (déjà « monétaire ») et on descend : on n’ajoute que les produits qui font entrer de l’argent et on ne retire que les charges qui en font sortir. Les dotations, reprises et cessions sont simplement ignorées.",
+ img:"Descendre l’escalier en ne ramassant que les billets.",ex:"Vinpai : − 1 146 508 + 184 − 114 323 + 54 668 − 429 030 + 9 883 − 1 309 114 + 137 305 = <b>− 2 796 935</b>.",
+ l:"Doit donner le même chiffre que la méthode additive.",p:"",tw:"<b>Méthode additive</b> : part du bas (résultat net), plus rapide à l’examen.",q:"Vérification, ou « à partir de l’EBE ».",o:"Compte de résultat."},
+{id:"autof",ch:2,n:"Autofinancement",sig:"",
+ f:"<b class=\"kF\">CAF</b> − <b class=\"kF\">Dividendes distribués</b>",s:"Ce qui reste vraiment dans l’entreprise après avoir payé les associés.",
+ r:"La CAF est la ressource disponible ; une partie peut repartir aux associés sous forme de dividendes. Le reste finance l’entreprise.",img:"Le salaire moins l’argent de poche donné aux enfants.",ex:"CAF 157,5 − dividendes 30 → <b>127,5</b>.",
+ l:"",p:"",tw:"",q:"Tableau de financement, politique de distribution.",o:"Annexe : dividendes."},
+/* ── chapitre 3 · bilan fonctionnel ── */
+{id:"frng",ch:3,n:"Fonds de roulement net global",sig:"FRNG",
+ f:"<b class=\"kS\">Ressources stables</b> − <b class=\"kS\">Emplois stables</b>",
+ s:"Le surplus de financement à long terme, une fois les investissements payés : c’est le coussin qui finance l’exploitation.",
+ r:"Règle de bon sens : ce qui sert longtemps (un bâtiment, une machine = <b>emplois stables</b>) doit être financé par de l’argent qui reste longtemps (capitaux propres, emprunts à long terme, amortissements = <b>ressources stables</b>). Si les ressources longues dépassent les emplois longs, il reste un excédent : le fonds de roulement. Il « roule » ensuite dans l’exploitation pour financer stocks et créances.",
+ img:"Le budget étudiant : ta bourse annuelle (ressource stable) paie ton ordinateur (emploi stable) ; ce qui reste est ton fonds de roulement pour les courses du mois.",
+ ex:"Ressources stables 1 000 − emplois stables 720 → FRNG <b>280</b>.",
+ l:"Positif : l’équilibre financier minimum est respecté. Négatif : une partie des investissements est financée à court terme (risqué, sauf BFR structurellement négatif).",
+ p:"Emplois en <b>brut</b>, amortissements dans les <b>ressources</b>, concours bancaires <b>hors</b> des ressources stables.",
+ tw:"<b>BFR</b> : ce que l’exploitation <b>consomme</b> ; <b>FRNG</b> : ce que le long terme <b>apporte</b>.",
+ q:"Toute question sur l’équilibre financier.",o:"Bilan fonctionnel (haut du bilan)."},
+{id:"bfre",ch:3,n:"Besoin en fonds de roulement d’exploitation",sig:"BFRE",
+ f:"<b class=\"kS\">Actif circulant d’exploitation</b> − <b class=\"kS\">Dettes d’exploitation</b>",
+ s:"L’argent immobilisé par le décalage entre ce que l’exploitation paie et ce qu’elle encaisse.",
+ r:"L’entreprise <b>avance</b> de l’argent : elle achète et stocke des marchandises avant de les vendre (stocks), puis laisse du temps à ses clients pour payer (créances clients). En face, ses fournisseurs lui font crédit (dettes fournisseurs) et l’État attend la TVA et les cotisations (dettes fiscales et sociales). Si ce qu’elle avance dépasse ce qu’on lui avance, il lui manque de l’argent en permanence : c’est le <b>besoin</b> en fonds de roulement.",
+ img:"Le fleuriste paie ses roses le 1er, les vend le 10, et le client d’entreprise paie le 30 : pendant un mois, il a « prêté » l’argent des roses.",
+ ex:"Stocks 120 + clients 150 − fournisseurs 80 − dettes fiscales et sociales 30 → BFRE <b>160</b>.",
+ l:"Il grossit avec le chiffre d’affaires. Négatif : l’exploitation <b>dégage</b> de l’argent (grande distribution, presse payée d’avance).",
+ p:"Ajouter les <b>EENE</b> aux clients ; stocks et clients en <b>brut</b>.",
+ tw:"<b>BFRHE</b> : même idée, hors exploitation (créances et dettes diverses).",
+ q:"Décomposition du BFR ; ratios de rotation ; couverture des capitaux investis.",o:"Actif et passif circulants du bilan, annexe (EENE)."},
+{id:"bfrhe",ch:3,n:"Besoin en fonds de roulement hors exploitation",sig:"BFRHE",
+ f:"<b class=\"kS\">Créances diverses</b> − <b class=\"kS\">Dettes diverses</b>",s:"Le besoin né des opérations qui ne sont pas le métier.",
+ r:"Certaines créances et dettes ne viennent pas du cycle acheter-produire-vendre : créance sur la vente d’une machine, dette envers le fournisseur d’une immobilisation, impôt sur les bénéfices. On les isole car elles sont souvent ponctuelles.",
+ img:"Le vélo d’occasion que tu as vendu et qui n’est pas encore payé : ce n’est pas ton salaire.",ex:"Autres créances 40 − dettes sur immobilisations 25 → BFRHE <b>15</b>.",
+ l:"Souvent faible et instable : on commente surtout le BFRE.",p:"Si la question ne demande que le BFR global (Vinpai), inutile de séparer.",tw:"<b>BFRE</b> : le cycle du métier.",q:"Si la décomposition est demandée.",o:"Autres créances, autres dettes, dettes sur immobilisations."},
+{id:"bfr",ch:3,n:"Besoin en fonds de roulement",sig:"BFR",
+ f:"<b class=\"kS\">BFRE</b> + <b class=\"kS\">BFRHE</b>",s:"Le total de l’argent immobilisé dans le cycle court.",
+ r:"Actif circulant (hors trésorerie) moins dettes circulantes (hors trésorerie) : tout ce qui est en attente d’encaissement moins tout ce qui est en attente de paiement.",
+ img:"Ce que tu as avancé à tout le monde moins ce que tout le monde t’a avancé.",ex:"BFRE 160 + BFRHE 15 → BFR <b>175</b>.",
+ l:"Positif : besoin à financer. Négatif : ressource (EFR, excédent de financement d’exploitation).",p:"",tw:"<b>FRNG</b> : la ressource qui doit couvrir ce besoin.",q:"Toujours avec le FRNG.",o:"Bilan fonctionnel (milieu du bilan)."},
+{id:"tn",ch:3,n:"Trésorerie nette",sig:"T",
+ f:"<b class=\"kS\">Trésorerie active</b> − <b class=\"kS\">Trésorerie passive</b> = <b class=\"kS\">FRNG</b> − <b class=\"kS\">BFR</b>",
+ s:"Ce qui reste réellement disponible quand le fonds de roulement a financé le besoin.",
+ r:"Le FRNG remplit le réservoir, le BFR le vide. Le niveau qui reste, c’est la trésorerie. Elle se calcule de deux façons qui doivent donner <b>le même chiffre</b> : par le haut (FRNG − BFR) et par le bas (disponibilités − concours bancaires et EENE).",
+ img:"Le réservoir : le robinet du FRNG remplit, la pompe du BFR vide, il reste l’eau au fond (T).",
+ ex:"FRNG 280 − BFR 250 → T <b>30</b> ; contrôle : disponibilités 50 − concours bancaires 20 = 30.",
+ l:"Positive : marge de sécurité. Négative : la banque finance une partie du BFR à court terme (révocable, coûteux).",
+ p:"Trésorerie passive = concours bancaires courants <b>+ EENE</b>.",tw:"",q:"Toujours, calculée des deux façons.",o:"Disponibilités, VMP ; renvoi « dont concours bancaires courants » ; annexe (EENE)."},
+/* ── chapitre 5 · ratios ── */
+{id:"couves",ch:5,ty:"stock / stock",n:"Ratio de couverture des emplois stables",sig:"",
+ f:"<b class=\"kS\">Ressources stables</b> / <b class=\"kS\">Emplois stables</b>",
+ s:"Les ressources longues couvrent-elles les investissements ?",
+ r:"C’est le FRNG exprimé en rapport plutôt qu’en différence : au-dessus de 1, les ressources stables dépassent les emplois stables (FRNG positif).",
+ img:"Le toit (ressources stables) doit couvrir toute la maison (emplois stables).",ex:"1 000 / 720 = <b>1,39</b>.",
+ l:"Doit être supérieur à 1 (support, YAMAHO).",p:"",tw:"<b>Couverture des capitaux investis</b> : on ajoute le BFRE au dénominateur.",
+ q:"« Comment sont financés les emplois stables ? »",o:"Bilan fonctionnel."},
+{id:"couvci",ch:5,ty:"stock / stock",n:"Ratio de couverture des capitaux investis",sig:"",
+ f:"<b class=\"kS\">Ressources stables</b> / (<b class=\"kS\">Emplois stables</b> + <b class=\"kS\">BFRE</b>)",
+ s:"Les ressources longues couvrent-elles aussi le besoin de l’exploitation ?",
+ r:"Les « capitaux investis » sont tout ce que l’entreprise a dû financer pour fonctionner : ses investissements <b>et</b> son besoin d’exploitation, qui est lui aussi permanent. Le cours le préfère désormais au ratio précédent, plus exigeant.",
+ img:"Le toit doit couvrir la maison <b>et</b> le garage.",ex:"1 000 / (720 + 160) = <b>113,6 %</b>.",
+ l:"Au-dessus de 100 % : le long terme finance tout. En dessous : la banque finance une partie à court terme.",
+ p:"Vinpai écrit (ES + <b>BFR</b>) : applique la formule de l’énoncé. Astuce : RS − (ES + BFR) = T, donc sous 100 % ⇔ trésorerie négative.",
+ tw:"<b>Couverture des emplois stables</b> : sans le BFRE.",q:"« Financement des emplois stables » ; Vinpai.",o:"Bilan fonctionnel."},
+{id:"endet",ch:5,ty:"stock / stock",n:"Taux d’endettement",sig:"",
+ f:"<b class=\"kS\">Endettement</b> / <b class=\"kS\">Ressources propres</b>",
+ s:"Pour 1 € apporté par les associés, combien de dettes ?",
+ r:"On compare l’argent des <b>prêteurs</b> (dettes financières + concours bancaires + EENE, définition de la Centrale des bilans) à l’argent des <b>propriétaires</b> (capitaux propres). Plus les prêteurs pèsent lourd, moins l’entreprise est indépendante : elle doit payer des intérêts quoi qu’il arrive, et les banques hésiteront à prêter davantage.",
+ img:"La maison achetée 200 000 € avec 50 000 € d’apport et 150 000 € de crédit : taux d’endettement 300 %.",
+ ex:"Endettement 600 / ressources propres 500 → <b>120 %</b>.",
+ l:"Au-delà de 100 % (support : capitaux empruntés / capitaux propres ≤ 1), les prêteurs apportent plus que les associés.",
+ p:"Endettement <b>avec</b> les concours bancaires et les EENE. Ressources propres = capitaux propres (+ comptes courants d’associés stables) dans les corrigés.",
+ tw:"<b>Capacité de remboursement</b> : rapporte les dettes à la CAF, pas aux capitaux propres.",q:"« Indépendance financière » ; Vinpai.",o:"Passif + annexe (EENE)."},
+{id:"dmltcp",ch:5,ty:"stock / stock",n:"Dettes financières MLT / Capitaux propres",sig:"",
+ f:"<b class=\"kS\">Dettes financières à moyen et long terme</b> / <b class=\"kS\">Capitaux propres</b>",s:"Variante du taux d’endettement, sans le court terme.",
+ r:"On ne garde que les dettes longues (hors concours bancaires) : la structure durable du financement.",img:"Même maison, sans compter le découvert.",ex:"MINI STEF N : 564,1 / 515,9 = <b>1,09</b>.",
+ l:"Au-dessus de 1 : les banques financent plus que les associés.",p:"Dettes MLT = emprunts − concours bancaires.",tw:"<b>Taux d’endettement</b> : avec CBC et EENE.",q:"MINI STEF.",o:"Passif."},
+{id:"couvcap",ch:5,ty:"stock / stock",n:"Ratio de couverture des capitaux engagés",sig:"",
+ f:"<b class=\"kS\">Réserves d’autofinancement</b> / <b class=\"kS\">Capitaux engagés</b>",s:"La part des capitaux que l’entreprise a financée elle-même.",
+ r:"Les réserves viennent des bénéfices passés gardés dans l’entreprise : ni les associés (apport) ni les banques (emprunt) n’ont dû mettre la main à la poche. Le ratio mesure cette autonomie.",img:"La part de la maison payée avec tes propres économies.",ex:"",
+ l:"Plus il est élevé, plus l’entreprise s’autofinance.",p:"",tw:"",q:"Question de cours (ratios d’indépendance financière).",o:""},
+{id:"caprem",ch:5,ty:"stock / flux",n:"Ratio de capacité de remboursement",sig:"",
+ f:"<b class=\"kS\">Dettes à moyen et long terme</b> / <b class=\"kF\">CAF</b>",
+ s:"En combien d’années l’entreprise rembourserait ses dettes avec sa CAF ?",
+ r:"Le stock de dettes divisé par ce que l’activité dégage chaque année donne un nombre d’<b>années</b>. C’est le raisonnement de ton banquier : « avec ce que tu gagnes, combien de temps pour me rembourser ? ».",
+ img:"Un prêt de 12 000 € et 3 000 € d’économies par an : 4 ans.",ex:"Courrier : 192 000 / 13 914 = <b>13,8 ans</b> (très mauvais).",
+ l:"Corrigé MINI STEF : soutenable si 4 × CAF ≥ dettes MLT, soit environ 4 ans maximum. CAF négative : ratio <b>non significatif</b> (remboursement impossible par l’activité).",
+ p:"Dettes MLT <b>sans</b> les concours bancaires. Un résultat négatif n’est jamais une bonne nouvelle.",
+ tw:"<b>Capacité de désendettement</b> : toutes les dettes financières / capacité bénéficiaire.",q:"« L’entreprise peut-elle rembourser ? »",o:"Passif + CAF."},
+{id:"desend",ch:5,ty:"stock / flux",n:"Indicateur de capacité de désendettement théorique",sig:"",
+ f:"<b class=\"kS\">Total des dettes financières</b> / <b class=\"kF\">Capacité bénéficiaire</b>",s:"Variante plus large de la capacité de remboursement.",
+ r:"Dettes financières = dettes MLT <b>+</b> concours bancaires ; capacité bénéficiaire = résultat net + dotations aux provisions réglementées. Même logique : combien d’années de bénéfices pour éteindre toutes les dettes.",img:"Le crédit immobilier <b>et</b> le découvert, divisés par ce que tu gagnes.",ex:"",
+ l:"En années : plus c’est court, mieux c’est.",p:"",tw:"<b>Capacité de remboursement</b> : DMLT / CAF.",q:"Question de cours (ratios de structure financière).",o:""},
+{id:"ff",ch:5,ty:"flux / flux",n:"Poids des frais financiers",sig:"",
+ f:"<b class=\"kF\">Frais financiers</b> / <b class=\"kF\">EBE</b> (ou / VA, ou / CA)",
+ s:"Quelle part de ce que rapporte l’exploitation part en intérêts ?",
+ r:"Les intérêts se paient avec ce que l’exploitation dégage. Si les banques absorbent une grande part de l’EBE, il reste peu pour investir, rembourser et rémunérer les associés.",
+ img:"La part de ton salaire qui part dans les intérêts de tes crédits.",ex:"Courrier N : 110 646 / 115 500 = <b>96 %</b> (excessif).",
+ l:"Repère usuel des banques : au-delà de 30 % de l’EBE, alerte (hors support). Si l’EBE est négatif ou minuscule (Vinpai), on utilise la VA ou le CA (question 10 du TD).",
+ p:"Frais financiers = intérêts et charges assimilées (pas les dotations financières).",tw:"",q:"MINI STEF, Vinpai (/ CA).",o:"Compte de résultat : intérêts et charges assimilées."},
+{id:"pbfr",ch:5,ty:"stock / flux",n:"Poids du BFR d’exploitation",sig:"",
+ f:"<b class=\"kS\">BFRE</b> / <b class=\"kF\">CA</b> × 360",s:"Combien de jours de chiffre d’affaires sont immobilisés dans l’exploitation.",
+ r:"Le BFRE grossit avec l’activité : le rapporter au CA permet de voir s’il dérape plus vite que les ventes. × 360 traduit le résultat en jours de CA.",img:"« Il me faut l’équivalent de 40 jours de ventes en permanence pour tourner. »",
+ ex:"Courrier : − 640 381 / 7 194 070 × 360 = <b>− 32 jours</b>.",l:"Une hausse doit être expliquée par les délais (stocks, clients, fournisseurs).",p:"",tw:"",q:"« Rotation du BFR ».",o:"Bilan fonctionnel + compte de résultat."},
+{id:"dstock",ch:5,ty:"stock / flux",n:"Délai d’écoulement des stocks",sig:"",
+ f:"<b class=\"kS\">Stock moyen</b> / <b class=\"kF\">Coût annuel des achats</b> (ou de la production) × 360",
+ s:"Combien de jours une marchandise reste en moyenne dans l’entrepôt.",
+ r:"On compare ce qui est stocké (photo au bilan) à ce qui passe dans l’année (flux d’achats). Si 1 mois d’achats dort en stock, le délai est de 30 jours. Stock moyen = (stock initial + stock final) / 2.",
+ img:"La baignoire : niveau d’eau / débit du robinet = temps que met une goutte pour traverser.",ex:"Courrier : 88 274 / 718 890 × 360 = <b>44 jours</b>.",
+ l:"Plus il est long, plus le stock coûte (place, vieillissement) et plus le BFR est lourd.",p:"Tout en <b>HT</b> (un stock n’a pas de TVA).",tw:"",q:"Rotation.",o:"Stocks N et N-1 ; achats consommés."},
+{id:"dcli",ch:5,ty:"stock / flux",n:"Délai de règlement des clients",sig:"",
+ f:"(<b class=\"kS\">Clients</b> + <b class=\"kS\">EENE</b>) / <b class=\"kF\">CA annuel TTC</b> × 360",
+ s:"En combien de jours les clients paient en moyenne.",
+ r:"Les créances clients sont ce que les clients doivent encore ; le CA est ce qu’ils achètent dans l’année. Si les créances valent 1 mois de ventes, ils paient à 30 jours. Le bilan enregistre les créances <b>TTC</b> : le CA doit donc l’être aussi (× 1,2). Les EENE sont ajoutés : la créance a été escomptée, mais le client n’a pas encore payé.",
+ img:"L’ardoise du bistrot : ce que les habitués doivent, rapporté à ce qu’ils consomment.",ex:"Courrier : 932 174 / 8 632 884 × 360 = <b>39 jours</b>.",
+ l:"Long : l’entreprise fait crédit à ses clients, son BFR gonfle.",p:"<b>TTC</b> au dénominateur ; <b>EENE</b> au numérateur.",tw:"<b>Délai fournisseurs</b> : le miroir (ce que l’entreprise doit).",q:"Rotation.",o:"Clients (bilan), annexe (EENE), CA × 1,2."},
+{id:"dfou",ch:5,ty:"stock / flux",n:"Délai de règlement des fournisseurs",sig:"",
+ f:"<b class=\"kS\">Fournisseurs</b> / (<b class=\"kF\">Achats TTC</b> + <b class=\"kF\">Services extérieurs TTC</b>) × 360",
+ s:"En combien de jours l’entreprise paie ses fournisseurs.",
+ r:"Miroir du délai clients : ce qu’elle doit encore à ses fournisseurs, rapporté à ce qu’elle leur achète dans l’année (TTC, comme la dette au bilan).",
+ img:"L’ardoise, vue du côté de l’habitué.",ex:"Courrier : 285 459 / 3 925 680 × 360 = <b>26 jours</b>.",
+ l:"Long : les fournisseurs financent l’entreprise (BFR plus faible).",p:"Dénominateur TTC.",tw:"<b>Délai clients</b> : ce qu’on attend ; délai fournisseurs : ce qu’on fait attendre.",q:"Rotation.",o:"Fournisseurs (bilan), achats et charges externes × 1,2."},
+{id:"txva",ch:5,ty:"flux / flux",n:"Taux de valeur ajoutée",sig:"",
+ f:"<b class=\"kF\">Valeur ajoutée</b> / <b class=\"kF\">CA</b>",s:"Quelle part du prix de vente est de la richesse créée par l’entreprise.",
+ r:"Élevé : l’entreprise fait beaucoup elle-même. Faible : elle achète beaucoup (négoce, sous-traitance).",img:"Le pâtissier qui fait sa pâte (taux élevé) contre celui qui achète des fonds tout prêts.",
+ ex:"Vinpai : 1 148 020 / 7 900 565 = <b>14,5 %</b>.",l:"À comparer au secteur (Courrier 54,8 % contre 45,8 %).",p:"",tw:"",q:"Comparaison sectorielle.",o:"SIG."},
+{id:"txebe",ch:5,ty:"flux / flux",n:"Taux d’EBE",sig:"",f:"<b class=\"kF\">EBE</b> / <b class=\"kF\">CA</b>",s:"Ce que l’exploitation garde sur 100 € de ventes.",
+ r:"Profitabilité brute du métier.",img:"",ex:"Courrier N : 115 500 / 7 194 070 = <b>1,6 %</b>.",l:"",p:"",tw:"",q:"Comparaison sectorielle.",o:"SIG."},
+{id:"txpers",ch:5,ty:"flux / flux",n:"Charges de personnel / CA",sig:"",f:"<b class=\"kF\">Charges de personnel</b> / <b class=\"kF\">CA</b>",s:"Le poids des salaires dans les ventes.",
+ r:"Explique souvent un EBE faible malgré une bonne VA.",img:"",ex:"Courrier N : 51,7 % contre 42,2 % pour le secteur.",l:"",p:"Avec l’intérim retraité (CDB).",tw:"",q:"Comparaison sectorielle.",o:"SIG."},
+{id:"txcaf",ch:5,ty:"flux / flux",n:"Taux de CAF",sig:"",f:"<b class=\"kF\">CAF</b> / <b class=\"kF\">CA</b>",s:"La part des ventes transformée en ressource interne.",r:"",img:"",ex:"",l:"",p:"",tw:"",q:"Comparaison sectorielle.",o:"CAF + CR."},
+{id:"varca",ch:5,ty:"flux / flux",n:"Taux d’évolution",sig:"",f:"(<b class=\"kF\">Valeur N</b> − <b class=\"kF\">Valeur N-1</b>) / <b class=\"kF\">Valeur N-1</b> × 100",s:"De combien une grandeur a progressé.",
+ r:"On divise toujours par la valeur de <b>départ</b> (N-1).",img:"Ton loyer passe de 500 à 550 € : + 50 / 500 = + 10 %.",ex:"Vinpai : (7 900 565 − 6 221 009) / 6 221 009 = <b>+ 27 %</b>.",l:"Sert à montrer un effet ciseaux (CA + 27 %, VA + 13 %).",p:"Diviser par N-1, pas par N.",tw:"",q:"DAUPHIN ; tout commentaire.",o:""},
+/* ── chapitre 6 · rentabilité ── */
+{id:"rentab",ch:6,n:"Taux de rentabilité",sig:"",f:"<b class=\"kF\">Revenu</b> / <b class=\"kS\">Capitaux investis</b>",s:"Ce que rapporte l’argent engagé.",
+ r:"On rapporte un flux (le revenu de l’année) à un stock (l’argent immobilisé).",img:"Le livret A : 30 € d’intérêts pour 1 000 € placés.",ex:"",l:"",p:"",tw:"<b>Profitabilité</b> : revenu / ventes.",q:"Définition de cours.",o:""},
+{id:"profit",ch:6,n:"Taux de profitabilité",sig:"",f:"<b class=\"kF\">Revenu</b> / <b class=\"kF\">Ventes</b>",s:"Ce que rapporte chaque euro vendu.",
+ r:"Deux flux : on mesure l’efficacité commerciale, pas celle du capital.",img:"Sur une baguette à 1,20 €, combien de bénéfice ?",ex:"",l:"",p:"",tw:"<b>Rentabilité</b> : revenu / capitaux investis.",q:"TOCO.",o:""},
+{id:"reco",ch:6,n:"Rentabilité économique",sig:"Re",f:"<b class=\"kF\">Résultat économique</b> / <b class=\"kS\">Actif économique</b> (capitaux propres + dettes financières)",
+ s:"Ce que rapporte l’outil de production, quelle que soit la façon dont il est financé.",r:"On ne regarde pas qui a financé (associés ou banque) : on mesure la performance de l’ensemble des capitaux engagés.",
+ img:"Le rendement du taxi lui-même, qu’il soit payé comptant ou à crédit.",ex:"Résultat 150 / actif 1 000 = <b>15 %</b> (avant impôt).",l:"",p:"Avant ou après impôt : suis l’énoncé.",tw:"<b>Rentabilité financière</b> : du point de vue des seuls associés.",q:"Effet de levier.",o:""},
+{id:"rfin",ch:6,n:"Rentabilité financière",sig:"Rf",f:"<b class=\"kF\">Résultat net</b> / <b class=\"kS\">Capitaux propres</b>",s:"Ce que rapporte l’argent des associés.",
+ r:"Les associés ne s’intéressent qu’à leur mise : bénéfice net rapporté à leurs capitaux propres.",img:"Le rendement de ton apport personnel dans l’achat de la maison.",ex:"75 / 500 = <b>15 %</b>.",l:"",p:"",tw:"<b>Re</b> : tous capitaux confondus.",q:"Effet de levier.",o:""},
+{id:"levier",ch:6,n:"Effet de levier",sig:"",f:"<b class=\"kF\">Rf</b> = <b class=\"kF\">Re</b> + (<b class=\"kF\">Re</b> − <b class=\"kF\">i</b>) × <b class=\"kS\">D</b> / <b class=\"kS\">C</b>",
+ s:"S’endetter fait monter la rentabilité des associés tant que la dette coûte moins cher qu’elle ne rapporte.",
+ r:"Si chaque euro investi rapporte 15 % (Re) et que l’euro emprunté coûte 10 % (i), chaque euro emprunté laisse 5 % de bonus… qui revient <b>aux seuls associés</b>. Plus on emprunte (D/C, le bras de levier), plus le bonus est gros. Mais si Re tombe sous i, chaque euro emprunté fait perdre : c’est l’effet massue.",
+ img:"Le levier de la balançoire : un petit apport soulève un gros investissement… mais si le sol se dérobe (Re < i), la chute est d’autant plus forte.",
+ ex:"Re 10 %, i 7,5 % (après impôt), D/C = 1 → Rf = 10 + 2,5 × 1 = <b>12,5 %</b>.",
+ l:"Re > i : levier favorable. Re < i : effet massue.",p:"Re et i <b>après impôt</b> dans cette forme. Effet de levier = (Re − i) × D/C ; bras de levier = D/C.",tw:"",q:"ZUMBA, VICTOR-VICTORIA.",o:""},
+{id:"sr",ch:6,n:"Seuil de rentabilité",sig:"SR",f:"<b class=\"kF\">Charges fixes</b> / <b class=\"kF\">Taux de marge sur coût variable</b>",
+ s:"Le chiffre d’affaires à partir duquel l’entreprise ne perd plus d’argent.",
+ r:"Sur chaque euro vendu, une partie paie les charges variables ; le reste (la marge sur coût variable, MCV) sert à éponger les charges fixes. Le seuil est atteint quand ces « restes » ont tout épongé. Taux de MCV = MCV / CA.",
+ img:"Le food-truck : 1 000 € d’emplacement par mois ; chaque burger à 10 € laisse 4 € → il faut vendre 250 burgers (2 500 € de CA) pour ne plus perdre.",
+ ex:"SOTRACO : 6 400 / 34,4 % = <b>18 605</b>.",l:"Plus il est bas, plus vite l’entreprise devient bénéficiaire.",p:"",tw:"<b>Marge de sécurité</b> = CA − SR.",q:"POLTA, ALIX, ZUMBA.",o:""},
+{id:"ms",ch:6,n:"Marge de sécurité",sig:"MS",f:"<b class=\"kF\">CA</b> − <b class=\"kF\">Seuil de rentabilité</b>",s:"De combien les ventes peuvent baisser avant la perte.",
+ r:"La distance entre où l’on est et le point mort.",img:"La marge avant la panne sèche.",ex:"25 000 − 18 605 = <b>6 395</b>.",l:"",p:"",tw:"<b>Indice de sécurité</b> : la même chose en %.",q:"Risque d’exploitation.",o:""},
+{id:"isec",ch:6,n:"Indice de sécurité",sig:"",f:"<b class=\"kF\">Marge de sécurité</b> / <b class=\"kF\">CA</b>",s:"La baisse de CA supportable, en pourcentage.",r:"",img:"",ex:"6 395 / 25 000 = <b>25,6 %</b>.",l:"",p:"",tw:"",q:"Risque d’exploitation.",o:""},
+{id:"lo",ch:6,n:"Levier d’exploitation",sig:"",f:"(<b class=\"kF\">ΔRE</b> / <b class=\"kF\">RE</b>) / (<b class=\"kF\">ΔCA</b> / <b class=\"kF\">CA</b>) = <b class=\"kF\">MCV</b> / <b class=\"kF\">Résultat</b> = 1 / Indice de sécurité",
+ s:"De combien le résultat bouge quand le chiffre d’affaires bouge de 1 %.",
+ r:"Avec beaucoup de charges fixes, une petite hausse des ventes fait exploser le résultat (les charges fixes sont déjà payées)… et une petite baisse le fait plonger.",img:"L’effet loupe : le résultat grossit (ou rétrécit) les variations du CA.",
+ ex:"SOTRACO : 8 600 / 2 200 = <b>3,9</b> → CA + 10 % ⇒ résultat + 39 %.",l:"Plus il est élevé, plus l’entreprise est risquée.",p:"",tw:"",q:"Risque d’exploitation.",o:""},
+/* ── chapitre 7 · tableau de financement ── */
+{id:"dfrng",ch:7,n:"Variation du FRNG",sig:"ΔFRNG",f:"Δ<b class=\"kS\">Ressources stables</b> − Δ<b class=\"kS\">Emplois stables</b>",s:"Ce que l’année a ajouté (ou retiré) au fonds de roulement.",
+ r:"Entre deux bilans, les ressources stables ont bougé (emprunts, capital, CAF) et les emplois stables aussi (investissements, cessions). La différence explique pourquoi le FRNG a changé.",img:"Le film entre deux photos.",ex:"MINI STEF : 141,6 − 23,2 = <b>+ 118,4</b>.",l:"",p:"",tw:"",q:"Tableau de financement.",o:"Bilans N-1 et N."},
+{id:"tf2",ch:7,n:"Utilisation de la variation du FRNG",sig:"",f:"Δ<b class=\"kS\">FRNG</b> = Δ<b class=\"kS\">BFRE</b> + Δ<b class=\"kS\">BFRHE</b> + Δ<b class=\"kS\">Trésorerie</b>",s:"Où est passé le supplément de fonds de roulement.",
+ r:"Ce qui est entré par le haut (FRNG) a soit financé un BFR plus gros, soit gonflé la trésorerie.",img:"L’eau ajoutée au réservoir : soit bue par la pompe, soit restée au fond.",ex:"",l:"",p:"Variations brutes.",tw:"",q:"Tableau II ; « expliquez l’évolution de la trésorerie » (MINI STEF).",o:""}
 ];
 
-/* formules : ch, nom, f (à savoir), quand, lire, piege, ou */
-var FORM=[
-{id:"mc",ch:1,n:"Marge commerciale",f:"Ventes de marchandises − Coût d’achat des marchandises vendues",q:"Activité de négoce (ventes de marchandises au CR).",l:"Capacité à revendre plus cher qu’on achète.",p:"Coût d’achat = achats ± variation de stock (une variation positive au CR = déstockage = coût plus élevé).",o:"Compte de résultat : ventes de marchandises, achats de marchandises, variation de stock (marchandises)."},
-{id:"txmarge",ch:1,n:"Taux de marge",f:"Marge commerciale × 100 / Coût d’achat des marchandises vendues",q:"Négoce.",l:"Plus il est haut, plus le prix couvre le coût.",p:"Ne pas confondre avec le taux de marque (sur le CA).",o:"SIG."},
-{id:"txmarque",ch:1,n:"Taux de marque",f:"Marge commerciale × 100 / CA",q:"Négoce.",l:"Part du prix de vente qui est de la marge.",p:"Toujours inférieur au taux de marge.",o:"SIG."},
-{id:"prod",ch:1,n:"Production de l’exercice",f:"Production vendue + Production stockée (ou − déstockage) + Production immobilisée",q:"Activité de fabrication.",l:"Niveau d’activité, quel que soit le sort des produits.",p:"La production stockée peut être négative (déstockage) : garder le signe.",o:"Compte de résultat, produits d’exploitation."},
-{id:"va",ch:1,n:"Valeur ajoutée",f:"Marge commerciale + Production de l’exercice − Consommation de l’exercice en provenance des tiers",q:"Toujours : c’est le cœur de l’analyse d’activité.",l:"Richesse créée ; poids économique. Taux de VA = VA / CA.",p:"Consommations = achats MP ± variation stock MP + autres achats et charges externes. Ne pas y mettre les achats de marchandises (déjà dans la MC).",o:"CR : achats de MP, variation, autres achats et charges externes."},
-{id:"ebe",ch:1,n:"Excédent brut d’exploitation",f:"Valeur ajoutée + Subvention d’exploitation − Impôts, taxes et versements assimilés − Charges de personnel",q:"Question « calculez l’EBE » ; base de la CAF soustractive ; poids des frais financiers.",l:"Ressource de trésorerie potentielle de l’exploitation, avant amortissements, financement, impôt sur les bénéfices et exceptionnel. Négatif = IBE.",p:"Charges de personnel = salaires + charges sociales. Les dotations ne sont PAS dans l’EBE.",o:"CR : subventions, impôts et taxes, salaires et traitements, charges sociales."},
-{id:"re",ch:1,n:"Résultat d’exploitation",f:"EBE + Reprises sur amortissements et provisions + Autres produits − Dotations aux amortissements et provisions − Autres charges",q:"Contrôle : il doit égaler la ligne « résultat d’exploitation » du CR.",l:"Performance de l’exploitation indépendamment de la politique financière.",p:"Version 2025 : PCI (757), VCI (657) et quote-part de subvention (747) en font partie.",o:"CR."},
-{id:"rcai",ch:1,n:"Résultat courant avant impôts",f:"Résultat d’exploitation + Produits financiers − Charges financières (± quotes-parts en commun)",q:"Mesurer l’impact du financement.",l:"Résultat des opérations normales et habituelles.",p:"",o:"CR."},
-{id:"rn",ch:1,n:"Résultat de l’exercice",f:"RCAI + Résultat exceptionnel − Participation des salariés − Impôt sur les bénéfices",q:"Contrôle final des SIG.",l:"Ce qui revient aux associés.",p:"IS négatif = produit (crédit d’impôt).",o:"CR."},
-{id:"vaadd",ch:1,n:"VA par la méthode additive",f:"Résultat + Impôts et taxes + Charges de personnel + Charges financières + DAP (± 65, 67, 69)",q:"Vérifier sa VA soustractive.",l:"Montre le partage de la richesse.",p:"",o:"CR."},
-{id:"cafadd",ch:2,n:"CAF (méthode additive)",f:"Résultat net + DAP − RAP + VCEAC − PCEA − Quote-part des subventions d’investissement virée au résultat",q:"« Calculez la CAF à partir du résultat » (Vinpai).",l:"Ressource interne potentielle de l’exercice. Négative : insuffisance d’autofinancement.",p:"Toutes les dotations et reprises : exploitation + financières + exceptionnelles. CDB : + dotation du crédit-bail.",o:"CR : dotations et reprises des trois niveaux ; opérations en capital."},
-{id:"cafsous",ch:2,n:"CAF (méthode soustractive)",f:"EBE + autres produits − autres charges ± quotes-parts + produits financiers − charges financières + produits exceptionnels − charges exceptionnelles − participation − IS (lignes encaissables / décaissables uniquement)",q:"Vérification, ou « à partir de l’EBE ».",l:"Même chiffre que l’additive.",p:"Exclure dotations, reprises, PCEA, VCEAC, quote-part de subvention.",o:"CR."},
-{id:"autof",ch:2,n:"Autofinancement",f:"CAF − Dividendes distribués",q:"Tableau de financement, politique de distribution.",l:"Ce qui reste réellement pour financer la croissance.",p:"",o:"Annexe : dividendes."},
-{id:"frng",ch:3,n:"FRNG",f:"Ressources stables − Emplois stables",q:"Toute question sur l’équilibre financier.",l:"Positif : le long terme finance l’investissement et laisse un surplus pour l’exploitation.",p:"Emplois en brut, amortissements en ressources, CBC hors des ressources stables.",o:"Bilan fonctionnel."},
-{id:"bfre",ch:3,n:"BFRE",f:"Actifs circulants d’exploitation − Dettes d’exploitation",q:"Décomposition du BFR ; ratios de rotation.",l:"Besoin de financement né du décalage entre décaissements et encaissements de l’exploitation.",p:"EENE dans les actifs d’exploitation ; charges et produits constatés d’avance d’exploitation.",o:"Bilan fonctionnel."},
-{id:"bfrhe",ch:3,n:"BFRHE",f:"Créances diverses − Dettes diverses",q:"Si la question demande la décomposition.",l:"Besoin hors exploitation, souvent non récurrent.",p:"Dettes sur immobilisations et dette d’IS : hors exploitation.",o:"Bilan fonctionnel."},
-{id:"bfr",ch:3,n:"BFR",f:"BFRE + BFRHE (Actifs circulants − Dettes circulantes, hors trésorerie)",q:"Toujours avec le FRNG.",l:"Négatif = excédent de financement d’exploitation (EFR).",p:"",o:"Bilan fonctionnel."},
-{id:"tn",ch:3,n:"Trésorerie nette",f:"Trésorerie active − Trésorerie passive = FRNG − BFR",q:"Toujours, calculée des deux façons.",l:"Négative : l’exploitation est financée par la banque à court terme.",p:"Trésorerie passive = CBC + EENE.",o:"Bilan fonctionnel."},
-{id:"couves",ch:5,n:"Couverture des emplois stables",f:"Ressources stables / Emplois stables",q:"« Financement des emplois stables ».",l:"&gt; 1 : équilibre minimum respecté (FRNG positif).",p:"",o:"Bilan fonctionnel."},
-{id:"couvci",ch:5,n:"Couverture des capitaux investis",f:"Ressources stables / (Emplois stables + BFRE)",q:"« Financement des emplois stables » ; Vinpai (avec le BFR).",l:"&gt; 100 % : le long terme couvre investissements ET besoin d’exploitation.",p:"Vinpai : formule de l’annexe avec le BFR global. RS − (ES + BFR) = T.",o:"Bilan fonctionnel."},
-{id:"endet",ch:5,n:"Taux d’endettement",f:"Endettement / Ressources propres",q:"« Indépendance financière », « l’endettement est-il trop important ? ».",l:"Plus il est élevé, plus l’entreprise dépend des prêteurs. Capitaux empruntés / CP ≤ 1 (support).",p:"Endettement = dettes financières + CBC + EENE. Ressources propres = CP (+ CCA stables) dans les corrigés de ta prof.",o:"Passif + annexe (EENE)."},
-{id:"dmltcp",ch:5,n:"Dettes financières MLT / Capitaux propres",f:"Dettes financières à moyen et long terme / Capitaux propres",q:"MINI STEF.",l:"≤ 1 : les associés apportent au moins autant que les banques.",p:"Dettes MLT hors CBC.",o:"Passif."},
-{id:"caprem",ch:5,n:"Capacité de remboursement",f:"Dettes MLT / CAF",q:"« L’entreprise peut-elle rembourser ? ».",l:"En années. MINI STEF : soutenable si 4 × CAF ≥ dettes MLT. CAF négative : ratio non significatif, remboursement impossible par l’activité.",p:"Dettes MLT hors CBC. Ne pas interpréter un ratio négatif comme « bon ».",o:"Passif + CAF."},
-{id:"ff",ch:5,n:"Poids des frais financiers",f:"Frais financiers / EBE (ou / VA, ou / CA)",q:"« Poids de l’endettement », Vinpai (/ CA).",l:"Part de la richesse absorbée par le coût de la dette.",p:"Frais financiers = intérêts et charges assimilées (+ intérêts du crédit-bail en CDB). Un EBE négatif rend le ratio / EBE inutilisable.",o:"CR : intérêts et charges assimilées."},
-{id:"pbfr",ch:5,n:"Poids du BFRE",f:"BFRE / CA × 360",q:"« Rotation du BFR ».",l:"Nombre de jours de CA immobilisés dans l’exploitation.",p:"Négatif = l’exploitation finance l’entreprise.",o:"Bilan fonctionnel + CR."},
-{id:"dstock",ch:5,n:"Délai d’écoulement des stocks",f:"Stocks moyens / Coût annuel des achats (ou de la production) × 360",q:"Rotation.",l:"Durée moyenne de stockage.",p:"Stock moyen = (SI + SF) / 2, sur un coût HT.",o:"Bilan N et N-1 + CR."},
-{id:"dcli",ch:5,n:"Délai de règlement clients",f:"(Clients et comptes rattachés + EENE) / CA annuel TTC × 360",q:"Rotation.",l:"Crédit moyen accordé aux clients.",p:"CA × 1,2 ; ajouter les EENE.",o:"Bilan + annexe + CR."},
-{id:"dfou",ch:5,n:"Délai de règlement fournisseurs",f:"Fournisseurs et comptes rattachés / (Achats TTC + services extérieurs TTC) × 360",q:"Rotation.",l:"Crédit moyen obtenu des fournisseurs.",p:"Dénominateur TTC.",o:"Bilan + CR."},
-{id:"txva",ch:5,n:"Taux de valeur ajoutée",f:"Valeur ajoutée / CA (ou / production)",q:"Comparaison sectorielle (Courrier).",l:"Degré d’intégration de l’entreprise.",p:"",o:"SIG."},
-{id:"txebe",ch:5,n:"Taux d’EBE",f:"EBE / CA",q:"Comparaison sectorielle.",l:"Profitabilité brute de l’exploitation.",p:"",o:"SIG."},
-{id:"txcaf",ch:5,n:"Taux de CAF",f:"CAF / CA",q:"Comparaison sectorielle.",l:"Part du CA transformée en ressource interne.",p:"",o:"CAF + CR."},
-{id:"rentab",ch:6,n:"Taux de rentabilité",f:"Revenu / Capitaux investis",q:"Définition de cours.",l:"Ce que rapporte l’argent engagé.",p:"Ne pas confondre avec la profitabilité.",o:""},
-{id:"profit",ch:6,n:"Taux de profitabilité",f:"Revenu / Ventes",q:"TOCO.",l:"Ce que rapporte chaque euro vendu.",p:"",o:""},
-{id:"reco",ch:6,n:"Rentabilité économique",f:"Résultat économique / Actif économique (CP + Dettes financières)",q:"Effet de levier.",l:"Rentabilité de l’outil, quel que soit son financement.",p:"Avant ou après IS : lire l’énoncé.",o:""},
-{id:"rfin",ch:6,n:"Rentabilité financière",f:"Résultat net comptable / Capitaux propres",q:"Effet de levier.",l:"Rentabilité pour les associés.",p:"",o:""},
-{id:"levier",ch:6,n:"Effet de levier",f:"Rf = Re + (Re − i) × D/C",q:"ZUMBA, VICTOR-VICTORIA.",l:"Re &gt; i : la dette dope Rf. Re &lt; i : effet massue.",p:"Re et i après impôt dans cette forme. Effet de levier = (Re − i) × D/C ; bras de levier = D/C.",o:""},
-{id:"sr",ch:6,n:"Seuil de rentabilité",f:"Charges fixes / Taux de marge sur coût variable",q:"POLTA, ALIX, ZUMBA.",l:"CA à partir duquel le résultat devient positif.",p:"Taux de MCV = MCV / CA.",o:""},
-{id:"is",ch:6,n:"Indice de sécurité",f:"Marge de sécurité / CA (Marge de sécurité = CA − SR)",q:"Risque d’exploitation.",l:"De combien le CA peut baisser avant la perte.",p:"",o:""},
-{id:"lo",ch:6,n:"Levier d’exploitation",f:"(ΔRE / RE) / (ΔQ / Q) = MCV / Résultat = 1 / Indice de sécurité",q:"Risque d’exploitation.",l:"Élasticité du résultat à l’activité : plus il est grand, plus l’entreprise est risquée.",p:"",o:""},
-{id:"dfrng",ch:7,n:"Variation du FRNG",f:"Variation des ressources stables − Variation des emplois stables",q:"Tableau de financement.",l:"Ressource nette ou emploi net de l’exercice.",p:"",o:"Bilans N-1 et N."},
-{id:"tf2",ch:7,n:"Utilisation de la variation du FRNG",f:"ΔFRNG = ΔBFRE + ΔBFRHE + ΔTrésorerie",q:"Tableau II.",l:"Où est passée la ressource nette.",p:"Variations brutes.",o:""}
+/* ═════ DONNÉES · retraitements, formules, arbre, tri ═════ */
+var RT=[
+{t:"1 · Valeurs brutes : amortissements et dépréciations cumulés",k:"colonnes Brut / Amort. / Net ; « amortissements cumulés au 31/12/N-1… » (MINI STEF) ; « amortissements cumulés fin 2022 » (Vinpai)",
+ x:"Le bilan comptable montre les actifs pour leur valeur <b>nette</b> (après usure). Mais l’entreprise a dû financer leur valeur <b>d’origine</b>, et l’usure accumulée est de l’argent qu’elle a mis de côté (des charges non décaissées). On remet donc l’actif en brut et on range l’usure au passif.",
+ bf:"Actif en <b>brut</b> (net + amortissements ou dépréciations). Amortissements <b>et</b> dépréciations cumulés (stocks, clients compris) en <b>ressources stables</b>.",
+ sig:"Aucun.",r:"FRNG <b>inchangé</b> (même montant ajouté des deux côtés) ; seuls les totaux changent.",
+ p:"Vinpai 2022 est donné en net : sans l’annexe 3, emplois et ressources stables sont faux (mais pas le FRNG).",ex:"MINI STEF N-1 : actif immobilisé 299,8 + 139 = 438,8 ; clients 820,8 + 1,6 ; 140,6 en ressources stables."},
+{t:"2 · Concours bancaires courants (CBC)",k:"renvoi « (1) dont concours bancaires courants » sous les emprunts",
+ x:"Les concours bancaires courants, c’est le <b>découvert</b> : de l’argent que la banque avance au jour le jour et peut retirer à tout moment. Comptablement, il est rangé avec les emprunts ; économiquement, ce n’est pas une ressource durable mais de la trésorerie négative.",
+ bf:"Retirés des dettes financières, placés en <b>trésorerie passive</b>.",sig:"Aucun.",
+ r:"Dettes MLT = emprunts − CBC (capacité de remboursement). Mais l’<b>endettement</b> du taux d’endettement les inclut.",
+ p:"Le renvoi est en petits caractères : c’est l’oubli n°1.",ex:"Vinpai 2022 : 4 189 829 − 207 482 = 3 982 347 de dettes bancaires stables ; 207 482 en trésorerie passive."},
+{t:"3 · Effets escomptés non échus (EENE)",k:"« effets escomptés non échus » (annexe)",
+ x:"Un client qui paie à 60 jours a signé un <b>effet de commerce</b> (une sorte de reconnaissance de dette). Plutôt que d’attendre, l’entreprise le remet à sa banque, qui lui avance l’argent tout de suite : c’est l’<b>escompte</b>. L’effet disparaît du bilan… mais si le client ne paie pas à l’échéance, c’est l’entreprise qui rembourse la banque. Économiquement, la créance existe toujours et la banque a fait un crédit de trésorerie.",
+ bf:"<b>Deux écritures</b> : + EENE dans les créances clients (actif circulant d’exploitation) <b>et</b> + EENE en trésorerie passive.",sig:"Aucun.",
+ r:"+ EENE dans l’<b>endettement</b> (« dont EENE ») et dans le <b>délai clients</b>. BFR + EENE, trésorerie − EENE : FRNG inchangé.",
+ p:"Ne l’écrire que d’un côté déséquilibre le bilan.",ex:"Vinpai : 300 000 chaque année ; Courrier : 50 000."},
+{t:"4 · Crédit-bail",k:"« dont crédit-bail immobilier / mobilier » (Courrier), « valeur du matériel », « loyer »",
+ x:"Le crédit-bail est une location avec option d’achat : l’entreprise utilise le bien comme s’il était à elle, mais paie un loyer. Deux entreprises identiques, l’une propriétaire, l’autre locataire, paraîtraient différentes. La Centrale des bilans les rend comparables en faisant <b>comme si l’entreprise avait acheté le bien en empruntant</b>.",
+ bf:"Emplois stables : + <b>valeur d’origine</b>. Ressources stables : + <b>amortissements</b> théoriques + <b>dette</b> équivalente (valeur d’origine − amortissements) : au total, + valeur d’origine.",
+ sig:"Le loyer quitte les charges externes et se découpe en <b>dotation</b> + <b>intérêts</b>. VA et EBE + loyer ; résultat d’exploitation + intérêts ; RCAI inchangé. CAF retraitée = CAF + dotation du crédit-bail.",
+ r:"Dettes financières et frais financiers augmentent.",
+ p:"Ne pas l’oublier dans les SIG et la CAF. MINI STEF : l’énoncé dit de ne pas le retraiter : on obéit.",ex:"Courrier : 8 000 en actif immobilisé et en dettes MLT ; loyer 2 330 = dotation 1 864 + intérêts 466 (découpage 80 / 20 du corrigé)."},
+{t:"5 · Provisions pour charges injustifiées",k:"« les provisions pour charges sont injustifiées » (MINI STEF)",
+ x:"Une provision constate une charge probable. Si elle est <b>injustifiée</b> (aucun risque réel derrière), c’est de l’argent qui ne sortira jamais : une réserve déguisée, donc une ressource durable.",
+ bf:"En <b>ressources stables</b> (avec les capitaux propres). Sans indication contraire, les provisions pour risques et charges vont aussi en ressources stables (Vinpai).",
+ sig:"Leurs dotations et reprises se neutralisent dans la CAF, comme toutes les autres.",r:"Elles renforcent les ressources stables.",p:"",ex:"MINI STEF : 25,4 en ressources stables."},
+{t:"6 · Comptes courants d’associés",k:"« les emprunts et dettes financières divers sont des comptes courants d’associés » (Courrier)",
+ x:"Les associés peuvent <b>prêter</b> de l’argent à leur société en plus de leur apport en capital : c’est un compte courant d’associé. Quand cet argent est laissé durablement (souvent bloqué), il joue le rôle de fonds propres.",
+ bf:"En <b>quasi-capitaux propres</b>, dans les ressources stables.",sig:"Leurs intérêts restent des charges financières.",
+ r:"Corrigé Courrier : ressources propres = capitaux propres + comptes courants (971 319 + 2 249 384 = 3 220 703) ; ils ne sont pas comptés dans l’endettement.",
+ p:"Les laisser en dettes gonfle artificiellement l’endettement.",ex:"Courrier : 2 249 384."},
+{t:"7 · Provisions réglementées",k:"ligne « provisions réglementées » dans les capitaux propres (Courrier)",
+ x:"Ce sont des provisions imposées par la loi fiscale (par exemple les amortissements dérogatoires), pas par un risque réel : économiquement, ce sont des capitaux propres.",
+ bf:"Dans les <b>capitaux propres</b>.",sig:"Dotations et reprises neutralisées dans la CAF.",r:"Comptées dans les ressources propres.",p:"Ne pas les confondre avec les provisions pour risques et charges.",ex:"Courrier : 702 127 inclus dans les 971 319 de capitaux propres."},
+{t:"8 · Charges et produits constatés d’avance",k:"« les produits constatés d’avance concernent l’exploitation » (Courrier)",
+ x:"Une charge constatée d’avance est une dépense déjà payée qui concerne l’année suivante (une assurance payée pour 12 mois en octobre) : c’est une avance, comme une créance. Un produit constaté d’avance est l’inverse : un abonnement encaissé pour l’année suivante, donc une dette envers le client.",
+ bf:"Charges constatées d’avance → actif circulant d’<b>exploitation</b> ; produits constatés d’avance → dettes d’<b>exploitation</b>.",sig:"Aucun.",r:"Entrent dans le BFRE.",
+ p:"Ils sont tout en bas du bilan (« comptes de régularisation ») : facile de les oublier.",ex:"Courrier : 8 087 et 242."},
+{t:"9 · Personnel intérimaire",k:"« montant des charges de personnel intérimaire » (Courrier)",
+ x:"Un intérimaire est payé à l’agence d’intérim : comptablement, c’est une charge externe ; économiquement, c’est du personnel. La Centrale des bilans le reclasse pour comparer une entreprise qui emploie des intérimaires à une autre qui embauche.",
+ bf:"Aucun.",sig:"Retiré des charges externes, ajouté aux charges de personnel : VA + intérim ; <b>EBE inchangé</b> (on déplace une charge au-dessus de lui).",
+ r:"Charges de personnel / CA augmentent.",p:"Croire que l’EBE change.",ex:"Courrier : 20 000."}
 ];
 
 /* arbre : question d'énoncé → ratios à calculer → ce que tu dis */
@@ -770,12 +1028,12 @@ var TREE=[
 {q:"« Commentez les SIG » / « l’évolution de l’activité »",r:["mc","prod","va","ebe","txva"],d:"Raconter la cascade avec des taux de variation : activité, VA (consommations), EBE (personnel), résultat (amortissements, financier, exceptionnel)."},
 {q:"« Comparez avec le secteur » (Courrier)",r:["txva","txebe","txcaf"],d:"Taux de VA, d’EBE, charges de personnel / CA, taux de CAF, taux de résultat net : un tableau entreprise / secteur, puis 3 phrases."},
 {q:"« La dette est-elle une bonne idée ? » / rentabilité des associés",r:["reco","rfin","levier"],d:"Comparer Re et i : levier favorable ou effet massue ; montrer l’effet d’une baisse d’activité."},
-{q:"« Risque d’exploitation » / « quelle modalité conseillez-vous ? »",r:["sr","is","lo"],d:"Plus de charges fixes = levier plus fort = plus de risque. Conseiller selon l’objectif (minimiser le risque ou maximiser le résultat en hypothèse haute)."},
+{q:"« Risque d’exploitation » / « quelle modalité conseillez-vous ? »",r:["sr","isec","lo"],d:"Plus de charges fixes = levier plus fort = plus de risque. Conseiller selon l’objectif (minimiser le risque ou maximiser le résultat en hypothèse haute)."},
 {q:"« Expliquez l’évolution de la trésorerie » (MINI STEF)",r:["frng","bfr","tn","dfrng"],d:"ΔT = ΔFRNG − ΔBFR : la trésorerie monte parce que le FRNG augmente (capital, emprunts, CAF) plus vite que le BFR (ou parce que le BFR baisse)."}
 ];
 
 /* tri : où va ce poste ? cat = ES RS ACE ACHE DE DHE TA TP 2 (ACE+TP) X (retiré / déduit) N (aucun : hors bilan fonctionnel) */
-var CATS=[["ES","Emplois stables"],["RS","Ressources stables"],["ACE","Actif circulant d’exploitation"],["ACHE","Actif circulant hors exploitation"],["DE","Dettes d’exploitation"],["DHE","Dettes hors exploitation"],["TA","Trésorerie active"],["TP","Trésorerie passive"],["2","Actif d’exploitation ET trésorerie passive"],["X","Retiré de l’actif et déduit des capitaux propres"]];
+var CATS=[["ES","Emplois stables"],["RS","Ressources stables"],["ACE","Actif circulant d’exploitation"],["ACHE","Actif circulant hors exploitation"],["DE","Dettes d’exploitation"],["DHE","Dettes hors exploitation"],["TA","Trésorerie active"],["TP","Trésorerie passive"],["2","Actif d’exploitation ET trésorerie passive"]];
 var TRI=[
 ["Immobilisations corporelles : brut 2 117 207, net 944 137","ES","Les immobilisations vont en emplois stables pour leur valeur <b>brute</b> (2 117 207)."],
 ["Amortissements cumulés des immobilisations","RS","Ressource accumulée (charge non décaissée) : ressources stables."],
@@ -787,34 +1045,70 @@ var TRI=[
 ["Effets escomptés non échus (annexe)","2","Ajoutés aux créances clients ET à la trésorerie passive."],
 ["Disponibilités","TA","Trésorerie active."],
 ["Valeurs mobilières de placement (sans précision)","TA","Trésorerie active, car rapidement mobilisables."],
-["VMP « ne pouvant être considérées comme réalisables immédiatement et sans risque »","ACHE","L’énoncé leur retire le caractère de trésorerie : actif hors exploitation."],
 ["Stocks de matières premières (brut)","ACE","Actif d’exploitation, en brut."],
 ["Avances et acomptes versés sur commandes","ACE","Liés aux achats d’exploitation."],
 ["Avances et acomptes reçus sur commandes","DE","Dette envers les clients liée à l’exploitation."],
 ["Dettes fournisseurs","DE","Dette d’exploitation."],
 ["Dettes fiscales et sociales (TVA, URSSAF, salaires)","DE","Exploitation (sauf la partie IS si l’énoncé la précise)."],
-["Dettes fiscales « hors exploitation » (IS à payer)","DHE","L’IS ne relève pas du cycle d’exploitation."],
 ["Dettes sur immobilisations","DHE","Liées à l’investissement, pas à l’exploitation."],
-["Créances sur cessions d’immobilisations","ACHE","Hors exploitation."],
-["Acomptes d’IS versés","ACHE","Hors exploitation."],
 ["Charges constatées d’avance (exploitation)","ACE","Actif circulant d’exploitation."],
 ["Produits constatés d’avance (exploitation)","DE","Dette d’exploitation."],
-["Capital souscrit non appelé","X","Retiré de l’actif, déduit des capitaux propres."],
 ["Provisions pour charges « injustifiées »","RS","Réserves déguisées : ressources stables."],
-["Provision pour risque justifiée, décaissée dans l’année","DHE","Tableau retraité du cours : provisions justifiées en dettes hors exploitation."],
 ["Provisions réglementées","RS","Dans les capitaux propres."],
 ["Comptes courants d’associés bloqués","RS","Quasi-capitaux propres (corrigé Courrier)."],
 ["Crédit-bail : valeur d’origine du bien","ES","Comme si l’entreprise l’avait acheté."],
 ["Crédit-bail : amortissements théoriques cumulés","RS","Avec les autres amortissements."],
 ["Crédit-bail : valeur d’origine − amortissements","RS","Dette financière équivalente : ressources stables."],
-["Intérêts courus inclus dans les emprunts","DHE","Sortis des dettes financières stables."],
-["Intérêts courus inclus dans les prêts (immobilisations financières)","ACHE","Sortis des emplois stables."],
-["Écart de conversion actif sur une créance d’exploitation","ACE","On le rajoute à la créance (retour à la valeur d’origine)."],
 ["Immobilisations financières (brut)","ES","Emplois stables."],
 ["Emprunt obligataire","RS","Dette financière stable."],
 ["Autres créances « ne concernant pas l’exploitation »","ACHE","Hors exploitation."],
 ["Autres dettes « hors exploitation »","DHE","Hors exploitation."],
 ["Clients et comptes rattachés (brut)","ACE","Actif d’exploitation en brut."]
+];
+
+/* lexique des sigles : [sigle, en toutes lettres, explication] */
+var LEX=[
+["AC","Actif circulant","Ce qui tourne dans l’année : stocks, créances clients, autres créances."],
+["BFR","Besoin en fonds de roulement","L’argent immobilisé par le décalage entre ce que l’entreprise paie et ce qu’elle encaisse (actif circulant − dettes circulantes, hors trésorerie)."],
+["BFRE","Besoin en fonds de roulement d’exploitation","La partie du BFR qui vient du métier : stocks + clients − fournisseurs − dettes fiscales et sociales."],
+["BFRHE","Besoin en fonds de roulement hors exploitation","La partie du BFR qui vient d’opérations hors métier : créances et dettes diverses."],
+["CA","Chiffre d’affaires","Le montant des ventes de l’année (hors taxe, HT, au compte de résultat)."],
+["CAF","Capacité d’autofinancement","L’argent que l’activité de l’année laisse à l’entreprise pour se financer elle-même."],
+["CBC","Concours bancaires courants","Le découvert et les facilités de caisse : de l’argent que la banque avance au jour le jour."],
+["CCA","Comptes courants d’associés","De l’argent prêté par les associés à leur société (à ne pas confondre avec les charges constatées d’avance, écrites en toutes lettres sur ce site)."],
+["CDB","Centrale des bilans","Le service de la Banque de France qui harmonise les comptes pour comparer les entreprises (retraitements du crédit-bail, de l’intérim…)."],
+["CP","Capitaux propres","L’argent des associés : capital, réserves, résultat."],
+["DAP","Dotations aux amortissements et provisions","Charges calculées : on constate une usure ou un risque sans rien payer."],
+["RAP","Reprises sur amortissements et provisions","Produits calculés : on annule une provision devenue inutile."],
+["DMLT","Dettes à moyen et long terme","Les emprunts remboursables à plus d’un an (sans les concours bancaires)."],
+["EBE","Excédent brut d’exploitation","Ce que l’exploitation rapporte une fois payés salariés et impôts, avant amortissements, intérêts et impôt sur les bénéfices."],
+["IBE","Insuffisance brute d’exploitation","Un EBE négatif."],
+["EENE","Effets escomptés non échus","Des créances clients remises à la banque avant leur échéance : la banque a avancé l’argent, mais l’entreprise reste garante."],
+["EFR","Excédent de financement d’exploitation","Un BFR négatif : l’exploitation dégage de l’argent."],
+["ES","Emplois stables","Les immobilisations (en valeur brute) : ce qui sert plusieurs années."],
+["RS","Ressources stables","L’argent qui reste longtemps : capitaux propres, amortissements, provisions, emprunts à long terme."],
+["FRNG","Fonds de roulement net global","Ressources stables − emplois stables : le surplus de financement long qui finance l’exploitation."],
+["T","Trésorerie nette","Trésorerie active − trésorerie passive = FRNG − BFR."],
+["TA","Trésorerie active","Disponibilités et valeurs mobilières de placement."],
+["TP","Trésorerie passive","Concours bancaires courants + effets escomptés non échus."],
+["HT / TTC","Hors taxe / toutes taxes comprises","Le compte de résultat est HT ; les créances clients et dettes fournisseurs du bilan sont TTC (TVA à 20 % : × 1,2)."],
+["MC","Marge commerciale","Ventes de marchandises − coût d’achat des marchandises vendues."],
+["MCV","Marge sur coût variable","CA − charges variables : ce qui reste pour couvrir les charges fixes."],
+["MS","Marge de sécurité","CA − seuil de rentabilité."],
+["SR","Seuil de rentabilité","Le CA à partir duquel le résultat devient positif."],
+["PCEA","Produits de cession des éléments d’actif","Le prix de vente d’une immobilisation cédée (757 / 775)."],
+["VCEAC","Valeur comptable des éléments d’actif cédés","La valeur nette au bilan de l’immobilisation vendue (657 / 675)."],
+["PCG","Plan comptable général","Les règles comptables françaises."],
+["OEC","Ordre des experts-comptables","Il propose la présentation des SIG (version 2025)."],
+["RCAI","Résultat courant avant impôts","Résultat d’exploitation + résultat financier."],
+["RE","Résultat d’exploitation","EBE − amortissements (± reprises, autres produits et charges)."],
+["RN","Résultat net","Le résultat final de l’exercice."],
+["Re / Rf","Rentabilité économique / financière","Ce que rapporte tout l’outil / ce que rapporte l’argent des associés."],
+["SIG","Soldes intermédiaires de gestion","Les marches qui mènent du chiffre d’affaires au résultat net."],
+["VA","Valeur ajoutée","La richesse créée par l’entreprise au-delà de ce qu’elle consomme chez des tiers."],
+["VMP","Valeurs mobilières de placement","Des placements financiers rapidement revendables : trésorerie active."],
+["N / N-1","Exercice / exercice précédent","N = l’année analysée ; N-1 = l’année d’avant."],
+["k€","Milliers d’euros","1 250 k€ = 1 250 000 €."]
 ];
 
 /* ═════ QCM : [chapitre, question, options, bonne réponse, explication] ═════ */
@@ -840,7 +1134,6 @@ var QCM=[
 [1,"Même crédit-bail : le résultat d’exploitation retraité…",["Augmente de 2 000","Augmente de 7 000","Diminue de 5 000","Ne change pas"],0,"+7 000 (loyer) − 5 000 (dotation) = +2 000 : la part « intérêts » sort de l’exploitation."],
 [1,"Même crédit-bail : le RCAI retraité…",["Ne change pas","Augmente de 2 000","Augmente de 7 000","Diminue de 2 000"],0,"Les intérêts (2 000) reviennent en charges financières : le RCAI est inchangé."],
 [1,"Pourquoi la Centrale des bilans retraite-t-elle le crédit-bail ?",["Pour rendre comparables une entreprise propriétaire et une entreprise locataire de ses actifs","Pour diminuer l’impôt","Parce que le crédit-bail est interdit","Pour augmenter le résultat net"],0,"Elle traite l’entreprise en crédit-bail comme si elle avait acheté le bien par endettement."],
-[1,"La sous-traitance de fabrication (611), en retraitement CDB, est…",["Retirée de la production pour obtenir la production propre","Ajoutée aux charges de personnel","Ajoutée aux charges financières","Ignorée"],0,"Cours : production propre = production − sous-traitance de fabrication."],
 [1,"Un impôt sur les bénéfices de −137 305 au compte de résultat signifie…",["Un produit (souvent un crédit d’impôt) qui améliore le résultat","Une erreur de signe à corriger","Une charge plus lourde","Une dette envers l’État"],0,"Vinpai : la ligne négative est un crédit d’impôt (type CIR) ; le résultat est donc moins négatif que le RCAI + exceptionnel."],
 [2,"La CAF représente…",["La ressource interne potentielle dégagée par l’activité de l’exercice","La trésorerie au 31/12","Le bénéfice distribuable","Le chiffre d’affaires encaissé"],0,"« Potentielle » car un produit encaissable n’est pas forcément encaissé."],
 [2,"Dans la méthode additive, on AJOUTE au résultat net…",["Les dotations et la valeur comptable des actifs cédés","Les reprises et les produits de cession","La quote-part de subvention d’investissement","Les charges de personnel"],0,"+ charges calculées (DAP) + VCEAC ; − reprises − PCEA − quote-part de subvention."],
@@ -874,13 +1167,10 @@ var QCM=[
 [4,"Crédit-bail : en ressources stables, on ajoute…",["Les amortissements théoriques cumulés et la dette (valeur d’origine − amortissements)","Le loyer annuel","Seulement la valeur résiduelle","Rien"],0,"Ensemble, ils égalent la valeur d’origine."],
 [4,"Des provisions pour charges « injustifiées » sont classées…",["En ressources stables (réserves déguisées)","En dettes d’exploitation","En trésorerie passive","En charges"],0,"MINI STEF : provisions en ressources stables."],
 [4,"Les comptes courants d’associés bloqués sont traités…",["Comme des quasi-capitaux propres","Comme des dettes d’exploitation","Comme de la trésorerie passive","Comme des créances"],0,"Corrigé Courrier : la banque accepte souvent de les assimiler à des fonds propres."],
-[4,"Le capital souscrit non appelé est…",["Retiré de l’actif et déduit des capitaux propres","Laissé en emplois stables","Classé en trésorerie active","Ajouté aux ressources stables"],0,"Ce n’est pas encore une ressource."],
-[4,"Les intérêts courus inclus dans les emprunts sont…",["Retirés des dettes financières et classés en dettes hors exploitation","Laissés en ressources stables","Classés en trésorerie passive","Ajoutés aux capitaux propres"],0,"Ils ne financent pas durablement l’entreprise."],
 [4,"Vinpai : « emprunts bancaires 3 647 613 (dont concours bancaires courants 4 074) ». Les dettes bancaires stables valent…",["3 643 539","3 647 613","3 651 687","4 074"],0,"3 647 613 − 4 074."],
 [4,"Vinpai 2022 : immobilisations incorporelles nettes 3 257 176, amortissements cumulés 200 000. En emplois stables, on porte…",["3 457 176","3 257 176","3 057 176","200 000"],0,"Valeur brute = net + amortissements."],
 [4,"Les charges constatées d’avance « concernant l’exploitation » vont…",["En actif circulant d’exploitation","En trésorerie active","En emplois stables","En actif hors exploitation"],0,"Corrigé Courrier : elles entrent dans le BFRE."],
 [4,"Le personnel intérimaire, en retraitement CDB, est…",["Transféré des charges externes vers les charges de personnel","Transféré vers les charges financières","Ajouté à la production","Supprimé"],0,"VA ↑, EBE inchangé."],
-[4,"Quand l’énoncé dit que les VMP ne sont pas réalisables immédiatement et sans risque…",["Elles passent en actif circulant hors exploitation","Elles restent en trésorerie active","Elles vont en emplois stables","Elles sont supprimées"],0,"Cas VOUCHERS."],
 [5,"Le ratio de couverture des emplois stables =",["Ressources stables / Emplois stables","Emplois stables / Ressources stables","Capitaux propres / Dettes","FRNG / BFR"],0,"Doit être supérieur à 1 (FRNG positif)."],
 [5,"Le ratio de couverture des capitaux investis, selon le cours =",["Ressources stables / (Emplois stables + BFRE)","Ressources stables / Emplois stables","Capitaux propres / Total bilan","Dettes / Capitaux propres"],0,"Attention : l’annexe 4 de Vinpai l’écrit avec le BFR global."],
 [5,"Un ratio RS / (ES + BFR) inférieur à 100 % équivaut à…",["Une trésorerie négative","Un FRNG négatif","Un BFR négatif","Une CAF négative"],0,"RS − (ES + BFR) = FRNG − BFR = T."],
@@ -1065,8 +1355,9 @@ function goTab(id){
   $$(".panel").forEach(function(p){p.classList.toggle("on",p.id===id);});
   $$(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id?"true":"false");});
   var first=!ST.tabs[id];ST.tabs[id]=(ST.tabs[id]||0)+1;
-  if(id==="cours"){openChap(ST.lastChap||"c1");}
+  if(id==="cours"){openChap(ST.lastChap||"c0");}
   if(id==="methode"&&first)add(10,"Méthode lue");
+  if(id==="methode"&&!$("#methode").dataset.sg){sigify($("#methode"));$("#methode").dataset.sg=1;}
   if(RENDER[id]&&(!RENDERED[id]||id==="home"||id==="succes")){RENDER[id]();RENDERED[id]=1;}
   save();checkSuc();
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
@@ -1082,16 +1373,44 @@ function openChap(c){
   ST.lastChap=c;
   $$("#cnav .stab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.c===c?"true":"false");});
   $$("#cours .chap").forEach(function(d){d.classList.toggle("on",d.dataset.c===c);});
+  var ch=$("#cours .chap[data-c=\""+c+"\"]");
+  if(ch&&!ch.dataset.done){
+    $$(".fslot",ch).forEach(function(sl){var f=FORM.filter(function(x){return x.id===sl.dataset.f;})[0];if(f)sl.outerHTML=fcard(f,{});});
+    if(c==="c0")renderLex();if(c==="c4")renderRT();
+    sigify(ch);bindKnown(ch);ch.dataset.done=1;
+  }
   if(!ST.chap[c]){ST.chap[c]=1;add(15,"Chapitre ouvert");}
-  if(c==="c4"&&!$("#rtFiches").dataset.done)renderRT();
   save();checkSuc();
 }
 function renderRT(){
   var h="";RT.forEach(function(r,i){
-    h+="<details"+(i<4?" open":"")+"><summary>"+esc(r.t)+"</summary><div class=\"dp\"><div class=\"rtk\"><b>Mot-clé de l’énoncé</b> · "+r.k+"</div><div class=\"rtg\"><div><small>Bilan fonctionnel</small>"+r.bf+"</div><div><small>SIG · CAF</small>"+r.sig+"</div><div><small>Ratios</small>"+r.r+"</div></div>"+(r.p?"<div class=\"vig\"><small>Piège</small>"+r.p+"</div>":"")+(r.ex?"<p class=\"mini\"><b>Exemple</b> · "+r.ex+"</p>":"")+"</div></details>";
+    h+="<details"+(i<3?" open":"")+"><summary>"+esc(r.t)+"</summary><div class=\"dp\"><div class=\"rtk\"><b>Mot-clé de l’énoncé</b> · "+r.k+"</div>"+(r.x?"<p class=\"rtx\">"+r.x+"</p>":"")+"<div class=\"rtg\"><div><small>Bilan fonctionnel</small>"+r.bf+"</div><div><small>SIG · CAF</small>"+r.sig+"</div><div><small>Ratios</small>"+r.r+"</div></div>"+(r.p?"<div class=\"vig\"><small>Piège</small>"+r.p+"</div>":"")+(r.ex?"<p class=\"mini\"><b>Dans les exercices</b> · "+r.ex+"</p>":"")+"</div></details>";
   });
-  $("#rtFiches").innerHTML=h;$("#rtFiches").dataset.done=1;
+  $("#rtFiches").innerHTML=h;
 }
+function renderLex(){$("#lexique").innerHTML=LEX.map(function(x){return "<div class=\"lx\"><b>"+esc(x[0])+"</b><div><span>"+esc(x[1])+"</span><small>"+esc(x[2])+"</small></div></div>";}).join("");}
+/* carte de formule (cours + formulaire) */
+function fcard(f,o){
+  o=o||{};var B=function(lab,v,cls){return v?"<div"+(cls?" class=\""+cls+"\"":"")+"><small>"+lab+"</small>"+v+"</div>":"";};
+  var inner=B("Le raisonnement",f.r)+B("Exemple chiffré",f.ex,"exb")+B("Comment le lire",f.l)+B("Piège",f.p,"pg")+B("Ne pas confondre avec",f.tw,"twb")+B("Quand la sortir",f.q)+B("Où trouver les chiffres",f.o);
+  return "<div class=\"fk"+(ST.known[f.id]?" kn":"")+"\" data-id=\""+f.id+"\"><div class=\"fkh\"><span class=\"lvl\">"+(CHN[f.ch]||"")+(f.ty?" · "+f.ty:"")+"</span><h4>"+esc(f.n)+(f.sig?" <span class=\"sg0\">"+esc(f.sig)+"</span>":"")+"</h4><button class=\"kb\" data-k=\""+f.id+"\">"+(ST.known[f.id]?"✓ sue":"à apprendre")+"</button></div>"+
+   "<div class=\"fbig"+(o.hide?" hid":"")+"\">"+f.f+"</div>"+(f.s?"<p class=\"fs1\">"+f.s+"</p>":"")+(f.img?"<div class=\"fimg\"><small>L’image pour s’en souvenir</small>"+f.img+"</div>":"")+
+   (o.fold?(inner?"<details class=\"fkd\"><summary>Comprendre : raisonnement, exemple, lecture, piège</summary><div class=\"fkg\">"+inner+"</div></details>":""):"<div class=\"fkg\">"+inner+"</div>")+"</div>";
+}
+function bindKnown(root){$$(".kb",root).forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(ST.known[k])delete ST.known[k];else{ST.known[k]=1;add(3,"Formule sue");}save();checkSuc();var on=!!ST.known[k];$$(".fk[data-id=\""+k+"\"]").forEach(function(c){c.classList.toggle("kn",on);});$$(".kb[data-k=\""+k+"\"]").forEach(function(x){x.textContent=on?"✓ sue":"à apprendre";});};});}
+/* sigles : soulignés, sens au survol ou au toucher */
+var SIGMAP={};
+function sigify(root){
+  if(!Object.keys(SIGMAP).length){LEX.forEach(function(x){x[0].split(" / ").forEach(function(k){if(/^[A-Z][A-Za-z]*$/.test(k)&&k.length>1)SIGMAP[k]=x[1]+" — "+x[2];});});}
+  var keys=Object.keys(SIGMAP).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp("(^|[^A-Za-zÀ-ÿ])("+keys.join("|")+")(?![A-Za-zÀ-ÿ])","g");
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|ABBR|BUTTON|text|tspan)$/i.test(p.nodeName)||p.closest("svg,.lex,summary"))return NodeFilter.FILTER_REJECT;re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){var frag=document.createDocumentFragment(),t=n.nodeValue,last=0,m;re.lastIndex=0;
+    while((m=re.exec(t))){var st=m.index+m[1].length;frag.appendChild(document.createTextNode(t.slice(last,st)));var ab=document.createElement("abbr");ab.className="sgl";ab.title=SIGMAP[m[2]];ab.textContent=m[2];frag.appendChild(ab);last=st+m[2].length;}
+    frag.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(frag,n);});
+}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("abbr.sgl");if(a)toast("<b>"+esc(a.textContent)+"</b> · "+esc(a.title));});
 
 /* ───── accueil ───── */
 function examDate(){return ST.exam||"2026-12-13";}
@@ -1134,7 +1453,7 @@ function qStats(ch){var n=0,ok=0,seen=0;QCM.forEach(function(q,i){if(ch!=null&&q
 
 /* ───── formulaire vivant ───── */
 var fCh=0,fHide=false,fQ="",flashOn=false,flashCur=null,flashShow=false;
-var CHN={1:"SIG",2:"CAF",3:"Bilan fonctionnel",5:"Ratios",6:"Rentabilité",7:"Tableau de financement"};
+var CHN={0:"Bases",1:"SIG",2:"CAF",3:"Bilan fonctionnel",5:"Ratios",6:"Rentabilité",7:"Tableau de financement"};
 function renderFormules(){
   var h="<div class=\"hero sm\"><div class=\"lab\">Formulaire vivant · "+FORM.length+" formules</div><h1>Chaque formule avec son mode d’emploi</h1><p class=\"lead\">La formule (à savoir mot pour mot, même si le formulaire est autorisé : tu iras deux fois plus vite), <b>quand</b> la sortir, <b>comment la lire</b>, le <b>piège</b>, et <b>où trouver les chiffres</b>. Le mode récitation cache les formules ; le mode flash te les fait réciter, en ramenant plus souvent celles que tu rates.</p></div>";
   h+="<div class=\"card\"><div class=\"row\"><span class=\"mode\" id=\"fm\"><button data-m=\"list\" aria-pressed=\""+(!flashOn)+"\">Formulaire</button><button data-m=\"flash\" aria-pressed=\""+flashOn+"\">Mode flash</button></span>";
@@ -1147,26 +1466,24 @@ function renderFormules(){
 }
 function fPool(){return FORM.filter(function(f){return !fCh||f.ch===fCh;});}
 function drawFList(){
-  var L=fPool().filter(function(f){return !fQ||(f.n+" "+f.f+" "+f.q).toLowerCase().indexOf(fQ.toLowerCase())>=0;});
-  var h="<div class=\"row\"><input type=\"search\" id=\"fs\" placeholder=\"Chercher (ex. : EENE, CAF, délai)\" value=\""+esc(fQ)+"\"><button class=\"btn sm g\" id=\"frec\">"+(fHide?"👁 Afficher les formules":"🙈 Mode récitation")+"</button><span class=\"mini\">"+FORM.filter(function(f){return ST.known[f.id];}).length+" / "+FORM.length+" sues</span></div><div class=\"fgrid\">";
-  L.forEach(function(f){
-    h+="<div class=\"fc"+(ST.known[f.id]?" kn":"")+"\"><div class=\"fh\"><span class=\"lvl\">"+CHN[f.ch]+"</span><h4>"+esc(f.n)+"</h4><button class=\"kb\" data-k=\""+f.id+"\" title=\"Marquer comme sue\">"+(ST.known[f.id]?"✓ sue":"à apprendre")+"</button></div><div class=\"ff"+(fHide?" hid":"")+"\">"+f.f+"</div><div class=\"fx\"><div><small>Quand</small>"+f.q+"</div><div><small>Lecture</small>"+f.l+"</div>"+(f.p?"<div class=\"pg\"><small>Piège</small>"+f.p+"</div>":"")+(f.o?"<div><small>Où trouver</small>"+f.o+"</div>":"")+"</div></div>";
-  });
+  var L=fPool().filter(function(f){return !fQ||(f.n+" "+(f.sig||"")+" "+f.f+" "+(f.s||"")).toLowerCase().indexOf(fQ.toLowerCase())>=0;});
+  var h="<div class=\"row\"><input type=\"search\" id=\"fs\" placeholder=\"Chercher (ex. : BFR, CAF, délai)\" value=\""+esc(fQ)+"\"><button class=\"btn sm g\" id=\"frec\">"+(fHide?"👁 Afficher les formules":"🙈 Mode récitation")+"</button><span class=\"mini\">"+FORM.filter(function(f){return ST.known[f.id];}).length+" / "+FORM.length+" sues · <b class=\"kS\">bleu = bilan (stock)</b> · <b class=\"kF\">ambre = compte de résultat (flux)</b></span></div><div class=\"fgrid\">";
+  L.forEach(function(f){h+=fcard(f,{hide:fHide,fold:true});});
   h+="</div>";$("#fbody").innerHTML=h;
   $("#fs").oninput=function(){fQ=this.value;var p=this.selectionStart;drawFList();var n=$("#fs");n.focus();n.setSelectionRange(p,p);};
   $("#frec").onclick=function(){fHide=!fHide;drawFList();};
-  $$("#fbody .ff.hid").forEach(function(e){e.onclick=function(){e.classList.remove("hid");};});
-  $$("#fbody .kb").forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(ST.known[k])delete ST.known[k];else{ST.known[k]=1;add(3,"Formule sue");}save();checkSuc();drawFList();};});
+  $$("#fbody .fbig.hid").forEach(function(e){e.onclick=function(){e.classList.remove("hid");};});
+  bindKnown($("#fbody"));sigify($("#fbody"));
 }
 function flashPick(){var P=fPool();var w=P.map(function(f){var s=ST.fl[f.id]||{c:0,w:0};return Math.max(0.3,1+s.w*2-Math.min(s.c,4)*0.25);});var t=Math.random()*w.reduce(function(a,b){return a+b;},0);for(var i=0;i<P.length;i++){t-=w[i];if(t<=0)return P[i];}return P[0];}
 function drawFlash(){
   if(!flashCur){flashCur=flashPick();flashShow=false;}
-  var f=flashCur,s=ST.fl[f.id]||{c:0,w:0};
-  var h="<div class=\"qcard flash\"><div class=\"lvl\">"+CHN[f.ch]+"</div><div class=\"big-n\" style=\"font-size:1.6rem\">"+esc(f.n)+"</div><p class=\"mini\">Récite la formule à voix haute (ou écris-la), puis retourne la carte.</p>";
+  var f=flashCur,st=ST.fl[f.id]||{c:0,w:0};
+  var h="<div class=\"qcard flash\"><div class=\"lvl\">"+CHN[f.ch]+(f.ty?" · "+f.ty:"")+"</div><div class=\"big-n\" style=\"font-size:1.6rem\">"+esc(f.n)+(f.sig?" <span class=\"sg0\">"+esc(f.sig)+"</span>":"")+"</div>"+(f.s?"<p class=\"mini\" style=\"max-width:640px\">"+f.s+"</p>":"")+"<p class=\"mini\">Récite la formule (à voix haute ou par écrit), puis retourne la carte.</p>";
   if(!flashShow)h+="<button class=\"btn\" id=\"flr\">Retourner la carte</button>";
-  else h+="<div class=\"ff\" style=\"max-width:720px\">"+f.f+"</div><div class=\"mini\" style=\"max-width:720px\"><b>Quand</b> · "+f.q+"<br><b>Lecture</b> · "+f.l+(f.p?"<br><b>Piège</b> · "+f.p:"")+"</div><div class=\"row\" style=\"justify-content:center\"><button class=\"btn g\" id=\"flk\">✗ À revoir</button><button class=\"btn\" id=\"flo\">✓ Je savais</button></div>";
-  h+="<div class=\"mini\">Cette carte : "+s.c+" ✓ · "+s.w+" ✗ · révisions totales : "+(ST.flashN||0)+"</div></div>";
-  $("#fbody").innerHTML=h;
+  else h+="<div class=\"fbig\" style=\"max-width:760px\">"+f.f+"</div>"+(f.img?"<div class=\"fimg\" style=\"max-width:760px;text-align:left\"><small>L’image</small>"+f.img+"</div>":"")+"<div class=\"mini\" style=\"max-width:760px;text-align:left\">"+(f.r?"<b>Pourquoi</b> · "+f.r+"<br>":"")+(f.tw?"<b>Ne pas confondre</b> · "+f.tw:"")+"</div><div class=\"row\" style=\"justify-content:center\"><button class=\"btn g\" id=\"flk\">✗ À revoir</button><button class=\"btn\" id=\"flo\">✓ Je savais</button></div>";
+  h+="<div class=\"mini\">Cette carte : "+st.c+" ✓ · "+st.w+" ✗ · révisions totales : "+(ST.flashN||0)+"</div></div>";
+  $("#fbody").innerHTML=h;sigify($("#fbody"));
   if(!flashShow)$("#flr").onclick=function(){flashShow=true;drawFlash();};
   else{
     var done=function(ok){var r=ST.fl[f.id]||(ST.fl[f.id]={c:0,w:0});if(ok)r.c++;else r.w++;ST.flashN=(ST.flashN||0)+1;if(ok&&r.c>=3&&r.c>r.w)ST.known[f.id]=1;stat("flash",ok,0,"f_"+f.id);if(ok)add(2,"");save();checkSuc();flashCur=null;drawFlash();};
@@ -1279,13 +1596,12 @@ function genCase(lv){
     g.autc=rr(20,220);g.cca=lv>=2?rr(10,40):0;
     g.vmp=rr(0,200);g.dispo=rr(10,320);
     g.cap=rr(300,2000,50);g.res=rr(-250,320);
-    g.prc=rr(0,120);g.prcJ=lv>=3&&Math.random()<0.6?rr(10,60):0;
+    g.prc=rr(0,120);g.prcJ=0;
     g.emp=rr(400,2600);g.cbc=lv>=2?rr(20,300):0;
     g.ccaAss=lv>=3&&Math.random()<0.6?rr(100,700):0;
     g.fou=rr(200,1500);g.fis=rr(100,600);g.dimm=lv>=2?rr(0,200):0;g.autd=rr(10,120);g.pca=lv>=2?rr(0,30):0;
     g.eene=lv>=2?rr(20,200):0;
     if(lv>=3&&Math.random()<0.75){var vo=rr(120,600),du=Math.random()<0.5?4:5,el=ri(1,du-1);var dot=Math.round(vo/du);g.cb={vo:vo,du:du,el:el,dot:dot,amc:dot*el,loyer:Math.round(dot*(1.15+Math.random()*0.15))};}
-    if(lv>=3&&Math.random()<0.3)g.vmpND=true;
     var actNet=(g.incB-g.amI)+(g.corB-g.amC)+(g.finB-g.amF)+(g.stB-g.depS)+(g.cliB-g.depC)+g.autc+g.cca+g.vmp+g.dispo;
     var pasSansRes=g.cap+g.res+g.prc+g.prcJ+g.emp+g.ccaAss+g.fou+g.fis+g.dimm+g.autd+g.pca;
     g.rsv=actNet-pasSansRes;
@@ -1330,7 +1646,7 @@ function computeGen(g){
 }
 var GQ=[["ES","Emplois stables",1],["RS","Ressources stables",1],["FRNG","FRNG",1],["ACE","Actif circulant d’exploitation",1],["DE","Dettes d’exploitation",1],["BFRE","BFRE",1],["BFRHE","BFRHE",1],["BFR","BFR",1],["TA","Trésorerie active",1],["TP","Trésorerie passive",1],["T","Trésorerie nette",1],["CAF","CAF",2],["COUVES","Couverture des emplois stables (%)",3],["COUVCI","Couverture des capitaux investis (%)",3],["ENDET","Taux d’endettement (%)",3],["CAPREM","Capacité de remboursement (années)",3],["FFCA","Frais financiers / CA (%)",3]];
 function renderAtelier(){
-  var h="<div class=\"hero sm\"><div class=\"lab\">Atelier calcul · sujets générés</div><h1>Un bilan neuf à chaque clic</h1><p class=\"lead\">Le générateur fabrique une entreprise cohérente (bilan équilibré, compte de résultat, annexe) : tu calcules, il corrige poste par poste et te dit <b>quoi écrire</b>. Niveau 1 : bilan sans piège. Niveau 2 : CBC, EENE, comptes de régularisation, hors exploitation. Niveau 3 : bilan en valeurs nettes avec amortissements en annexe, crédit-bail, comptes courants, provisions justifiées ou non, VMP indisponibles. Montants en k€.</p></div>";
+  var h="<div class=\"hero sm\"><div class=\"lab\">Atelier calcul · sujets générés</div><h1>Un bilan neuf à chaque clic</h1><p class=\"lead\">Le générateur fabrique une entreprise cohérente (bilan équilibré, compte de résultat, annexe) : tu calcules, il corrige poste par poste et te dit <b>quoi écrire</b>. Niveau 1 : bilan sans piège. Niveau 2 : concours bancaires courants, effets escomptés non échus, charges et produits constatés d’avance, hors exploitation. Niveau 3 : bilan en valeurs nettes avec amortissements en annexe, crédit-bail, comptes courants d’associés, provisions pour charges injustifiées. Uniquement les retraitements des exercices. Montants en k€.</p></div>";
   h+="<div class=\"card\"><div class=\"row\"><span class=\"mode\" id=\"gt\"><button data-t=\"bf\" aria-pressed=\""+(genType==="bf")+"\">Bilan fonctionnel + CAF + ratios</button><button data-t=\"sig\" aria-pressed=\""+(genType==="sig")+"\">SIG + retraitements CDB</button></span><span class=\"mode\" id=\"gl\">"+[1,2,3].map(function(l){return "<button data-l=\""+l+"\" aria-pressed=\""+(genLv===l)+"\">Niveau "+l+"</button>";}).join("")+"</span><button class=\"btn\" id=\"gnew\">Nouveau sujet</button><span class=\"mini\">"+(ST.gen.n||0)+" sujets terminés</span></div></div><div id=\"gbody\"></div>";
   $("#atelier").innerHTML=h;
   $$("#gt button").forEach(function(b){b.onclick=function(){genType=b.dataset.t;GEN=null;renderAtelier();};});
@@ -1362,7 +1678,7 @@ function drawGen(){
   if(netOnly)inf.push("Le bilan est donné en valeurs nettes. Amortissements et dépréciations cumulés : incorporelles "+fmt(g.amI)+" · corporelles "+fmt(g.amC)+" · financières "+fmt(g.amF)+" · stocks "+fmt(g.depS)+" · clients "+fmt(g.depC)+".");
   if(g.eene)inf.push("Effets escomptés non échus : "+fmt(g.eene)+".");
   if(g.cca||g.pca)inf.push("Les charges et produits constatés d’avance concernent l’exploitation.");
-  if(g.lv>=3)inf.push("Les provisions pour charges sont injustifiées."+(g.prcJ?" La provision pour risque est justifiée et sera décaissée dans l’année.":""));
+  if(g.lv>=3)inf.push("Les provisions pour charges sont injustifiées.");
   if(g.ccaAss)inf.push("Les emprunts et dettes financières divers sont des comptes courants d’associés bloqués, à considérer comme stables.");
   if(g.cb)inf.push("Crédit-bail (à retraiter dans le bilan et dans la CAF) : matériel d’une valeur de "+fmt(g.cb.vo)+", contrat de "+g.cb.du+" ans dont "+g.cb.el+" écoulé(s) à la clôture, loyer annuel "+fmt(g.cb.loyer)+" (inclus dans les charges externes).");
   if(g.vmpND)inf.push("Les VMP ne peuvent pas être considérées comme réalisables immédiatement et sans risque.");
