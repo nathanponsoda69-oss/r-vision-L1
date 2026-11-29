@@ -449,7 +449,7 @@ img.oav{width:24px;height:24px;border-radius:50%;object-fit:cover;image-renderin
   </header>
   <section class="h-tr">
     <b id="k-chest" hidden>0</b>
-    <div id="orbw" title="Les quêtes donnent des orbes · 100 orbes ouvrent un coffre"><div class="ot"><b id="k-next">0</b><span>/ 100 orbes</span><em>prochain coffre</em></div><canvas id="orbc" width="112" height="112" aria-hidden="true"></canvas></div>
+    <div id="orbw" title="Les quêtes donnent des orbes · 100 orbes ouvrent un coffre · + 1 coffre gratuit par jour (2 le week-end)"><div class="ot"><b id="k-next">0</b><span>/ 100 orbes</span><em>prochain coffre</em></div><canvas id="orbc" width="112" height="112" aria-hidden="true"></canvas></div>
     <button id="qbtn" type="button" aria-expanded="false" aria-controls="qp">[ Quêtes ]</button>
     <div id="qp" role="region" aria-label="Quêtes"></div>
     <button id="odds" type="button" aria-expanded="false">[ Taux de tirage ]</button>
@@ -1802,7 +1802,7 @@ const ST={v:1,owned:{},opened:0,luck:0,bonus:0,door:false};
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){Object.assign(ST,o);if(!ST.owned||typeof ST.owned!=='object')ST.owned={};}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
 /* ── RÈGLES (tout se règle ici) ──
-   · seuls les orbes ouvrent les coffres : ORB_PER_CHEST orbes = 1 coffre ; les orbes viennent des quêtes (voir plus bas) ;
+   · ORB_PER_CHEST orbes = 1 coffre ; les orbes viennent des quêtes (voir plus bas) ; en plus, coffre gratuit quotidien (voir FREE_WEEK) ;
    · le tirage choisit d'abord une rareté selon les poids ci-dessous, puis un objet au hasard dans cette rareté ;
    · un doublon ne donne aucun objet, mais augmente la « chance » : +LUCK_L point de poids légendaire et +LUCK_M point
      de poids mythique par doublon, jusqu'aux plafonds ; la chance retombe à zéro dès qu'un NOUVEL objet légendaire
@@ -1989,7 +1989,14 @@ function qWeekEval(w){
 }
 function qTotal(){const q=ST.q;if(!q)return 0;let t=q.bank+q.bonus;const ws={};for(const d in q.days)ws[qWeek(d)]=1;for(const w in ws)t+=qWeekEval(w).tot;return Math.floor(t);}
 function qRefresh(){try{qUpdate();ORBS=qTotal();save();}catch(e){console.warn('quêtes :',e);}}
-function chests(){return TEST?99:Math.max(0,Math.floor(ORBS/ORB_PER_CHEST)-((ST.opened|0)-(ST.q?ST.q.op0|0:0)));}
+/* COFFRE GRATUIT (29 nov. 2026) : FREE_WEEK par jour, FREE_WEEKEND le samedi et le dimanche, EN PLUS des coffres gagnés par
+   les orbes ; non cumulable (perdu s'il n'est pas ouvert dans la journée, date locale de l'appareil). Les coffres gratuits
+   s'ouvrent en premier ; ST.freeUsed les compte pour qu'ils ne soient pas déduits des orbes. Pas de coffre gratuit en mode test. */
+const FREE_WEEK=1,FREE_WEEKEND=2;
+function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function freeLeft(){if(TEST)return 0;const d=localDay();if(!ST.free||typeof ST.free!=='object'||ST.free.d!==d){const w=new Date().getDay();ST.free={d,left:(w===0||w===6)?FREE_WEEKEND:FREE_WEEK};save();}return Math.max(0,ST.free.left|0);}
+function orbChests(){return Math.max(0,Math.floor(ORBS/ORB_PER_CHEST)-Math.max(0,(ST.opened|0)-(ST.freeUsed|0)-(ST.q?ST.q.op0|0:0)));}
+function chests(){return TEST?99:orbChests()+freeLeft();}
 function orbNext(){return ORBS%ORB_PER_CHEST;}
 /* panneau des quêtes */
 function qRow(x){
@@ -2006,7 +2013,7 @@ function qPanel(){
   el.innerHTML='<div class="q-h"><span>Aujourd’hui</span><em><i class="orb"></i>'+E.tot+' / '+ORB_PER_CHEST+' pour un coffre'+(reset?' · nouvelles quêtes à '+reset:'')+'</em></div>'+
     '<div class="q-g"><i style="width:'+Math.min(100,E.tot/ORB_PER_CHEST*100).toFixed(1)+'%"></i></div>'+E.L.map(qRow).join('')+
     '<div class="q-h"><span>Cette semaine</span><em><i class="orb"></i>+'+wk+' · jusqu’à dimanche</em></div>'+W.L.map(qRow).join('')+
-    '<p>Deux quêtes de fond chaque jour, quatre autres qui changent tous les jours (✦). Tout est mesuré dans tes cours : temps actif, quiz et vrai / faux, flashcards, XP, succès. '+ORB_PER_CHEST+' orbes = 1 coffre. '+
+    '<p>Deux quêtes de fond chaque jour, quatre autres qui changent tous les jours (✦). Tout est mesuré dans tes cours : temps actif, quiz et vrai / faux, flashcards, XP, succès. '+ORB_PER_CHEST+' orbes = 1 coffre. En plus, un coffre gratuit chaque jour (deux le samedi et le dimanche), à ouvrir dans la journée'+(freeLeft()>0?' : '+freeLeft()+' t’attend'+(freeLeft()>1?'ent':'')+' aujourd’hui':'')+'. '+
     'Total : '+ORBS+' orbes'+(TEST?' (mode test : les coffres restent illimités)':'')+'.</p>';
 }
 function qToast(){
@@ -2098,7 +2105,7 @@ function setView(v,keepFocus){
   if(room===2)onlStep(v);
   if(v==='classement'&&!MOBILE)tip('Clique sur le tableau pour l’agrandir',4200);
   else if(v==='salle')tip(MOBILE?'Glisse vers la gauche : le tableau, puis ton compte':'Molette ou flèches : le tableau, puis ton compte',4600);
-  if(v==='coffre')tip(chests()>0?'Clique sur le coffre pour l’ouvrir':(TEST?'':'Aucun coffre pour l’instant — '+orbNext()+' / '+ORB_PER_CHEST+' orbes · voir [ Quêtes ]'),4200);
+  if(v==='coffre')tip(chests()>0?'Clique sur le coffre pour l’ouvrir'+(freeLeft()>0?' · '+freeLeft()+' coffre'+(freeLeft()>1?'s':'')+' gratuit'+(freeLeft()>1?'s':'')+' aujourd’hui':''):(TEST?'':'Aucun coffre pour l’instant — '+orbNext()+' / '+ORB_PER_CHEST+' orbes · coffre gratuit demain · voir [ Quêtes ]'),4200);
   else if(v==='vitrine')tip(MOBILE?'Glisse pour longer les rayons — touche un objet':'Fais glisser (ou molette, flèches) pour longer les rayons — clique un objet',5200);
   else if(v==='porte'&&!ST.door)tip('Un courant d’air passe sous ce rayonnage… '+ownedBase()+' / 20',4200);
 }
@@ -2223,7 +2230,8 @@ function sfxSuspense(dur){const c=actx();if(!c||dur<.6)return;try{const t=c.curr
   o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.7);}catch(e){}}
 function openChest(forceRi){
   if(SEQ.run||DOOR.run)return;
-  if(chests()<=0){tip('Aucun coffre — '+orbNext()+' / '+ORB_PER_CHEST+' orbes avant le prochain · voir [ Quêtes ]',3600);return;}
+  if(chests()<=0){tip('Aucun coffre — '+orbNext()+' / '+ORB_PER_CHEST+' orbes avant le prochain · coffre gratuit demain · voir [ Quêtes ]',3600);return;}
+  if(!TEST&&freeLeft()>0){ST.free.left=(ST.free.left|0)-1;ST.freeUsed=(ST.freeUsed|0)+1;save();}   // le coffre gratuit du jour part en premier
   closeCard();setView('coffre',true);tip('');
   Object.assign(SEQ,{run:true,wait:false,t:0,res:roll(TEST?forceRi:undefined),obj:null,aura:null,closing:0,again:false,revealed:false,shown:false});hud();sfxCreak();sfxSuspense(DROP[SEQ.res.ri].pre);
 }
