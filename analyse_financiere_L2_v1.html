@@ -737,7 +737,113 @@ table.tw td:first-child{font-weight:700;color:var(--hd)}
 </div>
 </div>
 
-<div class="panel" id="formules"></div><div class="panel" id="arbre"></div><div class="panel" id="tri"></div><div class="panel" id="indices"></div><div class="panel" id="atelier"></div><div class="panel" id="comment"></div><div class="panel" id="qcm"></div><div class="panel" id="cas"></div><div class="panel" id="succes"></div>
+<div class="panel" id="formules"></div><div class="panel" id="arbre"></div><div class="panel" id="tri"></div><div class="panel" id="indices"></div><div class="panel" id="atelier"></div><div class="panel" id="comment"></div><div class="panel" id="qcm"></div><div class="panel" id="cas"></div><div class="panel" id="pieges">
+<div class="hero sm"><div class="lab">Mes pièges · cas Vinpai · 30 novembre</div><h1>Tes erreurs, démontées une par une</h1><p class="lead">Construit à partir de <b>ton</b> tableur Vinpai. Chaque erreur est décomposée en quatre temps : <b>ce que tu as fait</b>, <b>pourquoi c’est faux</b>, <b>la règle</b>, et surtout <b>le contrôle qui l’attrape</b>, pour que tu la repères seul le jour de l’examen. Ensuite, tu t’entraînes : chasse à l’erreur et QCM « Mes pièges ».</p>
+<div class="row"><button class="btn sm" data-sc="pg-chasse">Chasse à l’erreur ↓</button><button class="btn sm g" id="pgqcm">QCM « Mes pièges »</button><button class="btn sm g" data-sc="pg-check">Checklist avant de rendre ↓</button></div></div>
+
+<section class="card"><div class="lab">Vue d’ensemble</div><h2>Cinq familles d’erreurs, une seule cause racine</h2>
+<div class="tbw"><table class="tb"><tr><th>Étape</th><th>Ton erreur</th><th>Le réflexe</th><th>Chiffre juste</th></tr>
+<tr><td>CAF</td><td>Neutralisé ce qui « n’est pas encaissable » (stocks, production stockée, change, impôt) ; oublié les cessions</td><td>Je ne retire que <b>quatre familles</b> : dotations, reprises, cessions, quote-part de subvention</td><td>2023 : −2 796 935</td></tr>
+<tr><td>SIG</td><td>Doute sur les charges externes (VA) et les autres charges (EBE)</td><td>Charges externes → VA ; autres charges → <b>après</b> l’EBE</td><td>VA 1 148 020 · EBE −1 146 508</td></tr>
+<tr><td>Bilan fonctionnel</td><td>Emprunts dans les dettes d’exploitation, puis découvert retiré du mauvais endroit</td><td>Emprunts <b>moins</b> CBC → ressources stables ; CBC → trésorerie passive, <b>une seule fois</b></td><td>RS 7 116 730 / 9 351 907</td></tr>
+<tr><td>Ratios</td><td>Dénominateur de l’endettement, DMLT échangées, colonnes inversées, pas d’unité</td><td>Formule de l’annexe 4 recopiée en toutes lettres, puis contrôle de vraisemblance</td><td>voir carte 4</td></tr>
+<tr><td>Méthode</td><td>Énoncé rangé 2023 | 2022, tableau rangé 2022 | 2023</td><td>Le doigt sur l’en-tête de colonne avant chaque chiffre recopié</td><td>—</td></tr></table></div>
+<div class="why"><small>La cause racine</small>Presque toutes tes erreurs ont la même origine : tu as appliqué une <b>intuition juste dans son esprit</b> (« on enlève ce qui ne se paie pas », « le découvert, c’est de la dette bancaire ») sans vérifier la <b>règle exacte</b>. Le remède n’est pas d’apprendre plus, c’est de <b>contrôler</b> : chaque carte ci-dessous se termine par le test qui t’aurait arrêté.</div>
+</section>
+
+<section class="card err-card"><div class="lab">Erreur 1 · CAF</div><h2>« Encaissable » n’est pas « déjà encaissé »</h2>
+<div class="vig"><small>Ce que tu as fait</small>Ta CAF 2023 retirait tout ce qui te semblait ne pas faire bouger d’argent : les <b>variations de stocks</b> (411 034 et 5 269), la <b>production stockée</b> (14 334), les <b>différences de change</b> (28 158 et 9 566) et l’<b>impôt</b> (−137 305). Et elle <b>oubliait les cessions</b> (+26 673 et −11 514).</div>
+<p><b>Pourquoi c’est faux, en chaîne :</b></p>
+<ul>
+<li><b>Variation de stock</b> : elle transforme des <b>achats</b> (payés ou à payer) en <b>consommations</b>. De l’argent a bien bougé, seulement pas au même rythme que la consommation. Ce décalage de rythme, c’est le <b>BFR</b> : il est traité <b>après</b> la CAF, dans « flux de trésorerie = CAF − variation du BFR ». Le neutraliser dans la CAF le compterait deux fois.</li>
+<li><b>Production stockée</b> : même logique côté production. Le stock de produits finis est évalué au <b>coût</b> de charges qui ont été décaissées (matières, salaires). Le décalage relève, lui aussi, du BFR.</li>
+<li><b>Différences de change</b> : un paiement en devises a réellement coûté ou rapporté plus que prévu. C’est de l’argent réel.</li>
+<li><b>Impôt sur les bénéfices</b> : il se paie (ou, comme ici, un crédit d’impôt s’encaisse). Argent réel, donc il reste.</li>
+<li><b>Cessions</b> : l’argent est réel, mais il vient d’un <b>désinvestissement</b>, pas de l’activité. On le sort de la CAF pour le placer dans le tableau de financement : + valeur comptable des éléments cédés (charge sans sortie d’argent), − produit de cession.</li>
+</ul>
+<div class="chain"><span>La CAF est un flux <b>potentiel</b></span><i>→</i><span>elle garde tout ce qui deviendra de l’argent <b>un jour</b></span><i>→</i><span>elle retire ce qui ne deviendra <b>jamais</b> de l’argent (calculé)</span><i>→</i><span>et ce qui relève de l’<b>investissement</b> (cessions)</span></div>
+<div class="verb">CAF = résultat net + dotations aux amortissements, dépréciations et provisions − reprises + valeur comptable des éléments d’actif cédés − produits des cessions d’éléments d’actif − quote-part des subventions d’investissement virée au résultat.</div>
+<div class="why"><small>Le contrôle qui l’attrape</small><b>1.</b> La liste fermée : je ne touche qu’à <b>quatre familles</b> (dotations, reprises, cessions, quote-part de subvention), aux <b>trois étages</b> (exploitation, financier, exceptionnel). Une ligne qui n’est pas dans la liste reste dans la CAF.<br><b>2.</b> La double méthode : la CAF soustractive part de l’EBE et <b>garde</b> le change et l’impôt. Vinpai : −1 146 508 + 184 − 114 323 + 54 668 − 429 030 + 9 883 − 1 309 114 + 137 305 = <b>−2 796 935</b>, le même chiffre que l’additive. Si tes deux méthodes divergent, une neutralisation est en trop ou en moins.</div>
+<div class="eco"><small>Le pont économique</small>C’est la distinction des économistes entre <b>flux réel</b> et <b>calendrier de paiement</b>. La CAF mesure ce que l’activité <b>engendre</b> ; le BFR mesure ce que le calendrier <b>immobilise</b>. Les mélanger, c’est confondre la richesse produite par un champ et la date à laquelle on vend la récolte.</div>
+</section>
+
+<section class="card err-card"><div class="lab">Erreur 2 · SIG</div><h2>Ce que les autres ont créé, et ce qui vient après l’EBE</h2>
+<div class="vig"><small>Tes deux doutes</small>« Pourquoi enlève-t-on les charges externes ? » et « Les autres charges, c’est à l’EBE qu’on les enlève ? »</div>
+<ul>
+<li><b>Charges externes dans la VA</b> : la valeur ajoutée mesure la richesse créée <b>par l’entreprise elle-même</b>. Les loyers, la sous-traitance, l’énergie, les honoraires rémunèrent le travail <b>d’autres entreprises</b> : cette richesse-là ne lui appartient pas, on la retire avec les matières.</li>
+<li><b>Autres charges</b> : <b>non</b>, pas à l’EBE. L’EBE ne retient que trois éléments après la VA : subventions d’exploitation, impôts et taxes, charges de personnel. Les autres charges et autres produits, les dotations et les reprises viennent ensuite, au <b>résultat d’exploitation</b>. Raison : l’EBE mesure la performance <b>brute</b> du cycle d’exploitation, avant toute politique d’amortissement et tout élément divers.</li>
+</ul>
+<div class="verb">VA = marge commerciale + production de l’exercice − consommations de l’exercice en provenance des tiers.</div>
+<div class="verb">EBE = VA + subventions d’exploitation − impôts, taxes et versements assimilés − charges de personnel.</div>
+<div class="why"><small>Le contrôle qui l’attrape</small>Continue l’escalier jusqu’au <b>résultat d’exploitation</b> et compare-le au compte de résultat de l’énoncé : −1 146 508 + 195 474 + 184 − 571 863 − 114 323 = <b>−1 637 036</b>, exactement la ligne « 1 · Résultat d’exploitation ». Si les autres charges étaient déjà dans ton EBE, tu les retirerais deux fois et l’égalité casserait.</div>
+<div class="tbw"><table class="tb"><tr><th>Vinpai 2023</th><th>Calcul</th><th>Résultat</th></tr>
+<tr><td>Marge commerciale</td><td>578 609 − (123 640 − 5 269)</td><td>460 238</td></tr>
+<tr><td>Production</td><td>7 321 956 − 14 334 + 367 349</td><td>7 674 971</td></tr>
+<tr><td>Consommations</td><td>4 400 592 − 411 034 + 2 997 631</td><td>6 987 189</td></tr>
+<tr><td>VA</td><td>460 238 + 7 674 971 − 6 987 189</td><td>1 148 020</td></tr>
+<tr><td>EBE</td><td>1 148 020 + 29 162 − 47 008 − 1 688 466 − 588 216</td><td>−1 146 508</td></tr></table></div>
+</section>
+
+<section class="card err-card"><div class="lab">Erreur 3 · Bilan fonctionnel</div><h2>Le découvert est déjà dans les emprunts</h2>
+<div class="vig"><small>Ce que tu as fait, en trois essais</small><b>Essai 1</b> : les emprunts (5 773 754 en 2022) rangés dans les <b>dettes d’exploitation</b> : ressources stables à 1,55 M€ au lieu de 7,12 M€.<br><b>Essai 2</b> : le découvert <b>ajouté</b> aux ressources stables et aux dettes d’exploitation : compté trois fois (avec la trésorerie passive). Plus une coquille : 4 070 au lieu de 4 074.<br><b>Essai 3</b> : emprunts bien passés en ressources stables, mais <b>entiers</b>, et le découvert <b>retiré des dettes d’exploitation</b> (<span class="mono">=-4074+84040+1688678</span>) au lieu d’être retiré des emprunts.</div>
+<ul>
+<li><b>« (1) dont concours bancaires courants »</b> : « dont » veut dire <b>inclus dans</b>. Les 4 189 829 d’emprunts bancaires de 2022 contiennent déjà les 207 482 de découvert. On ne l’ajoute jamais ; on le <b>retire</b> des emprunts pour le déplacer.</li>
+<li><b>Le bilan fonctionnel range par fonction, pas par nom</b> : un emprunt remboursable à plus d’un an finance le long terme → ressources stables ; un découvert, révocable à tout moment, est de la trésorerie négative → trésorerie passive ; les fournisseurs et avances reçues naissent du cycle d’exploitation → passif d’exploitation.</li>
+<li>Le découvert n’a <b>jamais</b> été dans les dettes d’exploitation : le retirer de là crée une erreur au lieu d’en corriger une.</li>
+</ul>
+<div class="verb">Dettes financières hors concours bancaires courants → ressources stables. Concours bancaires courants + effets escomptés non échus → trésorerie passive. Effets escomptés non échus → aussi en créances clients (actif circulant d’exploitation).</div>
+<div class="why"><small>Le contrôle qui l’attrape, et celui qui ne l’attrape pas</small><b>T = FRNG − BFR ne voit rien</b> : déplacer 207 482 des dettes d’exploitation vers les ressources stables gonfle le FRNG <b>et</b> le BFR du même montant. Ta trésorerie tombait juste (−74 975) alors que FRNG et BFR étaient faux. Ce contrôle attrape les <b>oublis</b>, pas les <b>déplacements</b>.<br>Les trois contrôles qui marchent :<br><b>1.</b> Ressources stables − capitaux propres − amortissements − provisions = <b>exactement</b> emprunts − CBC (5 566 272 en 2022, 4 480 581 en 2023).<br><b>2.</b> Relis les dettes d’exploitation : aucun mot « emprunt », « banque » ou « concours » ne doit y figurer.<br><b>3.</b> Le découvert apparaît <b>une seule fois</b> dans tout le bilan fonctionnel : en trésorerie passive.</div>
+<div class="tbw"><table class="tb"><tr><th>Chiffres justes</th><th>2022</th><th>2023</th></tr>
+<tr><td>Ressources stables</td><td>7 116 730</td><td>9 351 907</td></tr>
+<tr><td>Passif d’exploitation</td><td>1 444 884</td><td>1 772 718</td></tr>
+<tr><td>Trésorerie passive (CBC + EENE)</td><td>507 482</td><td>304 074</td></tr>
+<tr><td>FRNG</td><td>1 657 863</td><td>1 926 236</td></tr>
+<tr><td>BFR (BFRE + BFRHE)</td><td>1 732 838</td><td>1 961 380</td></tr>
+<tr><td>Trésorerie nette</td><td>−74 975</td><td>−35 144</td></tr></table></div>
+</section>
+
+<section class="card err-card"><div class="lab">Erreur 4 · Ratios</div><h2>Recopier la formule de l’annexe, puis tester la vraisemblance</h2>
+<div class="tbw"><table class="tb"><tr><th>Ratio</th><th>Ton erreur</th><th>La règle</th><th>2022</th><th>2023</th></tr>
+<tr><td>Taux d’endettement</td><td>0,63 puis 19,63 : dénominateur trop gros, puis numérateur gonflé et colonnes inversées</td><td>Endettement financier <b>CBC compris</b> + EENE, divisé par les capitaux propres</td><td>6 073 754 / 434 969 = <b>1 396 %</b></td><td>4 784 655 / 2 359 865 = <b>203 %</b></td></tr>
+<tr><td>Capacité de remboursement</td><td>DMLT 2022 et 2023 échangées (−2,99 et −1,99)</td><td>DMLT = emprunts <b>hors CBC</b> ; CAF 2022 lue en annexe 3</td><td>5 566 272 / −1 500 000 = <b>−3,71</b></td><td>4 480 581 / −2 796 935 = <b>−1,60</b></td></tr>
+<tr><td>Frais financiers / CA</td><td>Les deux résultats justes, dans la mauvaise colonne</td><td>Intérêts et charges assimilées / CA net</td><td>230 967 / 6 221 009 = <b>3,71 %</b></td><td>400 872 / 7 900 565 = <b>5,07 %</b></td></tr>
+<tr><td>Couverture des capitaux investis</td><td>Juste, mais écrit 0,98957479</td><td>Toujours une unité : %, années, jours</td><td><b>98,96 %</b></td><td><b>99,63 %</b></td></tr></table></div>
+<ul>
+<li><b>Le découvert change de camp selon le ratio</b> : le taux d’endettement mesure <b>tout</b> ce qui est dû aux banques (CBC et EENE compris) ; la capacité de remboursement mesure le temps pour rembourser les dettes <b>longues</b> (hors CBC). Même ligne de l’énoncé, deux traitements.</li>
+<li><b>Ratio négatif</b> : −1,60 ne veut pas dire « 1,6 an ». Avec une CAF négative, l’activité ne rembourse rien : le ratio <b>n’a pas de sens</b>, et c’est précisément ce qu’il faut écrire.</li>
+<li><b>Variante à vérifier dans ton cours</b> : si ton professeur définit les « ressources propres » comme capitaux propres + amortissements + provisions, le taux d’endettement devient 3,92 en 2022 et 0,98 en 2023. Le corrigé de ce site retient les capitaux propres.</li>
+</ul>
+<div class="verb">Taux d’endettement = endettement (dont EENE) / ressources propres. Capacité de remboursement = DMLT / CAF. Charges financières = frais financiers / CA.</div>
+<div class="why"><small>Les trois contrôles de vraisemblance</small><b>1. L’ordre de grandeur</b> : 6 M€ de dettes pour 0,43 M€ de capitaux propres, le ratio vaut forcément environ 14. Un résultat de 0,63 est impossible.<br><b>2. Le sens d’évolution</b> : en 2023, une augmentation de capital (prime d’émission de 1,6 M€ à 5,4 M€) renforce les capitaux propres, donc l’endettement relatif <b>baisse</b>. Ton tableau qui le faisait monter avait les colonnes inversées.<br><b>3. Le signe</b> : CAF négative → capacité de remboursement négative → phrase de commentaire, pas une durée.</div>
+</section>
+
+<section class="card err-card"><div class="lab">Erreur 5 · Méthode</div><h2>La cause racine : l’ordre des colonnes</h2>
+<p>Le bilan et le compte de résultat de Vinpai donnent <b>2023 à gauche, 2022 à droite</b> (N, puis N-1). Ton tableau va de 2022 à 2023. À chaque recopie, tu traverses l’énoncé dans le sens inverse : trois de tes erreurs de ratios viennent de là, pas d’une incompréhension.</p>
+<ul>
+<li><b>Réflexe papier</b> : avant de recopier un chiffre, pose le doigt sur l’en-tête de la colonne de l’énoncé et lis l’année.</li>
+<li><b>Réflexe Excel</b> : saisis l’énoncé <b>une fois</b> dans une feuille, puis calcule avec des <b>références de cellules</b> (<span class="mono">=B12+B13</span>) plutôt qu’en retapant les nombres. Une coquille comme 4 070 pour 4 074 devient impossible, et une colonne inversée se voit tout de suite.</li>
+<li><b>Réflexe de rédaction</b> : écris la formule en toutes lettres avant le chiffre. Une erreur d’arithmétique ne coûte alors qu’une partie des points.</li>
+</ul>
+</section>
+
+<section class="card" id="pg-check"><div class="lab">Checklist avant de rendre</div><h2>Dix questions, deux minutes, toutes tes erreurs</h2>
+<ol>
+<li>Chaque chiffre recopié vient-il de la <b>bonne colonne</b> (2023 à gauche dans l’énoncé) ?</li>
+<li>CAF : n’ai-je neutralisé <b>que</b> dotations, reprises, cessions et quote-part de subvention, aux trois étages ?</li>
+<li>CAF : ai-je bien traité les <b>cessions</b> (+ valeur comptable, − prix de cession) ?</li>
+<li>EBE : n’y ai-je mis <b>ni</b> autres charges, <b>ni</b> dotations ?</li>
+<li>Bilan fonctionnel : les emprunts <b>hors CBC</b> sont-ils en ressources stables ?</li>
+<li>Le découvert apparaît-il <b>une seule fois</b>, en trésorerie passive ?</li>
+<li>Les EENE sont-ils <b>deux fois</b> : créances clients et trésorerie passive ?</li>
+<li>Taux d’endettement : CBC <b>et</b> EENE au numérateur, capitaux propres au dénominateur, résultat plausible ?</li>
+<li>Capacité de remboursement : DMLT <b>hors CBC</b> ; si la CAF est négative, l’ai-je dit au lieu de lire une durée ?</li>
+<li>Chaque ratio a-t-il son <b>unité</b>, et son évolution a-t-elle un sens économique ?</li>
+</ol>
+</section>
+
+<section class="card" id="pg-chasse"><div class="lab">Chasse à l’erreur</div><h2>Trouve les lignes fausses</h2><p class="lead">Chaque scénario reprend un calcul de Vinpai avec des erreurs, souvent <b>les tiennes</b>. Clique toutes les lignes fausses : une bonne trouvaille s’explique aussitôt, un clic sur une ligne juste compte comme une erreur. Un scénario réussi sans erreur rapporte 15 XP.</p>
+<div id="chz"></div></section>
+</div><div class="panel" id="succes"></div>
 </main>
 <footer>R·Vision · Analyse financière L2 — d’après le support de cours et de TD de D. Zurro (2026-2027), les cas Vinpai, MINI STEF et Courrier de l’Ain et leurs corrigés. Corrigé de Vinpai calculé pour ce site. Fonction score exclue (hors programme de l’évaluation).</footer>
 <div id="toasts" aria-live="polite"></div>
@@ -1251,7 +1357,32 @@ var QCM=[
 [7,"Un actif circulant qui augmente entre N-1 et N est, dans le tableau II…",["Un besoin","Un dégagement","Sans effet","Une ressource stable"],0,"Règle du cours."],
 [7,"Un passif d’exploitation qui augmente est…",["Un dégagement","Un besoin","Sans effet","Un emploi stable"],0,"Plus de crédit fournisseur = ressource."],
 [7,"La première ressource du tableau des emplois / ressources est…",["La CAF","Le résultat net","Le CA","La trésorerie"],0,"Les dividendes figurent, eux, en emplois."],
-[7,"Le tableau II s’établit à partir des variations…",["Brutes (brut N − brut N-1)","Nettes","Moyennes","Cumulées"],0,"Cours : seules les variations brutes sont prises en compte."]
+[7,"Le tableau II s’établit à partir des variations…",["Brutes (brut N − brut N-1)","Nettes","Moyennes","Cumulées"],0,"Cours : seules les variations brutes sont prises en compte."],
+/* ── 8 · Mes pièges (erreurs Vinpai du 30 novembre) ── */
+[8,"Dans la CAF additive, que fais-tu de la variation de stock de matières premières (−411 034 chez Vinpai) ?",["Rien : elle corrige des achats décaissables, son décalage relève du BFR","Je la neutralise, car elle ne fait pas bouger d’argent","Je l’ajoute toujours, quel que soit son signe","Je ne la neutralise que si elle est négative"],0,"La variation de stock transforme des achats (payés ou à payer) en consommations. Le décalage de rythme est traité par le BFR : flux de trésorerie = CAF − variation du BFR. La neutraliser dans la CAF le compterait deux fois."],
+[8,"La production stockée (−14 334 chez Vinpai) dans la CAF additive…",["Reste : elle est évaluée au coût de charges décaissées, son décalage relève du BFR","Se neutralise, car on n’a rien vendu","Se retire, car c’est un produit calculé comme une reprise","S’ajoute deux fois, une fois par méthode"],0,"Ce n’est pas un produit calculé au sens de la CAF (dotation, reprise, quote-part de subvention). Le stock de produits finis est valorisé au coût de matières et de salaires réellement payés."],
+[8,"Les différences de change (positives 9 566, négatives 28 158) dans la CAF…",["Restent : elles traduisent un gain ou une perte réels sur des paiements en devises","Se neutralisent, car ce sont des écarts comptables","Se neutralisent seulement les négatives","Se retirent car elles sont financières"],0,"Une différence de change réalisée, c’est de l’argent réellement gagné ou perdu. La CAF soustractive les garde d’ailleurs dans les produits encaissables et les charges décaissables."],
+[8,"L’impôt sur les bénéfices (−137 305, un crédit d’impôt chez Vinpai) dans la CAF additive…",["Reste dans le résultat : c’est un flux réel d’argent","Se neutralise, car il n’est pas lié à l’activité","Se rajoute pour revenir au résultat avant impôt","Se neutralise uniquement s’il est négatif"],0,"L’impôt se paie, et un crédit d’impôt s’encaisse : flux réel, donc il reste. La CAF part du résultat net, impôt compris."],
+[8,"Les cessions dans la CAF additive se traitent ainsi :",["+ valeur comptable des éléments cédés, − produits de cession","− valeur comptable des éléments cédés, + produits de cession","On ne les touche pas : l’argent de la vente est réel","On retire seulement la plus-value"],0,"Vinpai : + 26 673 et − 11 514. La valeur comptable est une charge sans sortie d’argent ; le prix de cession est de l’argent d’investissement, qui va au tableau de financement et non dans la CAF."],
+[8,"Pourquoi sort-on les cessions de la CAF alors que le prix de vente est de l’argent bien réel ?",["Parce qu’il vient d’un désinvestissement, pas de l’activité de l’année","Parce que les cessions sont toujours déficitaires","Parce que le prix n’est jamais encaissé dans l’année","Parce que la loi interdit de les compter"],0,"La CAF mesure ce que l’activité engendre. Vendre une machine, c’est réduire l’outil de production : le prix de cession apparaît en ressource dans le tableau de financement."],
+[8,"Quel test décide si une ligne sort de la CAF additive ?",["Est-ce une dotation, une reprise, une cession ou une quote-part de subvention ?","L’argent a-t-il déjà été encaissé ou décaissé à la clôture ?","La ligne est-elle exceptionnelle ?","La ligne est-elle négative ?"],0,"C’est ton piège : « encaissable » n’est pas « déjà encaissé ». La CAF garde tout ce qui deviendra de l’argent un jour ; elle ne retire que le calculé et l’investissement."],
+[8,"Ta CAF additive et ta CAF soustractive ne donnent pas le même chiffre. Que conclus-tu ?",["Une neutralisation est en trop ou en moins : les deux méthodes doivent coïncider","C’est normal, les deux méthodes mesurent deux choses différentes","Il faut garder la plus favorable","Il faut faire la moyenne des deux"],0,"Vinpai : les deux méthodes donnent −2 796 935. La soustractive garde le change et l’impôt, ce qui t’aurait montré que les neutraliser dans l’additive était faux."],
+[8,"Pourquoi les autres achats et charges externes sont-ils déduits pour calculer la VA ?",["Ils rémunèrent la richesse créée par d’autres entreprises (loyers, sous-traitance, énergie)","Parce que ce sont des charges calculées","Parce qu’ils sont payés au comptant","Ils ne sont pas déduits : ils viennent après l’EBE"],0,"La VA mesure la richesse créée par l’entreprise elle-même : on retire tout ce qu’elle consomme en provenance des tiers, matières et services extérieurs compris."],
+[8,"Les « autres charges » (114 323 chez Vinpai) se déduisent…",["Au résultat d’exploitation, après l’EBE","Dans l’EBE, avec les charges de personnel","Dans la VA, avec les consommations","Dans le résultat exceptionnel"],0,"EBE = VA + subventions d’exploitation − impôts et taxes − charges de personnel. Autres charges, autres produits, dotations et reprises viennent ensuite, au résultat d’exploitation."],
+[8,"Comment vérifier que ton EBE est juste ?",["Prolonger l’escalier jusqu’au résultat d’exploitation et le comparer à celui de l’énoncé","Vérifier qu’il est positif","Le comparer à la CAF, ils doivent être égaux","Vérifier qu’il est inférieur à la VA"],0,"Vinpai : −1 146 508 + 195 474 + 184 − 571 863 − 114 323 = −1 637 036, la ligne « Résultat d’exploitation » du compte de résultat."],
+[8,"Au bilan fonctionnel, les emprunts bancaires remboursables à plus d’un an (hors découvert) vont…",["En ressources stables","Au passif circulant d’exploitation","En trésorerie passive","Au passif hors exploitation"],0,"C’était ta première erreur : un emprunt long finance le long terme. Le bilan fonctionnel range par fonction, pas par nature de créancier."],
+[8,"Sous les emprunts bancaires, l’énoncé indique « (1) dont concours bancaires courants : 207 482 ». Cela signifie que…",["Les 207 482 sont déjà inclus dans les emprunts bancaires","Il faut ajouter 207 482 aux emprunts bancaires","Il faut ajouter 207 482 aux dettes fournisseurs","Il s’agit d’une dette hors bilan"],0,"« Dont » veut dire « inclus dans ». On ne l’ajoute jamais : on le retire des emprunts pour le placer en trésorerie passive."],
+[8,"Le découvert (CBC) apparaît au bilan fonctionnel…",["Une seule fois, en trésorerie passive","En trésorerie passive et en ressources stables","En trésorerie passive et au passif d’exploitation","Il disparaît du bilan fonctionnel"],0,"Ton deuxième essai le comptait trois fois. Contrôle simple : chercher le montant du découvert, il doit apparaître une seule fois."],
+[8,"Tu laisses le découvert dans les ressources stables et tu le retires des dettes d’exploitation. Que montre le contrôle T = FRNG − BFR ?",["Il reste juste : FRNG et BFR augmentent du même montant, l’erreur passe inaperçue","Il devient faux, ce qui révèle l’erreur","La trésorerie double","Le FRNG devient négatif"],0,"Ce contrôle attrape les oublis, pas les déplacements entre le haut et le bas du bilan. Contrôle qui marche : ressources stables − capitaux propres − amortissements − provisions = emprunts − CBC."],
+[8,"Les effets escomptés non échus (300 000) se placent…",["En créances clients et en trésorerie passive","Seulement en trésorerie passive","Seulement en créances clients","En ressources stables"],0,"Deux écritures : la créance existe toujours économiquement (actif d’exploitation) et la banque a fait un crédit de trésorerie (trésorerie passive)."],
+[8,"Taux d’endettement de Vinpai : que mets-tu au numérateur ?",["Tous les emprunts, découvert compris, plus les EENE","Les emprunts hors découvert","Les emprunts hors découvert et hors EENE","Le total des dettes, fournisseurs compris"],0,"L’annexe 4 précise « dont EENE ». 2022 : 5 773 754 + 300 000 = 6 073 754. Le taux d’endettement mesure tout ce qui est dû aux banques."],
+[8,"Ton taux d’endettement 2022 donne 0,63. Que conclus-tu ?",["Impossible : 6 M€ de dettes pour 0,43 M€ de capitaux propres donnent environ 14","C’est plausible : l’entreprise est peu endettée","C’est juste si on l’exprime en %","Il faut le multiplier par la CAF"],0,"Contrôle d’ordre de grandeur. Corrigé : 6 073 754 / 434 969 = 13,96, soit 1 396 %."],
+[8,"Pour la capacité de remboursement, les DMLT sont…",["Les emprunts hors concours bancaires courants","Les emprunts découvert compris","Le total des dettes","Les dettes fournisseurs et fiscales"],0,"Même ligne de l’énoncé, deux traitements : CBC compris pour l’endettement, exclus pour la capacité de remboursement. 2023 : 4 484 655 − 4 074 = 4 480 581."],
+[8,"Où trouves-tu la CAF 2022 de Vinpai pour la capacité de remboursement ?",["En annexe 3 : −1 500 000, à ne pas recalculer","Il faut la recalculer à partir du compte de résultat 2022","C’est la même que celle de 2023","Elle est égale à l’EBE 2022"],0,"L’énoncé ne demande la CAF que pour 2023 et fournit celle de 2022. 2022 : 5 566 272 / −1 500 000 = −3,71."],
+[8,"La capacité de remboursement de Vinpai vaut −1,60 en 2023. Que dois-tu écrire ?",["Le ratio n’a pas de sens : avec une CAF négative, l’activité ne peut rien rembourser","L’entreprise rembourse ses dettes en 1,6 an","L’entreprise est en excellente santé","Il faut prendre la valeur absolue"],0,"Un ratio négatif ne se lit pas comme une durée. C’est le signal central du cas : remboursement impossible par l’activité, dépendance aux apports extérieurs."],
+[8,"Le compte de résultat de Vinpai donne 2023 dans la première colonne et 2022 dans la seconde. Ton tableau va de 2022 à 2023. Quel risque ?",["Inverser les années à la recopie : c’est ce qui a faussé trois de tes ratios","Aucun, l’ordre des colonnes n’a pas d’importance","Fausser uniquement le bilan fonctionnel","Changer le signe des résultats"],0,"Frais financiers / CA : tes deux résultats étaient justes mais échangés. Réflexe : le doigt sur l’en-tête de colonne avant chaque chiffre."],
+[8,"En 2023, Vinpai a fortement augmenté son capital (prime d’émission de 1,6 M€ à 5,4 M€). Comment doit évoluer son taux d’endettement ?",["Il doit baisser : les capitaux propres augmentent fortement","Il doit monter","Il ne bouge pas","On ne peut rien prévoir"],0,"Contrôle de sens : 1 396 % en 2022 puis 203 % en 2023. Un tableau qui montre l’inverse a les colonnes inversées."],
+[8,"Ta cellule affiche 0,98957479 pour la couverture des capitaux investis. Que rends-tu ?",["98,96 %","0,98957479","0,99","1"],0,"Un ratio se rend avec son unité (%, années, jours) et un arrondi raisonnable."]
 ];
 
 /* succès : id, icône, titre, description */
@@ -1361,7 +1492,7 @@ function rr(a,b,step){step=step||10;return Math.round((a+Math.random()*(b-a))/st
 function pct(x){return Math.round(x*10000)/100;}
 
 /* ───── état ───── */
-var ST={tabs:{},days:{},qs:{},fl:{},known:{},tri:{n:0,ok:0,bestRun:0},ind:{},tree:{ok:0,n:0},gen:{n:0,lv3:0},cmt:{done:0},vin:[],verif:{},qb:[],run:0,bestRun:0,chap:{},exam:"",flashN:0};
+var ST={tabs:{},days:{},qs:{},fl:{},known:{},tri:{n:0,ok:0,bestRun:0},ind:{},tree:{ok:0,n:0},gen:{n:0,lv3:0},cmt:{done:0},vin:[],verif:{},qb:[],run:0,bestRun:0,chap:{},exam:"",flashN:0,chasse:{done:{},n:0}};
 try{var s0=JSON.parse(ls(PREF+"st")||"{}");for(var k0 in s0)ST[k0]=s0[k0];}catch(e){}
 ST.days[today()]=1;window.ST=ST;
 function save(){ls(PREF+"st",JSON.stringify(ST));}
@@ -1391,9 +1522,147 @@ function checkSuc(){
   if(XP>=1000)grant("s24");if(XP>=3000)grant("s25");
 }
 
+/* ───── Mes pièges : chasse à l’erreur (erreurs Vinpai du 30 novembre) ───── */
+/* lignes : [libellé, montant, explication si la ligne est fausse (sinon null)] */
+var CHASSE=[
+{id:"caf1",t:"CAF 2023 · les neutralisations en trop",ctx:"Un étudiant calcule la CAF 2023 de Vinpai par la méthode additive.",rows:[
+["Résultat net de l’exercice","−3 432 854",null],
+["+ Dotations des trois étages (508 412 + 63 451 + 105 299 + 163 561)","+840 723",null],
+["− Reprises des trois étages (195 474 + 5 489 + 19 000)","−219 963",null],
+["+ Valeur comptable des éléments d’actif cédés","+26 673",null],
+["− Produits des cessions d’éléments d’actif","−11 514",null],
+["Neutralisation de l’impôt sur les bénéfices","+137 305","L’impôt (ici un crédit d’impôt) est un flux réel d’argent : il reste dans le résultat, donc dans la CAF."],
+["Neutralisation des variations de stocks (411 034 + 5 269)","+416 303","Les variations de stocks corrigent des achats décaissables ; le décalage relève du BFR, traité après la CAF."],
+["Neutralisation de la production stockée","+14 334","Production stockée : valorisée au coût de charges décaissées, son décalage relève du BFR. Elle reste."],
+["Neutralisation des différences de change (28 158 − 9 566)","+18 592","Différences de change réalisées : gain ou perte réels sur des paiements en devises. Elles restent."]],
+fin:"CAF juste : −3 432 854 + 840 723 − 219 963 + 26 673 − 11 514 = <b>−2 796 935</b>. Seules quatre familles se neutralisent : dotations, reprises, cessions, quote-part de subvention."},
+{id:"caf2",t:"CAF 2023 · les oublis",ctx:"Une autre copie, qui cette fois oublie et inverse des lignes.",rows:[
+["Résultat net de l’exercice","−3 432 854",null],
+["+ Dotations d’exploitation (508 412 + 63 451)","+571 863",null],
+["+ Dotations financières","+105 299",null],
+["+ Dotations exceptionnelles","0","Oubli : 163 561 de dotations exceptionnelles. Les dotations comptent aux trois étages."],
+["− Reprises d’exploitation","−195 474",null],
+["− Reprises financières","−5 489",null],
+["− Reprises exceptionnelles","−19 000",null],
+["− Valeur comptable des éléments cédés","−26 673","Signe inversé : la valeur comptable des éléments cédés est une charge sans sortie d’argent, on l’ajoute (+26 673)."],
+["+ Produits des cessions","+11 514","Signe inversé : le prix de cession est de l’argent d’investissement, on le retire de la CAF (−11 514)."]],
+fin:"Avec les trois corrections, on retrouve −2 796 935. Les signes des cessions se retiennent par la logique : la valeur comptable est une charge « calculée » (on l’ajoute comme une dotation), le prix est un produit d’investissement (on le retire)."},
+{id:"sig1",t:"VA 2023 · les consommations",ctx:"Calcul de la valeur ajoutée de Vinpai en 2023.",rows:[
+["Marge commerciale : 578 609 − (123 640 − 5 269)","460 238",null],
+["Production : 7 321 956 − 14 334 + 367 349","7 674 971",null],
+["Consommations : achats de matières premières","4 400 592",null],
+["Consommations : variation de stock de matières premières","−411 034",null],
+["Consommations : autres achats et charges externes exclus, ce sont des frais de fonctionnement","0","Les charges externes (loyers, sous-traitance, énergie…) sont des consommations en provenance des tiers : elles entrent dans le calcul (2 997 631)."],
+["Consommations : achats de marchandises","123 640","Les achats de marchandises sont déjà dans la marge commerciale. Les compter ici les retire deux fois."],
+["VA = marge commerciale + production − consommations","formule",null]],
+fin:"Consommations justes : 4 400 592 − 411 034 + 2 997 631 = 6 987 189. VA = 460 238 + 7 674 971 − 6 987 189 = <b>1 148 020</b>."},
+{id:"sig2",t:"EBE 2023 · ce qui vient après",ctx:"À partir de la VA juste, un étudiant descend jusqu’à l’EBE.",rows:[
+["Valeur ajoutée","1 148 020",null],
+["+ Subventions d’exploitation","+29 162",null],
+["− Impôts, taxes et versements assimilés","−47 008",null],
+["− Salaires et traitements","−1 688 466",null],
+["− Charges sociales","−588 216",null],
+["− Autres charges","−114 323","Les autres charges se déduisent au résultat d’exploitation, pas à l’EBE."],
+["− Dotations aux amortissements et provisions d’exploitation","−571 863","Les dotations viennent après l’EBE : l’EBE est un solde « brut », avant toute politique d’amortissement."]],
+fin:"EBE juste : <b>−1 146 508</b>. Contrôle : −1 146 508 + 195 474 + 184 − 571 863 − 114 323 = −1 637 036, le résultat d’exploitation de l’énoncé."},
+{id:"bf1",t:"Bilan fonctionnel 2022 · premier essai",ctx:"Classement des postes du passif de Vinpai en 2022.",rows:[
+["Capitaux propres","434 969",null],
+["Amortissements et provisions (1 110 000 + 5 489)","1 115 489",null],
+["Ressources stables = capitaux propres + amortissements et provisions","1 550 458","Il manque les emprunts hors découvert (5 566 272) : un emprunt remboursable à plus d’un an finance le long terme. Ressources stables justes : 7 116 730."],
+["Passif d’exploitation : fournisseurs + avances reçues + emprunts","7 218 638","Les emprunts n’ont rien à faire dans le passif d’exploitation : il ne contient que des dettes nées du cycle d’exploitation. Juste : 1 225 885 + 218 999 = 1 444 884."],
+["Passif hors exploitation : dettes fiscales et sociales + autres dettes","700 647",null],
+["Trésorerie passive : découvert 207 482 + EENE 300 000","507 482",null]],
+fin:"Le bilan fonctionnel range par <b>fonction</b> : financement long, exploitation, trésorerie. Un emprunt est un financement long, même s’il est dû à une banque."},
+{id:"bf2",t:"Bilan fonctionnel 2023 · le découvert",ctx:"Troisième essai : les emprunts sont passés en ressources stables. Reste-t-il des erreurs ?",rows:[
+["Emplois stables","7 425 671",null],
+["Ressources stables : capitaux propres, amortissements, provisions + emprunts 4 484 655","9 355 981","Les emprunts sont pris entiers, découvert compris. Il faut retirer les 4 074 : 4 480 581, d’où 9 351 907."],
+["Actif d’exploitation (EENE compris)","3 607 844",null],
+["Passif d’exploitation : −4 074 + 84 040 + 1 688 678","1 768 644","Le découvert n’a jamais été dans les dettes d’exploitation : le retirer d’ici crée une erreur. Juste : 84 040 + 1 688 678 = 1 772 718."],
+["Actif hors exploitation","783 557",null],
+["Passif hors exploitation","657 303",null],
+["Trésorerie passive : 4 074 + 300 000","304 074",null],
+["Contrôle : T = FRNG − BFR = −35 144, donc le bilan est juste","✓","Faux raisonnement : déplacer 4 074 entre ressources stables et passif d’exploitation gonfle le FRNG et le BFR du même montant. T reste juste, l’erreur passe. Contrôle fiable : ressources stables − capitaux propres − amortissements − provisions = emprunts − CBC."]],
+fin:"FRNG juste 1 926 236 et BFR juste 1 961 380. « Dont » veut dire « inclus dans » : le découvert se retire des emprunts, et nulle part ailleurs."},
+{id:"rt1",t:"Taux d’endettement 2022",ctx:"Ratio de l’annexe 4 : endettement (dont EENE) / ressources propres.",rows:[
+["Numérateur : emprunts obligataires","1 583 925",null],
+["Numérateur : emprunts bancaires, découvert retiré","3 982 347","Pour l’endettement, le découvert reste : on mesure tout ce qui est dû aux banques. Juste : 4 189 829."],
+["Numérateur : EENE","non repris","L’annexe 4 précise « dont EENE » : + 300 000."],
+["Dénominateur : capital, primes, réserves, résultat","434 969",null],
+["Dénominateur : + emprunts à plus d’un an","+5 566 272","Ajouter les emprunts fait du dénominateur des ressources stables : on divise alors la dette par elle-même. Dénominateur juste : 434 969."],
+["Résultat exprimé en %","%",null]],
+fin:"Taux juste : 6 073 754 / 434 969 = <b>1 396 %</b>. Contrôle d’ordre de grandeur : 6 M€ de dettes pour 0,43 M€ de capitaux propres, le ratio vaut forcément environ 14."},
+{id:"rt2",t:"Capacité de remboursement",ctx:"Ratio de l’annexe 4 : DMLT / CAF, pour 2022 et 2023.",rows:[
+["Principe : DMLT = emprunts − concours bancaires courants","formule",null],
+["2022 : DMLT","4 480 581","Ce sont les DMLT de 2023 (colonne de gauche de l’énoncé). 2022 : 5 773 754 − 207 482 = 5 566 272."],
+["2022 : CAF lue en annexe 3","−1 500 000",null],
+["2023 : DMLT","5 566 272","Ce sont les DMLT de 2022. 2023 : 4 484 655 − 4 074 = 4 480 581."],
+["2023 : CAF calculée","−2 796 935",null],
+["Commentaire : « Vinpai peut rembourser ses dettes en 1,6 an »","−1,60","Un ratio négatif ne se lit pas comme une durée : CAF négative, donc remboursement impossible par l’activité."]],
+fin:"Justes : 2022 = 5 566 272 / −1 500 000 = <b>−3,71</b> ; 2023 = 4 480 581 / −2 796 935 = <b>−1,60</b>. Deux ratios négatifs, donc une phrase : l’activité ne permet pas de rembourser."},
+{id:"rt3",t:"Frais financiers / CA",ctx:"Ratio de l’annexe 4 : frais financiers / CA, pour 2022 et 2023.",rows:[
+["Numérateur : intérêts et charges assimilées","formule",null],
+["2022 : 400 872 / 7 900 565","5,07 %","Ce sont les chiffres de 2023 (colonne de gauche). 2022 : 230 967 / 6 221 009 = 3,71 %."],
+["2023 : 230 967 / 6 221 009","3,71 %","Ce sont les chiffres de 2022. 2023 : 400 872 / 7 900 565 = 5,07 %."],
+["Conclusion : « le poids des frais financiers baisse en 2023 »","↘","Conséquence de l’inversion : le poids passe de 3,71 % à 5,07 %, il augmente et dépasse le repère usuel de 5 %."]],
+fin:"Le réflexe qui évite tout ça : le doigt sur l’en-tête de colonne de l’énoncé avant chaque chiffre recopié."},
+{id:"cmt",t:"Commentaire · six phrases",ctx:"Extrait d’un commentaire de Vinpai. Clique les phrases fausses.",rows:[
+["Le FRNG est positif et progresse : les ressources stables couvrent les emplois stables.","",null],
+["La trésorerie est négative car le BFR dépasse le FRNG : la banque finance une partie de l’exploitation.","",null],
+["La CAF négative traduit une insuffisance d’autofinancement : l’activité consomme des ressources.","",null],
+["Le taux d’endettement passe de 203 % à 1 396 % : l’entreprise s’est lourdement endettée en 2023.","","Années inversées : il passe de 1 396 % (2022) à 203 % (2023), grâce à l’augmentation de capital."],
+["La capacité de remboursement de −1,6 an montre un remboursement rapide.","","Un ratio négatif n’a pas de sens comme durée : avec une CAF négative, l’activité ne rembourse rien."],
+["Les dotations aux amortissements expliquent l’EBE négatif.","","L’EBE se calcule avant les dotations. Sa cause : la VA (1,15 M€) ne couvre pas les charges de personnel (2,28 M€)."]],
+fin:"Un commentaire juste suit la chaîne constat → cause → conséquence, et chaque chiffre cité vient de la bonne année."}
+];
+var chI=-1,chFound={},chMiss=0;
+function renderChasse(){
+  var z=$("#chz");if(!z)return;ST.chasse=ST.chasse||{done:{},n:0};
+  if(chI<0){
+    var nd=Object.keys(ST.chasse.done).length;
+    var h="<div class=\"row\"><span class=\"mini\">"+nd+" / "+CHASSE.length+" scénarios réussis</span></div><div class=\"pbar\"><b style=\"width:"+(100*nd/CHASSE.length)+"%\"></b></div><div class=\"grid g3\">";
+    CHASSE.forEach(function(c,i){var d=ST.chasse.done[c.id];h+="<button class=\"ci\" data-i=\""+i+"\">"+(d!=null?"<span class=\"done\">"+(d===0?"✓ sans faute":"✓ "+d+" erreur"+(d>1?"s":""))+"</span>":"")+"<h4>"+esc(c.t)+"</h4><div class=\"mini\">"+c.rows.filter(function(r){return r[2];}).length+" ligne(s) fausse(s) à trouver</div></button>";});
+    h+="</div>";z.innerHTML=h;
+    $$("#chz .ci").forEach(function(b){b.onclick=function(){chI=+b.dataset.i;chFound={};chMiss=0;chasseT0=Date.now();renderChasse();z.scrollIntoView({block:"start"});};});
+    return;
+  }
+  var c=CHASSE[chI],nb=c.rows.filter(function(r){return r[2];}).length,nf=Object.keys(chFound).length;
+  var h="<div class=\"sticky\"><span class=\"lvl\">"+(chI+1)+" / "+CHASSE.length+"</span><b>"+esc(c.t)+"</b><span class=\"mini\">"+nf+" / "+nb+" trouvées · "+chMiss+" clic(s) sur une ligne juste</span><button class=\"btn sm g\" id=\"chback\">← Scénarios</button></div>";
+  h+="<p>"+esc(c.ctx)+" <b>Clique les "+nb+" ligne(s) fausse(s).</b></p><div class=\"tbw\"><table class=\"tb vtab clk\" id=\"chtab\">";
+  c.rows.forEach(function(r,k){h+="<tr data-k=\""+k+"\""+(chFound[k]?" class=\"hit\"":"")+"><td>"+esc(r[0])+(chFound[k]?"<div class=\"mini\" style=\"color:var(--ink);font-family:inherit;white-space:normal\">✗ "+esc(r[2])+"</div>":"")+"</td><td>"+esc(r[1])+"</td></tr>";});
+  h+="</table></div>";
+  if(nf>=nb){h+="<div class=\"fb ok\"><b>Toutes trouvées"+(chMiss?" ("+chMiss+" clic(s) en trop)":", sans faute")+".</b> "+c.fin+"</div><div class=\"row\">"+(chI+1<CHASSE.length?"<button class=\"btn sm\" id=\"chnx\">Scénario suivant →</button>":"")+"<button class=\"btn sm g\" id=\"chre\">Recommencer ce scénario</button></div>";}
+  z.innerHTML=h;
+  $("#chback").onclick=function(){chI=-1;renderChasse();};
+  if(nf>=nb){
+    if($("#chnx"))$("#chnx").onclick=function(){chI++;chFound={};chMiss=0;chasseT0=Date.now();renderChasse();};
+    $("#chre").onclick=function(){chFound={};chMiss=0;chasseT0=Date.now();renderChasse();};
+    return;
+  }
+  $$("#chtab tr[data-k]").forEach(function(tr){tr.onclick=function(){chasseClick(+tr.dataset.k,tr);};});
+}
+var chasseT0=0;
+function chasseClick(k,tr){
+  var c=CHASSE[chI];if(chFound[k])return;var bad=!!c.rows[k][2];
+  stat("chasse",bad,0,"ch_"+c.id+"_"+k);
+  if(!bad){chMiss++;tr.classList.add("miss");setTimeout(function(){tr.classList.remove("miss");},700);var s=$("#chz .sticky .mini");if(s)s.textContent=Object.keys(chFound).length+" / "+c.rows.filter(function(r){return r[2];}).length+" trouvées · "+chMiss+" clic(s) sur une ligne juste";return;}
+  chFound[k]=1;
+  var nb=c.rows.filter(function(r){return r[2];}).length;
+  if(Object.keys(chFound).length>=nb){
+    var prev=ST.chasse.done[c.id];ST.chasse.n=(ST.chasse.n||0)+1;
+    if(prev==null)add(chMiss===0?15:8,"Chasse à l’erreur · "+c.t);else if(chMiss<prev&&chMiss===0)add(5,"Scénario refait sans faute");
+    ST.chasse.done[c.id]=prev==null?chMiss:Math.min(prev,chMiss);save();
+  }
+  renderChasse();
+}
+function renderPieges(){
+  chI=-1;renderChasse();
+  $$("#pieges [data-sc]").forEach(function(x){x.onclick=function(){var t=document.getElementById(x.dataset.sc);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};});
+  var b=$("#pgqcm");if(b)b.onclick=function(){goTab("qcm");startQcm("8",false);};
+}
+
 /* ───── navigation ───── */
-var TABS=[["home","Accueil"],["methode","Méthode"],["cours","Cours"],["formules","Formules"],["arbre","Quel ratio ?"],["tri","Retraitements"],["indices","Indices Vinpai"],["atelier","Atelier calcul"],["comment","Commentaire"],["qcm","QCM"],["cas","Cas & examen"],["succes","Succès"]];
-var RENDER={home:renderHome,formules:renderFormules,arbre:renderArbre,tri:renderTri,indices:renderIndices,atelier:renderAtelier,comment:renderComment,qcm:renderQcmSetup,cas:renderCas,succes:renderSucces};
+var TABS=[["home","Accueil"],["methode","Méthode"],["cours","Cours"],["formules","Formules"],["arbre","Quel ratio ?"],["tri","Retraitements"],["indices","Indices Vinpai"],["atelier","Atelier calcul"],["comment","Commentaire"],["qcm","QCM"],["cas","Cas & examen"],["pieges","Mes pièges"],["succes","Succès"]];
+var RENDER={home:renderHome,formules:renderFormules,arbre:renderArbre,tri:renderTri,indices:renderIndices,atelier:renderAtelier,comment:renderComment,qcm:renderQcmSetup,cas:renderCas,pieges:renderPieges,succes:renderSucces};
 var RENDERED={};
 function goTab(id){
   if(!TABS.some(function(t){return t[0]===id;}))id="home";
@@ -1483,7 +1752,7 @@ function renderHome(){
   var h="<div class=\"hero\"><div class=\"lab\">R·Vision · L2 Droit-Finance · Analyse financière</div><h1>Trouver, retraiter, calculer, dire</h1><p class=\"lead\">Tout ce qu’il faut pour résoudre un cas type <b>Vinpai</b> à l’examen : les formules à savoir mot pour mot, <b>quand</b> les utiliser, <b>où</b> trouver les chiffres dans l’énoncé, et surtout <b>quoi écrire</b> dans le commentaire. Plus le QCM de cours.</p>";
   h+="<div class=\"kpi\"><div><b>"+(d>=0?d:"—")+"</b><small>jours avant l’examen</small></div><div><b>"+nk+"/"+FORM.length+"</b><small>formules sues</small></div><div><b>"+q.seen+"/"+QCM.length+"</b><small>QCM vus · "+q.acc+" % justes</small></div><div><b>"+(ST.gen.n||0)+"</b><small>sujets d’atelier terminés</small></div><div><b>"+(bestV?bestV+" %":"—")+"</b><small>meilleur Vinpai</small></div><div><b>"+(bestQ?bestQ+" %":"—")+"</b><small>meilleur QCM blanc</small></div></div>";
   h+="<div class=\"row\"><span class=\"mini\">Date de l’examen :</span><input type=\"date\" id=\"exd\" value=\""+examDate()+"\" class=\"dinp\"></div></div>";
-  h+="<div class=\"card\"><div class=\"lab\">La chaîne à maîtriser</div><div class=\"chain big4\"><span><b>1 · Trouver</b><br><small>où est l’info dans l’énoncé</small></span><i>→</i><span><b>2 · Retraiter</b><br><small>CBC, EENE, brut, crédit-bail…</small></span><i>→</i><span><b>3 · Calculer</b><br><small>la bonne formule, au bon moment</small></span><i>→</i><span><b>4 · Dire</b><br><small>constat → cause → conséquence</small></span></div><div class=\"row\"><button class=\"btn sm g\" data-go=\"indices\">1 · Indices Vinpai</button><button class=\"btn sm g\" data-go=\"tri\">2 · Retraitements</button><button class=\"btn sm g\" data-go=\"atelier\">3 · Atelier calcul</button><button class=\"btn sm g\" data-go=\"comment\">4 · Commentaire</button></div></div>";
+  h+="<div class=\"card\"><div class=\"lab\">La chaîne à maîtriser</div><div class=\"chain big4\"><span><b>1 · Trouver</b><br><small>où est l’info dans l’énoncé</small></span><i>→</i><span><b>2 · Retraiter</b><br><small>CBC, EENE, brut, crédit-bail…</small></span><i>→</i><span><b>3 · Calculer</b><br><small>la bonne formule, au bon moment</small></span><i>→</i><span><b>4 · Dire</b><br><small>constat → cause → conséquence</small></span></div><div class=\"row\"><button class=\"btn sm g\" data-go=\"indices\">1 · Indices Vinpai</button><button class=\"btn sm g\" data-go=\"tri\">2 · Retraitements</button><button class=\"btn sm g\" data-go=\"atelier\">3 · Atelier calcul</button><button class=\"btn sm g\" data-go=\"comment\">4 · Commentaire</button><button class=\"btn sm\" data-go=\"pieges\">Mes pièges : tes erreurs Vinpai</button></div></div>";
   h+="<div class=\"card\"><div class=\"lab\">Ton plan sur deux semaines</div><h2>Une heure par jour, dans cet ordre</h2><div class=\"grid g3\">";
   PLAN.forEach(function(p,i){var cur=(14-i)===d;h+="<div class=\"day"+(cur?" today":"")+"\"><h4>"+p[0]+" · "+p[1]+(cur?" <span class=\"chip on\">aujourd’hui</span>":"")+"</h4><div class=\"mini\">"+p[2]+"</div></div>";});
   h+="</div><p class=\"note\">Le plan se cale sur la date d’examen ci-dessus. Si tu as pris du retard, fusionne deux jours plutôt que de sauter les retraitements (J-11, J-10) ou le commentaire (J-7).</p></div>";
@@ -1840,7 +2109,7 @@ function drawPhr(){$("#phr").innerHTML="<div class=\"grid g2\">"+PHR.map(functio
 
 /* ───── QCM ───── */
 var qcmS=null,qbTimer=null;
-var QCH={0:"Bases",1:"SIG",2:"CAF",3:"Bilan fonctionnel",4:"Retraitements",5:"Ratios",6:"Rentabilité",7:"Tableau de financement"};
+var QCH={0:"Bases",1:"SIG",2:"CAF",3:"Bilan fonctionnel",4:"Retraitements",5:"Ratios",6:"Rentabilité",7:"Tableau de financement",8:"Mes pièges"};
 function renderQcmSetup(){
   if(qbTimer){clearInterval(qbTimer);qbTimer=null;}
   var h="<div class=\"hero sm\"><div class=\"lab\">QCM de cours · "+QCM.length+" questions</div><h1>La partie QCM de l’examen</h1><p class=\"lead\">Des questions qui font raisonner (calculs éclairs, configurations FRNG / BFR / T, retraitements), pas seulement réciter. Les questions ratées reviennent plus souvent. Le <b>QCM blanc</b> : 20 questions, 15 minutes, correction à la fin.</p></div><div class=\"card\"><div class=\"lab\">Entraînement par chapitre</div><div class=\"grid g4\">";
