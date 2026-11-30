@@ -704,6 +704,7 @@ a.lvl:hover{color:#fff;}
     <a class="mono lvl" href="l2.html" data-scr>[ L2 ]</a>
     <a class="mono lvl" href="bibliotheque.html" data-scr aria-label="Bibliothèque : collection d'objets" title="Bibliothèque">[ BIB ]</a>
   </nav>
+  <script>/* profil et portrait affichés dès l'ouverture (la scène 3D les redessine ensuite à l'identique) */(function(){try{var u=localStorage.getItem('rvision_current_user')||'',c=document.getElementById('prof');if(!u||!c)return;var e=function(t){return String(t).replace(/[&<>"]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x];});};c.innerHTML='<i>'+e(u.charAt(0).toUpperCase())+'</i>'+'<span class="pn">'+e(u)+'</span>';c.title='Profil actif — changer de profil';if(window.RVAV&&RVAV.paint)RVAV.paint(c.querySelector('i'),u);}catch(x){}})();</script>
   <div id="tags" aria-hidden="true"></div>
   <div id="capcur" aria-hidden="true"></div>
 </div>
