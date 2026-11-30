@@ -1818,6 +1818,8 @@ function mergeSt(o){
   if(o.free&&typeof o.free==='object'&&o.free.d){
     if(!ST.free||typeof ST.free!=='object'||String(o.free.d)>String(ST.free.d)){ST.free={d:o.free.d,left:o.free.left|0};gain=true;}
     else if(o.free.d===ST.free.d&&(o.free.left|0)<(ST.free.left|0)){ST.free.left=o.free.left|0;gain=true;}}
+  for(const f of ['gift','giftUsed']){const g=o[f];if(g&&typeof g==='object'&&g.d){const m=ST[f];
+    if(!m||typeof m!=='object'||String(g.d)>String(m.d)||(g.d===m.d&&(g.n|0)>(m.n|0))){ST[f]={d:g.d,n:g.n|0};gain=true;}}}
   if(o.q&&typeof o.q==='object'){
     if(!ST.q||typeof ST.q!=='object')ST.q=o.q;
     else{if((+o.q.bank||0)>(+ST.q.bank||0))ST.q.bank=+o.q.bank;if((+o.q.bonus||0)>(+ST.q.bonus||0))ST.q.bonus=+o.q.bonus;}}
@@ -1826,7 +1828,7 @@ function mergeSt(o){
 function load(){const o=readStored();if(o){if(!LOADED){Object.assign(ST,o);if(!ST.owned||typeof ST.owned!=='object')ST.owned={};}else mergeSt(o);}LOADED=true;}
 /* version de la page : un onglet resté ouvert sur une version plus ancienne cesse d'écrire dès qu'une version plus
    récente s'ouvre ailleurs (et propose de se recharger). À INCRÉMENTER à chaque mise à jour de la bibliothèque. */
-const BUILD='2026-11-30a',BUILD_KEY='rvision_biblio_build';
+const BUILD='2026-11-30b',BUILD_KEY='rvision_biblio_build';
 let STALE_BUILD=false;
 function buildCheck(){try{const b=localStorage.getItem(BUILD_KEY)||'';if(b>BUILD){if(!STALE_BUILD){STALE_BUILD=true;staleBuildWarn();}}else if(b<BUILD&&!TEST)localStorage.setItem(BUILD_KEY,BUILD);}catch(e){}}
 function save(){if(STALE_BUILD)return;try{mergeSt(readStored());ST.bv=BUILD;localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
@@ -2050,7 +2052,11 @@ const FREE_WEEK=1,FREE_WEEKEND=2;
 function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function freeLeft(){if(TEST)return 0;const d=localDay();if(!ST.free||typeof ST.free!=='object'||ST.free.d!==d){const w=new Date().getDay();ST.free={d,left:(w===0||w===6)?FREE_WEEKEND:FREE_WEEK};save();}return Math.max(0,ST.free.left|0);}
 function orbChests(){return Math.max(0,Math.floor(ORBS/ORB_PER_CHEST)-Math.max(0,(ST.opened|0)-(ST.freeUsed|0)-(ST.q?ST.q.op0|0:0)));}
-function chests(){return TEST?99:orbChests()+freeLeft();}
+/* COFFRES OFFERTS (30 nov. 2026) : ST.gift={d,n} = n coffres offerts pour la journée d (compensation ponctuelle,
+   attribuée à la main via BIB.gift(n)) ; ST.giftUsed={d,n} = ceux déjà ouverts. Valables seulement le jour d : ils
+   disparaissent d'eux-mêmes ensuite. Ouverts après le coffre gratuit du jour, sans toucher aux orbes. */
+function giftLeft(){if(TEST)return 0;const g=ST.gift,d=localDay();if(!g||typeof g!=='object'||g.d!==d)return 0;const u=(ST.giftUsed&&ST.giftUsed.d===d)?(ST.giftUsed.n|0):0;return Math.max(0,(g.n|0)-u);}
+function chests(){return TEST?99:orbChests()+freeLeft()+giftLeft();}
 function orbNext(){return ORBS%ORB_PER_CHEST;}
 /* panneau des quêtes */
 function qRow(x){
@@ -2285,7 +2291,8 @@ function sfxSuspense(dur){const c=actx();if(!c||dur<.6)return;try{const t=c.curr
 function openChest(forceRi){
   if(SEQ.run||DOOR.run)return;
   if(chests()<=0){tip('Aucun coffre — '+orbNext()+' / '+ORB_PER_CHEST+' orbes avant le prochain · coffre gratuit demain · voir [ Quêtes ]',3600);return;}
-  if(!TEST&&freeLeft()>0){ST.free.left=(ST.free.left|0)-1;ST.freeUsed=(ST.freeUsed|0)+1;save();}   // le coffre gratuit du jour part en premier
+  if(!TEST&&freeLeft()>0){ST.free.left=(ST.free.left|0)-1;ST.freeUsed=(ST.freeUsed|0)+1;save();}
+  else if(!TEST&&giftLeft()>0){const d=localDay();ST.giftUsed={d,n:((ST.giftUsed&&ST.giftUsed.d===d)?(ST.giftUsed.n|0):0)+1};ST.freeUsed=(ST.freeUsed|0)+1;save();}   // le coffre gratuit du jour part en premier
   closeCard();setView('coffre',true);tip('');
   Object.assign(SEQ,{run:true,wait:false,t:0,res:roll(TEST?forceRi:undefined),obj:null,aura:null,closing:0,again:false,revealed:false,shown:false});hud();sfxCreak();sfxSuspense(DROP[SEQ.res.ri].pre);
 }
@@ -2735,7 +2742,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
 /* petite interface de test : BIB.grant(n) ajoute la valeur de n coffres en orbes (n × ORB_PER_CHEST) ; BIB.quests() montre le détail des quêtes */
 window.BIB={ready:null,state:()=>({owned:Object.assign({},ST.owned),base:ownedBase(),myth:ownedMyth(),door:ST.door,luck:ST.luck,opened:ST.opened,chests:chests(),view:CAM.view,seq:SEQ.run,seqT:SEQ.t,wait:SEQ.wait,doorRun:DOOR.run,tier:TIER,scale:PERF.scale,weights:weights(),calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
-  view:setView,open:openChest,dismiss,focus:k=>focusSlot(SYS.slots[k]),grant:n=>{qState().bonus+=(n|0)*ORB_PER_CHEST;ORBS=qTotal();save();hud();},roll,
+  view:setView,open:openChest,dismiss,focus:k=>focusSlot(SYS.slots[k]),gift:n=>{ST.gift={d:localDay(),n:Math.max(0,n|0)};save();hud();return {offerts:giftLeft(),coffres:chests()};},grant:n=>{qState().bonus+=(n|0)*ORB_PER_CHEST;ORBS=qTotal();save();hud();},roll,
   quests:()=>{const d=qDay(Date.now());return {orbs:ORBS,next:orbNext(),chests:chests(),today:d,day:qDayEval(ST.q&&ST.q.days[d]),week:qWeekEval(qWeek(d)),ledger:ST.q};},refreshQuests:()=>{qRefresh();hud();return ORBS;}};
 window.BIB.ready=boot().catch(e=>{console.error(e);fail('La bibliothèque n’a pas pu se charger : '+(e&&e.message||e));});
 
