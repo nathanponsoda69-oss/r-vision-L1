@@ -1,0 +1,39 @@
+# R·Vision — règles pour toute session qui modifie ce dépôt
+
+Site statique publié par GitHub Pages depuis `main` (https://nathanponsoda69-oss.github.io/r-vision-L1/).
+Toutes les données de l'étudiant vivent dans le `localStorage` du navigateur, sous des clés
+`rvision_<profil>_…`, et sont synchronisées entre appareils par `en-ligne/rvision-online.js`.
+Une donnée perdue l'est pour de bon : ces règles existent parce qu'un vieil onglet a déjà effacé
+une collection entière (30 nov. 2026).
+
+## 1. Ne jamais écrire un état sans fusionner
+- Une page garde son état en mémoire ; un autre onglet (parfois resté ouvert depuis des jours sur une
+  ANCIENNE version) peut écrire la même clé. Écrire l'état en mémoire tel quel efface ce que l'autre a gagné.
+- Avant d'écrire une clé partagée : relire la valeur stockée et FUSIONNER (union des objets possédés,
+  maximum des compteurs). C'est ce que font `save()`/`mergeSt()` dans `bibliotheque.html`.
+- Écouter l'événement `storage` de ses propres clés et fusionner ce qu'écrivent les autres onglets.
+
+## 2. Bibliothèque (`bibliotheque.html`)
+- Un seul onglet actif par profil (Web Locks, verrou `rvision_biblio_<profil>`) ; les autres sont en lecture
+  seule. Ne pas contourner `PASSIVE`, `STALE_BUILD` dans `save()` ni dans `openChest()`.
+- Mise à jour détectée automatiquement (en-tête Last-Modified de la page). En plus, AUGMENTER `BUILD`
+  (ex. `2026-11-30c` → `2026-12-02a`) à chaque modification : les onglets d'une version antérieure
+  cessent alors d'écrire immédiatement.
+- Sauvegardes de secours : `rvision_<profil>_biblio_bak` (7 jours, union). Ne jamais les vider.
+- Tout nouveau champ de l'état (`ST`) doit avoir sa règle dans `mergeSt()`, sinon il disparaît à la fusion.
+- Coffres offerts ponctuels : `BIB.gift(n)` dans la console de la bibliothèque (valables le jour même).
+
+## 3. Sites de cours
+- Chaque site de cours commence par le garde-fou `window.__RV_GUARD` (premier `<script>` du `<head>`,
+  juste après `<meta charset>`). Un NOUVEAU site doit le recevoir : le copier depuis un site existant.
+  Il empêche une écriture de faire reculer `rvision_…_insight / _activity / _time / _xp / _quiz /
+  _succes / _lastvisit / _flame` (une remise à 0 ou un `removeItem` passent).
+- Sites de L2 : pont « Liaison au hub L2 » en fin de page (`window.__HUB={key,pref}`), clé déclarée
+  dans `COURSES_L2` de `l2.html`.
+
+## 4. Avant de publier
+- `node --check` sur chaque script modifié (extraire les `<script>` inline ; module pour la bibliothèque).
+- Tester À PLUSIEURS ONGLETS dès qu'on touche au stockage : un onglet de l'ancienne version + un de la
+  nouvelle, deux onglets récents en même temps, puis fermer et rouvrir. Vérifier que rien ne recule.
+- Ne jamais modifier le stockage réel de l'étudiant (son Chrome) sans son accord explicite.
+- Commits en français, publiés sur `main` (c'est ce qui met le site en ligne).

@@ -126,6 +126,14 @@ img.oav{width:24px;height:24px;border-radius:50%;object-fit:cover;image-renderin
 .h-tr b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums;}
 #odds,#sndb{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);background:none;border:0;cursor:pointer;padding:4px 0;}
 #odds:hover,#sndb:hover{color:#fff;}
+#bkbtn{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);background:none;border:0;cursor:pointer;padding:4px 0;}
+#bkbtn:hover{color:#fff;}
+#bkp{display:none;margin-top:4px;padding:12px 14px;background:rgba(12,9,18,.8);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:left;width:min(300px,calc(100vw - 36px));pointer-events:auto;font-size:11px;line-height:1.5;color:var(--ink2);}
+#bkp.on{display:block;}
+#bkp .bk-r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+#bkp button{margin-top:10px;font:inherit;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);padding:7px 10px;cursor:pointer;}
+#bkp button:hover{background:rgba(255,255,255,.1);}
+#bkp p{margin:6px 0 0;color:var(--ink3);}
 #oddsp{display:none;margin-top:4px;padding:12px 14px;background:rgba(12,9,18,.78);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:left;min-width:210px;pointer-events:auto;}
 #oddsp.on{display:block;}
 #oddsp div{display:flex;justify-content:space-between;gap:18px;font-size:10.5px;letter-spacing:.08em;padding:3px 0;}
@@ -455,6 +463,8 @@ img.oav{width:24px;height:24px;border-radius:50%;object-fit:cover;image-renderin
     <button id="odds" type="button" aria-expanded="false">[ Taux de tirage ]</button>
     <button id="sndb" type="button">[ Son : oui ]</button>
     <div id="oddsp" role="region" aria-label="Taux de tirage"></div>
+    <button id="bkbtn" type="button" aria-expanded="false" aria-controls="bkp">[ Sauvegardes ]</button>
+    <div id="bkp" role="region" aria-label="Sauvegardes de la collection"></div>
   </section>
   <footer class="h-bl">
     <div id="test"><span>// MODE TEST — coffres illimités, rien n'est enregistré dans ton vrai profil</span>
@@ -1805,7 +1815,7 @@ const ST={v:1,owned:{},opened:0,luck:0,bonus:0,door:false};
    gagnés ailleurs disparaissaient. Désormais, chaque lecture et chaque écriture FUSIONNENT avec l'état stocké :
    objets = union (plus grand nombre d'exemplaires), coffres ouverts = maximum, porte = ouverte si elle l'est quelque
    part, coffre gratuit = le moins de coffres restants pour la journée. On ne perd donc jamais un gain. */
-let LOADED=false;
+let LOADED=false,PASSIVE=false;
 function readStored(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&typeof o==='object'?o:null;}catch(e){return null;}}
 function mergeSt(o){
   if(!o||typeof o!=='object')return false;let gain=false;
@@ -1828,10 +1838,23 @@ function mergeSt(o){
 function load(){const o=readStored();if(o){if(!LOADED){Object.assign(ST,o);if(!ST.owned||typeof ST.owned!=='object')ST.owned={};}else mergeSt(o);}LOADED=true;}
 /* version de la page : un onglet resté ouvert sur une version plus ancienne cesse d'écrire dès qu'une version plus
    récente s'ouvre ailleurs (et propose de se recharger). À INCRÉMENTER à chaque mise à jour de la bibliothèque. */
-const BUILD='2026-11-30b',BUILD_KEY='rvision_biblio_build';
+const BUILD='2026-11-30c',BUILD_KEY='rvision_biblio_build';
 let STALE_BUILD=false;
 function buildCheck(){try{const b=localStorage.getItem(BUILD_KEY)||'';if(b>BUILD){if(!STALE_BUILD){STALE_BUILD=true;staleBuildWarn();}}else if(b<BUILD&&!TEST)localStorage.setItem(BUILD_KEY,BUILD);}catch(e){}}
-function save(){if(STALE_BUILD)return;try{mergeSt(readStored());ST.bv=BUILD;localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+function save(){if(STALE_BUILD||PASSIVE)return;try{mergeSt(readStored());ST.bv=BUILD;localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}bakWrite();}
+/* ── SAUVEGARDES DE SECOURS : chaque jour, l'union de tout ce que la collection a contenu ce jour-là (7 derniers jours).
+   Une restauration ne fait qu'AJOUTER (union) : elle ne peut rien retirer. Clé <KEY>_bak, synchronisée avec le profil. */
+const BAK=KEY+'_bak',BAK_DAYS=7;
+function bakRead(){try{const b=JSON.parse(localStorage.getItem(BAK)||'{}');return b&&typeof b==='object'?b:{};}catch(e){return {};}}
+function bakWrite(){if(TEST||STALE_BUILD||PASSIVE)return;try{const b=bakRead(),d=localDay(),c=b[d]&&typeof b[d]==='object'?b[d]:{owned:{},opened:0,door:false};if(!c.owned||typeof c.owned!=='object')c.owned={};let ch=!b[d];
+  for(const id in ST.owned){const v=ST.owned[id]|0;if(v>(c.owned[id]|0)){c.owned[id]=v;ch=true;}}
+  if((ST.opened|0)>(c.opened|0)){c.opened=ST.opened|0;ch=true;}if(ST.door&&!c.door){c.door=true;ch=true;}
+  if(!ch)return;b[d]=c;const ks=Object.keys(b).sort();while(ks.length>BAK_DAYS)delete b[ks.shift()];localStorage.setItem(BAK,JSON.stringify(b));}catch(e){}}
+function bakMissing(){const b=bakRead(),miss=new Set();for(const d in b){const o=b[d]&&b[d].owned||{};for(const id in o)if((o[id]|0)>0&&!(ST.owned[id]|0))miss.add(id);}return miss;}
+function bakRestore(){if(TEST||STALE_BUILD||PASSIVE)return -1;const b=bakRead();let n=0;
+  for(const d in b){const c=b[d]||{};const o=c.owned||{};for(const id in o){const v=o[id]|0;if(v>(ST.owned[id]|0)){if(!(ST.owned[id]|0))n++;ST.owned[id]=v;}}
+    if((c.opened|0)>(ST.opened|0))ST.opened=c.opened|0;if(c.door)ST.door=true;}
+  save();return n;}
 /* un autre onglet a écrit : on récupère ses gains ; s'il a écrasé des nôtres (vieil onglet), on les réécrit et on prévient */
 let stLost=0,stT=0,stWarned=false;
 addEventListener('storage',e=>{
@@ -1851,6 +1874,37 @@ function staleBuildWarn(){
   d.textContent='Une version plus récente de la bibliothèque est ouverte. Cet onglet n\u2019enregistre plus rien, pour ne pas écraser ta collection : clique ici pour le recharger.';
   d.onclick=()=>location.reload();if(document.body)document.body.appendChild(d);else addEventListener('DOMContentLoaded',()=>document.body.appendChild(d));
 }
+/* ── UN SEUL ONGLET ACTIF (Web Locks) : le premier onglet Bibliothèque d'un profil enregistre ; les suivants passent en
+   lecture seule (ils affichent les gains en direct) et proposent « Utiliser ici », qui reprend la main. Quand l'onglet
+   actif se ferme, un onglet en attente reprend la main tout seul. */
+let pvEl=null;
+const LOCK='rvision_biblio_'+(USER||'_');
+function setPassive(p){
+  if(p===PASSIVE)return;PASSIVE=p;
+  if(p){if(!pvEl){pvEl=document.createElement('div');pvEl.setAttribute('role','status');
+      pvEl.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:98;max-width:min(560px,92vw);padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(12,9,18,.92);color:#eee;font:500 12px/1.45 "JetBrains Mono",ui-monospace,monospace;display:flex;gap:12px;align-items:center';
+      pvEl.innerHTML='<span>La bibliothèque est ouverte dans un autre onglet : celui-ci est en lecture seule.</span>';
+      const b=document.createElement('button');b.type='button';b.textContent='Utiliser ici';b.style.cssText='font:inherit;font-weight:700;color:#1b120d;background:#e6c27a;border:0;padding:6px 10px;cursor:pointer;white-space:nowrap';
+      b.onclick=()=>{lockHold({steal:true});};pvEl.appendChild(b);}
+    if(document.body&&!pvEl.isConnected)document.body.appendChild(pvEl);}
+  else{if(pvEl)pvEl.remove();try{load();if(typeof started!=='undefined'&&started){refreshSlots();qRefresh();hud();}}catch(e){}}
+}
+function lockHold(opts){
+  if(!navigator.locks||TEST)return Promise.resolve(true);
+  return navigator.locks.request(LOCK,opts,lock=>{if(!lock)return false;setPassive(false);return new Promise(()=>{});})
+    .then(got=>{if(got===false){setPassive(true);lockHold({});}return got;})
+    .catch(()=>{setPassive(true);lockHold({});});   // reprise de la main par un autre onglet → lecture seule, et on attend son tour
+}
+lockHold({ifAvailable:true});
+/* ── DÉTECTION AUTOMATIQUE DES MISES À JOUR : on note la date de publication de la page à l'ouverture, puis on la
+   revérifie au retour sur l'onglet et toutes les 10 minutes. Si le site a été republié, l'onglet cesse d'écrire et
+   propose de se recharger (aucun numéro à changer à la main). */
+let VER0=null;
+async function verProbe(){try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});if(!r.ok)return null;return r.headers.get('last-modified')||r.headers.get('etag')||null;}catch(e){return null;}}
+async function verCheck(){if(TEST||STALE_BUILD)return;const v=await verProbe();if(!v)return;if(VER0===null){VER0=v;return;}if(v!==VER0){STALE_BUILD=true;staleBuildWarn();}}
+verCheck();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck();});
+setInterval(()=>{if(!document.hidden)verCheck();},600000);
 function staleWarn(){
   const d=document.createElement('div');d.setAttribute('role','alert');
   d.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99;max-width:min(560px,92vw);padding:12px 16px;border:1px solid rgba(240,190,90,.7);border-radius:12px;background:rgba(20,12,6,.94);color:#f4e4c4;font:500 13px/1.45 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 10px 40px rgba(0,0,0,.5);cursor:pointer';
@@ -2217,6 +2271,13 @@ function hud(){
   $('oddsp').innerHTML=h;
 }
 $('odds').addEventListener('click',()=>{const p=$('oddsp'),on=!p.classList.contains('on');p.classList.toggle('on',on);$('odds').setAttribute('aria-expanded',on);if(on){$('qp').classList.remove('on');$('qbtn').setAttribute('aria-expanded',false);}});
+function bkPanel(){const b=bakRead(),ds=Object.keys(b).sort().reverse(),miss=bakMissing();
+  let h='<div class="q-h" style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)"><span>Sauvegardes</span><em style="font-style:normal;font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--ink3)">'+BAK_DAYS+' derniers jours</em></div>';
+  h+=ds.length?ds.map(d=>{const o=b[d].owned||{};return '<div class="bk-r"><span>'+d.split('-').reverse().join('/')+'</span><span>'+Object.keys(o).filter(k=>o[k]>0).length+' objet(s) · '+(b[d].opened|0)+' coffre(s)</span></div>';}).join(''):'<p>Aucune sauvegarde pour l’instant : elle se crée à la première ouverture de coffre.</p>';
+  h+=miss.size?'<p>'+miss.size+' objet(s) des sauvegardes manquent dans ta collection.</p><button type="button" id="bkgo">Restaurer ma collection</button>':(ds.length?'<p>Ta collection contient tout ce que les sauvegardes ont vu.</p>':'');
+  h+='<p>Une restauration ne fait qu’ajouter : elle ne retire jamais rien.</p>';
+  $('bkp').innerHTML=h;const g=$('bkgo');if(g)g.onclick=()=>{const n=bakRestore();if(n<0){tip('Restauration impossible depuis cet onglet (lecture seule ou version périmée)',3600);return;}refreshSlots();hud();bkPanel();tip(n+' objet'+(n>1?'s':'')+' restauré'+(n>1?'s':''),3600);};}
+$('bkbtn').addEventListener('click',()=>{const p=$('bkp'),on=!p.classList.contains('on');if(on)bkPanel();p.classList.toggle('on',on);$('bkbtn').setAttribute('aria-expanded',on);if(on){$('qp').classList.remove('on');$('qbtn').setAttribute('aria-expanded',false);$('oddsp').classList.remove('on');$('odds').setAttribute('aria-expanded',false);}});
 $('qbtn').addEventListener('click',()=>{const p=$('qp'),on=!p.classList.contains('on');if(on)qPanel();p.classList.toggle('on',on);$('qbtn').setAttribute('aria-expanded',on);if(on){$('oddsp').classList.remove('on');$('odds').setAttribute('aria-expanded',false);}});
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{if(SEQ.run||DOOR.run)return;setView(b.dataset.v);}));
 $('c-x').addEventListener('click',()=>setView(CAM.back));
@@ -2290,6 +2351,7 @@ function sfxSuspense(dur){const c=actx();if(!c||dur<.6)return;try{const t=c.curr
   o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.7);}catch(e){}}
 function openChest(forceRi){
   if(SEQ.run||DOOR.run)return;
+  if(PASSIVE||STALE_BUILD){tip(PASSIVE?'Lecture seule : la bibliothèque est ouverte dans un autre onglet — « Utiliser ici » pour reprendre la main':'Nouvelle version disponible : recharge la page pour ouvrir un coffre',4200);return;}
   if(chests()<=0){tip('Aucun coffre — '+orbNext()+' / '+ORB_PER_CHEST+' orbes avant le prochain · coffre gratuit demain · voir [ Quêtes ]',3600);return;}
   if(!TEST&&freeLeft()>0){ST.free.left=(ST.free.left|0)-1;ST.freeUsed=(ST.freeUsed|0)+1;save();}
   else if(!TEST&&giftLeft()>0){const d=localDay();ST.giftUsed={d,n:((ST.giftUsed&&ST.giftUsed.d===d)?(ST.giftUsed.n|0):0)+1};ST.freeUsed=(ST.freeUsed|0)+1;save();}   // le coffre gratuit du jour part en premier
@@ -2742,7 +2804,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
 /* petite interface de test : BIB.grant(n) ajoute la valeur de n coffres en orbes (n × ORB_PER_CHEST) ; BIB.quests() montre le détail des quêtes */
 window.BIB={ready:null,state:()=>({owned:Object.assign({},ST.owned),base:ownedBase(),myth:ownedMyth(),door:ST.door,luck:ST.luck,opened:ST.opened,chests:chests(),view:CAM.view,seq:SEQ.run,seqT:SEQ.t,wait:SEQ.wait,doorRun:DOOR.run,tier:TIER,scale:PERF.scale,weights:weights(),calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
-  view:setView,open:openChest,dismiss,focus:k=>focusSlot(SYS.slots[k]),gift:n=>{ST.gift={d:localDay(),n:Math.max(0,n|0)};save();hud();return {offerts:giftLeft(),coffres:chests()};},grant:n=>{qState().bonus+=(n|0)*ORB_PER_CHEST;ORBS=qTotal();save();hud();},roll,
+  view:setView,open:openChest,dismiss,focus:k=>focusSlot(SYS.slots[k]),backups:()=>({jours:bakRead(),manquants:[...bakMissing()]}),restore:()=>{const n=bakRestore();refreshSlots();hud();return n;},passive:()=>PASSIVE,gift:n=>{ST.gift={d:localDay(),n:Math.max(0,n|0)};save();hud();return {offerts:giftLeft(),coffres:chests()};},grant:n=>{qState().bonus+=(n|0)*ORB_PER_CHEST;ORBS=qTotal();save();hud();},roll,
   quests:()=>{const d=qDay(Date.now());return {orbs:ORBS,next:orbNext(),chests:chests(),today:d,day:qDayEval(ST.q&&ST.q.days[d]),week:qWeekEval(qWeek(d)),ledger:ST.q};},refreshQuests:()=>{qRefresh();hud();return ORBS;}};
 window.BIB.ready=boot().catch(e=>{console.error(e);fail('La bibliothèque n’a pas pu se charger : '+(e&&e.message||e));});
 

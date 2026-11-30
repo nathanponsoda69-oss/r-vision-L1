@@ -1,5 +1,50 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" crossorigin>
+<html lang="fr"><head><meta charset="utf-8">
+<script>/* R·Vision — garde-fou multi-onglets (30 nov. 2026). Ne rien mettre avant ce script.
+   Un vieil onglet du même cours, resté ouvert, réécrivait ses statistiques en mémoire par-dessus les plus récentes.
+   Toute écriture d'une clé de statistiques lue par le hub (rvision_…_insight, _activity, _time, _xp, _quiz,
+   _succes, _lastvisit, _flame) est contrôlée : si elle fait RECULER un compteur, on fusionne (maximum) au lieu
+   d'écraser. Une remise à zéro volontaire (valeur 0) ou un effacement (removeItem) passent toujours. */
+(function(){
+  if(window.__RV_GUARD)return;window.__RV_GUARD=1;
+  var P=Storage.prototype,set=P.setItem,get=P.getItem;
+  var KIND=/_(insight|activity|time|xp|quiz|succes|lastvisit|flame)$/;
+  function isObj(x){return !!x&&typeof x==='object'&&!Array.isArray(x);}
+  function dmax(a,b){
+    if(isObj(a)&&isObj(b)){var o={},k;for(k in a)o[k]=a[k];for(k in b)o[k]=(k in a)?dmax(a[k],b[k]):b[k];return o;}
+    if(typeof a==='number'&&typeof b==='number')return a>b?a:b;
+    if(Array.isArray(a)&&Array.isArray(b))return a.length>b.length?a:b;
+    return b===undefined?a:b;
+  }
+  function tally(o){var t=0;(function w(x,k,d){if(d>7||x==null)return;
+    if(typeof x==='number'){if(/^(correct|wrong|flips|visits|nQ)$/.test(k))t+=x;}
+    else if(isObj(x)){for(var j in x)w(x[j],j,d+1);}})(o,'',0);return t;}
+  function merge(kind,o,n){
+    if(kind==='time'||kind==='xp'||kind==='quiz'||kind==='succes'||kind==='lastvisit'){
+      var a=Number(o),b=Number(n);
+      if(isFinite(a)&&isFinite(b)&&String(n).trim()!==''&&b!==0&&a>b)return o;   // recul (onglet en retard) → on garde
+      return n;
+    }
+    var A,B;try{A=JSON.parse(o);B=JSON.parse(n);}catch(e){return n;}
+    if(!isObj(A)||!isObj(B))return n;
+    if(kind==='insight'){
+      var ma=+A.totalActiveMs||0,mb=+B.totalActiveMs||0;
+      if(mb>=ma&&tally(B)>=tally(A))return n;                                     // l'onglet est à jour : écriture telle quelle
+    }
+    return JSON.stringify(dmax(A,B));
+  }
+  P.setItem=function(k,v){
+    try{
+      if(typeof k==='string'&&k.indexOf('rvision_')===0&&this===window.localStorage){
+        var m=KIND.exec(k);
+        if(m){var old=get.call(this,k),nv=String(v);if(old!=null&&old!==nv)v=merge(m[1],old,nv);}
+      }
+    }catch(e){}
+    return set.call(this,k,v);
+  };
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le service public · DA L2</title>
 <style>
