@@ -1799,8 +1799,62 @@ function curUser(){try{return localStorage.getItem('rvision_current_user')||'';}
 const USER=curUser();
 const KEY='rvision_'+(USER?USER+'_':'')+'biblio'+(TEST?'_test':'');
 const ST={v:1,owned:{},opened:0,luck:0,bonus:0,door:false};
-function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){Object.assign(ST,o);if(!ST.owned||typeof ST.owned!=='object')ST.owned={};}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+/* ── ENREGISTREMENT SÛR (30 nov. 2026) ──
+   Plusieurs onglets « Bibliothèque » peuvent être ouverts en même temps (dont de vieux onglets restés sur une ancienne
+   version). Avant, chaque onglet réécrivait son état en mémoire tel quel : le dernier à écrire gagnait, et les objets
+   gagnés ailleurs disparaissaient. Désormais, chaque lecture et chaque écriture FUSIONNENT avec l'état stocké :
+   objets = union (plus grand nombre d'exemplaires), coffres ouverts = maximum, porte = ouverte si elle l'est quelque
+   part, coffre gratuit = le moins de coffres restants pour la journée. On ne perd donc jamais un gain. */
+let LOADED=false;
+function readStored(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&typeof o==='object'?o:null;}catch(e){return null;}}
+function mergeSt(o){
+  if(!o||typeof o!=='object')return false;let gain=false;
+  if(!ST.owned||typeof ST.owned!=='object')ST.owned={};
+  const ow=o.owned&&typeof o.owned==='object'?o.owned:{};
+  for(const id in ow){const v=ow[id]|0;if(v>(ST.owned[id]|0)){ST.owned[id]=v;gain=true;}}
+  if((o.opened|0)>(ST.opened|0)){ST.opened=o.opened|0;ST.luck=o.luck|0;gain=true;}
+  if(o.door&&!ST.door){ST.door=true;gain=true;}
+  if((o.freeUsed|0)>(ST.freeUsed|0)){ST.freeUsed=o.freeUsed|0;gain=true;}
+  if(o.free&&typeof o.free==='object'&&o.free.d){
+    if(!ST.free||typeof ST.free!=='object'||String(o.free.d)>String(ST.free.d)){ST.free={d:o.free.d,left:o.free.left|0};gain=true;}
+    else if(o.free.d===ST.free.d&&(o.free.left|0)<(ST.free.left|0)){ST.free.left=o.free.left|0;gain=true;}}
+  if(o.q&&typeof o.q==='object'){
+    if(!ST.q||typeof ST.q!=='object')ST.q=o.q;
+    else{if((+o.q.bank||0)>(+ST.q.bank||0))ST.q.bank=+o.q.bank;if((+o.q.bonus||0)>(+ST.q.bonus||0))ST.q.bonus=+o.q.bonus;}}
+  return gain;
+}
+function load(){const o=readStored();if(o){if(!LOADED){Object.assign(ST,o);if(!ST.owned||typeof ST.owned!=='object')ST.owned={};}else mergeSt(o);}LOADED=true;}
+/* version de la page : un onglet resté ouvert sur une version plus ancienne cesse d'écrire dès qu'une version plus
+   récente s'ouvre ailleurs (et propose de se recharger). À INCRÉMENTER à chaque mise à jour de la bibliothèque. */
+const BUILD='2026-11-30a',BUILD_KEY='rvision_biblio_build';
+let STALE_BUILD=false;
+function buildCheck(){try{const b=localStorage.getItem(BUILD_KEY)||'';if(b>BUILD){if(!STALE_BUILD){STALE_BUILD=true;staleBuildWarn();}}else if(b<BUILD&&!TEST)localStorage.setItem(BUILD_KEY,BUILD);}catch(e){}}
+function save(){if(STALE_BUILD)return;try{mergeSt(readStored());ST.bv=BUILD;localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+/* un autre onglet a écrit : on récupère ses gains ; s'il a écrasé des nôtres (vieil onglet), on les réécrit et on prévient */
+let stLost=0,stT=0,stWarned=false;
+addEventListener('storage',e=>{
+  if(e.key!==KEY||!e.newValue)return;let o=null;try{o=JSON.parse(e.newValue);}catch(x){return;}if(!o||typeof o!=='object')return;
+  const ow=o.owned&&typeof o.owned==='object'?o.owned:{};
+  const lost=Object.keys(ST.owned||{}).some(id=>(ST.owned[id]|0)>(ow[id]|0))||(ST.opened|0)>(o.opened|0)||(ST.door&&!o.door);
+  const gain=mergeSt(o);
+  if(lost&&!STALE_BUILD){if(!o.bv)stLost++;clearTimeout(stT);stT=setTimeout(()=>{try{ST.bv=BUILD;localStorage.setItem(KEY,JSON.stringify(ST));}catch(x){}},250);if(stLost>=2&&!stWarned){stWarned=true;staleWarn();}}
+  if(gain&&typeof started!=='undefined'&&started){try{if(!SEQ.run&&!DOOR.run){refreshSlots();hud();}}catch(x){}}
+});
+addEventListener('storage',e=>{if(e.key===BUILD_KEY)buildCheck();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)buildCheck();});
+buildCheck();
+function staleBuildWarn(){
+  const d=document.createElement('div');d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99;max-width:min(560px,92vw);padding:12px 16px;border:1px solid rgba(240,190,90,.7);border-radius:12px;background:rgba(20,12,6,.94);color:#f4e4c4;font:500 13px/1.45 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 10px 40px rgba(0,0,0,.5);cursor:pointer';
+  d.textContent='Une version plus récente de la bibliothèque est ouverte. Cet onglet n\u2019enregistre plus rien, pour ne pas écraser ta collection : clique ici pour le recharger.';
+  d.onclick=()=>location.reload();if(document.body)document.body.appendChild(d);else addEventListener('DOMContentLoaded',()=>document.body.appendChild(d));
+}
+function staleWarn(){
+  const d=document.createElement('div');d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99;max-width:min(560px,92vw);padding:12px 16px;border:1px solid rgba(240,190,90,.7);border-radius:12px;background:rgba(20,12,6,.94);color:#f4e4c4;font:500 13px/1.45 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 10px 40px rgba(0,0,0,.5);cursor:pointer';
+  d.textContent='Un autre onglet « Bibliothèque », resté ouvert sur une ancienne version, écrase ta collection. Ferme tous les autres onglets de la bibliothèque (ou redémarre Chrome) : tant que celui-ci reste ouvert, il protège et restaure tes objets. (clic pour fermer)';
+  d.onclick=()=>d.remove();document.body.appendChild(d);
+}
 /* ── RÈGLES (tout se règle ici) ──
    · ORB_PER_CHEST orbes = 1 coffre ; les orbes viennent des quêtes (voir plus bas) ; en plus, coffre gratuit quotidien (voir FREE_WEEK) ;
    · le tirage choisit d'abord une rareté selon les poids ci-dessous, puis un objet au hasard dans cette rareté ;
