@@ -42,7 +42,7 @@ une collection entière (30 nov. 2026).
 - `rv-sonde.js` est le PREMIER script de `l1.html` et `l2.html` : il fixe `window.RV_TIER` (`ultra` · `haute` ·
   `legere` · `film`) avant tout téléchargement. Téléphones et tablettes : le FILM par défaut (choix de Max,
   2 déc.), 3D allégée au menu ; ordinateurs : film seulement si la 3D est impossible ou a planté. Clés locales à l'appareil (jamais
-  synchronisées) : `rv_mode` (choix du menu Affichage), `rv_sonde` (mesures, 7 j), `rv_sonde_h` / `rv_boot`
+  synchronisées) : `rv_mode2` (choix du menu Affichage), `rv_sonde` (mesures, 7 j), `rv_sonde_h` / `rv_boot`
   (mémoire des plantages : un chargement 3D jamais arrivé au bout fait descendre d'un palier).
 - Palier `ultra` = rendu d'origine, strictement identique (vérifié pixel à pixel en `?capture`). Ne rien
   alourdir sans le rattacher à `TIER`/`LIGHT` dans `l1/app.js` et le module de `l2.html`.

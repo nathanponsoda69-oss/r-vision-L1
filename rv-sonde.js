@@ -44,7 +44,9 @@
 
   /* ── 2. choix de l'étudiant (menu) ou forçage de test ── */
   var qm=(Q.match(/[?&]mode=(film|3d|ultra|haute|legere)/)||[])[1];
-  var pref=qm||ls('rv_mode')||'auto';
+  // le film devient le défaut des mobiles (2 déc.) : un ancien choix « 3D » (clé rv_mode) est oublié
+  if(ls('rv_mode')!==null)ls('rv_mode',null);
+  var pref=qm||ls('rv_mode2')||'auto';
   /* ── 3. mémoire des plantages : drapeau posé au démarrage de la 3D, retiré quand elle est prête
         (ou quand on quitte la page normalement). Encore là au retour = la page n'est jamais allée au bout. ── */
   var H=lj('rv_sonde_h')||{};   // {down: paliers retirés, ok: date du dernier succès, t: date du dernier plantage}
@@ -179,8 +181,8 @@ window.RV_SONDE={
   crash:function(){var S=window.RV_SONDE;S._crashed=true;clearInterval(S._hb);var R=window.RV_TIER||{};
     try{localStorage.setItem('rv_boot',JSON.stringify({t:Date.now(),crash:1,tier:R.tier||'ultra',page:R.page}));}catch(e){}},
   /* choix de l'étudiant : 'auto' (la sonde décide), 'film', '3d' */
-  set:function(m){try{if(m==='auto')localStorage.removeItem('rv_mode');else localStorage.setItem('rv_mode',m);
+  set:function(m){try{if(m==='auto')localStorage.removeItem('rv_mode2');else localStorage.setItem('rv_mode2',m);
     if(m!=='film'){localStorage.removeItem('rv_sonde_h');localStorage.removeItem('rv_boot');}}catch(e){}},
-  mode:function(){try{return localStorage.getItem('rv_mode')||'auto';}catch(e){return 'auto';}},
+  mode:function(){try{return localStorage.getItem('rv_mode2')||'auto';}catch(e){return 'auto';}},
   _crashed:false,_hb:0,_ready:false
 };
