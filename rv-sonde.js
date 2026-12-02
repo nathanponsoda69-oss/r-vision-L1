@@ -12,7 +12,8 @@
      ultra  — la 3D telle quelle (cartes graphiques dédiées, puces Apple M récentes) ;
      haute  — la 3D complète, un peu moins définie (puces intégrées récentes : Iris Xe, Apple M1, Radeon 680M…) ;
      legere — la 3D allégée : textures en demi-définition, végétation éclaircie, ombres et reflets recalculés moins souvent ;
-     film   — pas de 3D : le film de la scène (téléphones, petites tablettes, ordinateurs trop faibles).
+     film   — pas de 3D : le film de la scène, SEULEMENT si la 3D est impossible (pas de WebGL 2, pas de carte
+              graphique) ou si elle a déjà planté sur cet appareil. Téléphones et tablettes : 3D allégée d'abord.
    Résultat : window.RV_TIER = {tier, film, why[], …}. La page appelle RV_SONDE.ok() quand la 3D est prête,
    RV_SONDE.crash() si la carte graphique lâche. Choix manuel (menu) : RV_SONDE.set('auto'|'film'|'3d').
    Tests : ?mode=film | ?mode=ultra|haute|legere (forçage pour cette visite) · ?sonde (détail dans la console). */
@@ -48,8 +49,10 @@
         (ou quand on quitte la page normalement). Encore là au retour = la page n'est jamais allée au bout. ── */
   var H=lj('rv_sonde_h')||{};   // {down: paliers retirés, ok: date du dernier succès, t: date du dernier plantage}
   var flag=lj('rv_boot');
-  // un autre onglet encore en train de charger renouvelle son drapeau toutes les 2 s : ce n'est pas un plantage
-  var alive=flag&&!flag.crash&&Date.now()-(flag.hb||flag.t)<7000;
+  // un autre onglet encore en train de charger renouvelle son drapeau toutes les 1,5 s : ce n'est pas un plantage
+  // … sauf si le drapeau vient de CET onglet (rechargé après avoir été tué) : là, c'est bien un plantage
+  var tab=null;try{tab=sessionStorage.getItem('rv_tab');}catch(e){}
+  var alive=flag&&!flag.crash&&!(flag.tab&&flag.tab===tab)&&Date.now()-(flag.hb||flag.t)<5000;
   if(flag&&!alive&&flag.tier&&flag.tier!=='film'&&Date.now()-flag.t<3*864e5){
     H.down=Math.min(3,(H.down||0)+1);H.t=Date.now();R.why.push('plantage au dernier chargement ('+flag.tier+')');}
   if(!alive)ls('rv_boot',null);
@@ -107,7 +110,6 @@
 
   var forcedTier=qm&&qm!=='3d'&&qm!=='film'?qm:null;
   if(pref==='film'){R.tier='film';R.forced=true;R.why.push('choix : film');fin();return;}
-  if(R.kind==='phone'&&pref==='auto'){R.tier='film';R.why.push('téléphone');fin();return;}   // tous les téléphones plantaient : film d'office (la 3D reste au menu)
 
   var cache=lj('rv_sonde');var key=ua+'|'+R.screen;
   var P=(cache&&cache.key===key&&Date.now()-cache.t<7*864e5)?cache.p:null;
@@ -118,21 +120,18 @@
   var t;
   if(!P.webgl2){t='film';R.why.push('WebGL 2 absent');}
   else if(cls===0){t='film';R.why.push('rendu logiciel (pas de carte graphique)');}
-  else if(R.kind==='phone'){t='film';R.why.push('téléphone');}
   else{
     t=cls===3?'ultra':cls===2?'haute':cls===1?'legere':'haute';
-    if(R.kind==='tablet'){t=cap(t,'legere');R.why.push('tablette');}
+    if(R.kind==='phone'){t=cap(t,'legere');R.why.push('téléphone');}
+    else if(R.kind==='tablet'){t=cap(t,'legere');R.why.push('tablette');}
     // le mini-test corrige le nom (cartes inconnues, pilotes bridés, mode économie d'énergie)
     var f=P.fillMs||0,c=P.compileMs||0;
-    if(f>40||c>1500){t='film';R.why.push('carte graphique très lente ('+f+' ms/image)');}
-    else if(f>14||c>600){t=cap(t,'legere');R.why.push('test graphique : '+f+' ms');}
+    if(f>14||c>600){t=cap(t,'legere');R.why.push('test graphique : '+f+' ms');}
     else if(f>5||c>250){t=cap(t,'haute');R.why.push('test graphique : '+f+' ms');}
     else if(cls===-1&&f>0&&f<2.5&&c<150)t='ultra';
-    if(R.mem&&R.mem<=2){t='film';R.why.push(R.mem+' Go de mémoire');}
-    else if(R.mem&&R.mem<=4){t=cap(t,'legere');R.why.push(R.mem+' Go de mémoire');}
+    if(R.mem&&R.mem<=4){t=cap(t,'legere');R.why.push(R.mem+' Go de mémoire');}
     if(R.cores&&R.cores<=2){t=cap(t,'legere');R.why.push(R.cores+' cœurs');}
     if(P.cpu&&P.cpu<25){t=cap(t,'legere');R.why.push('processeur lent');}
-    if(R.kind==='tablet'&&t==='legere'&&(f>8||(R.mem&&R.mem<=4))){t='film';}
   }
   if(R.crashes&&!forcedTier)t=down(t,R.crashes);
   // l'étudiant a demandé la 3D : au minimum la version allégée — sauf si elle a déjà planté deux fois
@@ -145,8 +144,9 @@
 window.RV_SONDE={
   /* la 3D démarre : drapeau posé (s'il est encore là à la visite suivante, c'est que la page a planté) */
   start:function(){var R=window.RV_TIER,S=window.RV_SONDE;if(!R||R.film||/[?&]capture/.test(location.search))return;
-    var t0=Date.now(),put=function(){try{localStorage.setItem('rv_boot',JSON.stringify({t:t0,hb:Date.now(),tier:R.tier,page:R.page}));}catch(e){}};
-    put();S._hb=setInterval(put,2000);   // battement : tant qu'il bat, la page est vivante
+    var tab=null;try{tab=sessionStorage.getItem('rv_tab');if(!tab){tab=Math.random().toString(36).slice(2,10);sessionStorage.setItem('rv_tab',tab);}}catch(e){}
+    var t0=Date.now(),put=function(){try{localStorage.setItem('rv_boot',JSON.stringify({t:t0,hb:Date.now(),tab:tab,tier:R.tier,page:R.page}));}catch(e){}};
+    put();S._hb=setInterval(put,1500);   // battement : tant qu'il bat, la page est vivante
     addEventListener('pagehide',function(){clearInterval(S._hb);if(!S._crashed){try{localStorage.removeItem('rv_boot');}catch(e){}}});},
   /* la 3D est prête et tourne : succès mémorisé */
   ok:function(){clearInterval(window.RV_SONDE._hb);try{localStorage.removeItem('rv_boot');var H=JSON.parse(localStorage.getItem('rv_sonde_h')||'{}')||{};H.ok=Date.now();localStorage.setItem('rv_sonde_h',JSON.stringify(H));}catch(e){}},
