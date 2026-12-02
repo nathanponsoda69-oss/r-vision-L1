@@ -37,3 +37,16 @@ une collection entière (30 nov. 2026).
   nouvelle, deux onglets récents en même temps, puis fermer et rouvrir. Vérifier que rien ne recule.
 - Ne jamais modifier le stockage réel de l'étudiant (son Chrome) sans son accord explicite.
 - Commits en français, publiés sur `main` (c'est ce qui met le site en ligne).
+
+## 5. Accueils L1/L2 : sonde de puissance, paliers et films (déc. 2026)
+- `rv-sonde.js` est le PREMIER script de `l1.html` et `l2.html` : il fixe `window.RV_TIER` (`ultra` · `haute` ·
+  `legere` · `film`) avant tout téléchargement. Téléphones : film d'office. Clés locales à l'appareil (jamais
+  synchronisées) : `rv_mode` (choix du menu Affichage), `rv_sonde` (mesures, 7 j), `rv_sonde_h` / `rv_boot`
+  (mémoire des plantages : un chargement 3D jamais arrivé au bout fait descendre d'un palier).
+- Palier `ultra` = rendu d'origine, strictement identique (vérifié pixel à pixel en `?capture`). Ne rien
+  alourdir sans le rattacher à `TIER`/`LIGHT` dans `l1/app.js` et le module de `l2.html`.
+- Mode film : aucun contexte WebGL (moteur « muet » `rvMute`), seuls menu, profil et interface tournent.
+  Vidéos dans `films/` (`l1_paysage.mp4`, `l1_portrait.mp4`, `l2_…`) + images d'attente `.webp`.
+  On les tourne avec `outils/film.html` (sur un PC avec carte graphique), puis compression ffmpeg + boucle.
+- Tests : `?mode=film|ultra|haute|legere` (forçage), `?sonde` (détail en console), `?fps`.
+- La L2 utilise le même moteur local que la L1 (`l1/vendor/three.js`) : plus de serveur externe.

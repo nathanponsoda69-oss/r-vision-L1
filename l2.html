@@ -4,27 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>R·Vision — Licence 2 · Révisions Droit &amp; Finance</title>
+<!-- sonde de puissance : décide AVANT tout téléchargement entre la 3D (ultra, haute, allégée) et le film -->
+<script src="rv-sonde.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <script src="avatars.js?v=4"></script>
+<!-- moteur 3D : le même fichier local que la L1 (three.js 0.169 + modules utilisés), mis en cache — plus de serveur externe -->
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+{"imports":{"three":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/geometries/RoundedBoxGeometry.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/EffectComposer.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/OutputPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/Pass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/RenderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/ShaderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/UnrealBloomPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/utils/BufferGeometryUtils.js":"./l1/vendor/three.js?v=6324f3ea3f"}}
 </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/geometries/RoundedBoxGeometry.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/RenderPass.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/OutputPass.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/Pass.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/MaskPass.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/shaders/CopyShader.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/shaders/OutputShader.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
+<link rel="modulepreload" href="./l1/vendor/three.js?v=6324f3ea3f">
 <style>
 :root{--haze:#c3b2a1;--ink:#f7efe6;--ink2:rgba(247,239,230,.72);--ink3:rgba(247,239,230,.45);--mono:'JetBrains Mono',ui-monospace,monospace;--logo:'Unbounded','JetBrains Mono',sans-serif;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -242,6 +232,19 @@ a.lvl:hover{color:#fff;}
 #devm b#dm-mv{min-width:5ch;text-align:right;}
 .capture #devm{display:none;}
 @media(max-width:700px){#devm{width:calc(100% - 24px);right:12px;top:auto;bottom:12px;max-height:55vh;}}
+/* mode film (appareils trop faibles pour la 3D) : la vidéo de la scène remplace le canevas */
+#film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#1a140d;z-index:0;}
+#film-grain{position:fixed;inset:-120px;z-index:1;pointer-events:none;opacity:.075;animation:rvGrain .7s steps(7) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+@keyframes rvGrain{0%{transform:translate(0,0)}100%{transform:translate(-98px,-77px)}}
+html.rv-film #gl{display:none;}
+@media (prefers-reduced-motion: reduce){#film-grain{animation:none;}}
+#rvslow{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:92vw;
+  font:500 11px/1.4 var(--mono);color:#fff;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);padding:10px 14px;letter-spacing:.04em;}
+#rvslow p{margin-right:6px;}
+#rvslow button{font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);padding:6px 10px;cursor:pointer;}
+#rvslow button:first-of-type{background:#fff;color:#111;}
+.mm-o small.mm-dev{display:block;margin-top:6px;font-size:9px;line-height:1.45;color:rgba(255,255,255,.38);letter-spacing:.02em;}
 #gllost{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:80;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.6);padding:8px 14px;letter-spacing:.04em;}
 /* grottes : le panneau sur le côté, la scène reste visible */
 #ovl.cave{inset:0 0 0 auto;width:min(430px,38vw);background:linear-gradient(90deg,rgba(9,10,13,.8),rgba(9,10,13,.95) 12%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .45s ease;border-left:1px solid rgba(255,255,255,.1);overflow-y:auto;overscroll-behavior:contain;}
@@ -618,6 +621,15 @@ a.lvl:hover{color:#fff;}
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+<script>/* mode film : la vidéo (et son image d'attente) partent tout de suite, avant le code de la page */
+(function(){var R=window.RV_TIER;if(!R||!R.film)return;var c=document.getElementById('gl'),v=document.createElement('video');
+  v.id='film';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+  ['muted','playsinline','autoplay','loop'].forEach(function(a){v.setAttribute(a,'');});v.setAttribute('aria-hidden','true');
+  var cur='';function load(){var o=innerHeight>innerWidth*1.05?'portrait':'paysage';if(o===cur)return;cur=o;var b='films/l2_'+o;v.poster=b+'.webp?v=1';v.src=b+'.mp4?v=1';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  load();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(load,300);});
+  function kick(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  addEventListener('pointerdown',kick,{once:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+  document.body.insertBefore(v,c);var g=document.createElement('div');g.id='film-grain';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,c);})();</script>
 
 <!-- Chargement -->
 <div id="loader" role="status" aria-live="polite">
@@ -721,6 +733,11 @@ const CAPTURE = Q.has('capture');
 if(CAPTURE) document.documentElement.classList.add('capture');
 const REDUCED = !CAPTURE && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE = !CAPTURE && (matchMedia('(max-width: 760px)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent));
+/* palier choisi par la sonde de puissance (rv-sonde.js, chargée en premier par la page) :
+   ultra · haute · legere (3D allégée) · film (aucune 3D : le film de la scène, l'interface reste entière) */
+const RVT=(!CAPTURE&&window.RV_TIER)||{tier:'ultra',film:false};
+const TIER=RVT.tier, FILM=!!RVT.film, LIGHT=TIER==='legere';
+const TIER_PX=LIGHT?0.55:TIER==='haute'?0.8:1;   // budget de pixels de la 3D selon le palier
 
 /* RNG déterministe (rendus reproductibles) */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -873,7 +890,11 @@ function patch(mat, opts, key){
 
 /* ── Moteur ── */
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance', preserveDrawingBuffer:CAPTURE});
+/* mode film : aucun contexte graphique n'est créé (appareils sans WebGL 2 compris) ; un moteur « muet »
+   absorbe les réglages faits au chargement du module, et rien n'est jamais dessiné */
+function rvMute(){const f=function(){};return new Proxy(f,{get(t,k){if(k===Symbol.toPrimitive)return ()=>1;if(k==='then'||k===Symbol.iterator)return undefined;return rvMute();},
+  apply(){return rvMute();},construct(){return rvMute();},set(){return true;}});}
+const renderer = FILM ? rvMute() : new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance', preserveDrawingBuffer:CAPTURE});
 /* résolution interne : un budget de pixels par type de scène plutôt qu'une simple densité d'écran.
    Le désert (terrain, faune, poussière) reste à ~1,45 Mpx ; la glace, la finance et le mur
    montent à ~2 Mpx ; les grottes (scènes fermées, peu de lumières, sans ombre ni réfraction)
@@ -882,7 +903,7 @@ const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreferen
 const DPR_BUDGET=MOBILE?{desert:1.25e6,scene:1.4e6,cave:2.0e6}:{desert:2.2e6,scene:2.4e6,cave:3.8e6};
 function dprFor(cls){
   if(CAPTURE) return +(Q.get('dpr')||1);
-  return Math.min(window.devicePixelRatio||1, MOBILE?1.75:2, Math.max(1, Math.sqrt((DPR_BUDGET[cls]||DPR_BUDGET.desert)/Math.max(1,window.innerWidth*window.innerHeight))));
+  return Math.min(window.devicePixelRatio||1, MOBILE?1.75:2, Math.max(LIGHT?0.75:1, Math.sqrt((DPR_BUDGET[cls]||DPR_BUDGET.desert)*TIER_PX/Math.max(1,window.innerWidth*window.innerHeight))));
 }
 const DPR = dprFor('desert');
 renderer.setPixelRatio(DPR);
@@ -901,7 +922,7 @@ const scene = new THREE.Scene();
 scene.background = U.uFogColor.value.clone();
 const camera = new THREE.PerspectiveCamera(30, VW/VH, 0.5, 3000);
 
-const rt = new THREE.WebGLRenderTarget(VW*DPR, VH*DPR, {type:THREE.HalfFloatType, samples: MOBILE?0:(DPR>=1.15?2:4)});
+const rt = new THREE.WebGLRenderTarget(VW*DPR, VH*DPR, {type:THREE.HalfFloatType, samples: (MOBILE||LIGHT)?0:(DPR>=1.15||TIER==='haute'?2:4)});
 rt.depthTexture=new THREE.DepthTexture(VW*DPR, VH*DPR);   // profondeur lue par le « brouillard flouté »
 const composer = new EffectComposer(renderer, rt);
 /* la copie de la cible (renderTarget2) clonait la texture de profondeur en PARTAGEANT sa source : sans
@@ -1266,7 +1287,7 @@ scene.add(sky);
 const sun = new THREE.DirectionalLight(new THREE.Color('#ffd6a8'), 3.6);
 sun.position.copy(SUN_DIR).multiplyScalar(160);
 sun.castShadow = true;
-sun.shadow.mapSize.set(MOBILE?1024:2048, MOBILE?1024:2048);
+sun.shadow.mapSize.set((MOBILE||LIGHT)?1024:2048, (MOBILE||LIGHT)?1024:2048);
 const sc = sun.shadow.camera; sc.left=-34; sc.right=34; sc.top=34; sc.bottom=-34; sc.near=10; sc.far=420;
 sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.05; sun.shadow.radius = 3.2;
 scene.add(sun); scene.add(sun.target);
@@ -4072,7 +4093,7 @@ function buildFinance(){
 
   /* lumière : soleil bas et chaud (ombres longues sur les tas de sable) */
   const sunF=new THREE.DirectionalLight(new THREE.Color('#ffd2a6'),3.0);
-  sunF.castShadow=true;sunF.shadow.radius=2.4;sunF.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
+  sunF.castShadow=true;sunF.shadow.radius=2.4;sunF.shadow.mapSize.set((MOBILE||LIGHT)?1024:2048,(MOBILE||LIGHT)?1024:2048);
   const sc=sunF.shadow.camera;sc.left=-16;sc.right=16;sc.top=16;sc.bottom=-16;sc.near=1;sc.far=90;sunF.shadow.bias=-0.0005;sunF.shadow.normalBias=0.03;
   root.add(sunF);root.add(sunF.target);
   const SUNV=new THREE.Vector3(-0.72,0.42,0.55).normalize();
@@ -8490,7 +8511,54 @@ async function bgWarm(tick){
   BG.done=true;RV_BOOT.push(['bg:done',Math.round(performance.now()-t0)]);
   if(BG.reapply){BG.reapply=false;try{profileApply();}catch(e){console.error(e);}}
 }
+/* ═══ Paliers de la sonde de puissance ═══ */
+/* l'appareil reste à la peine malgré la qualité au plus bas : on propose le film (une fois par visite) */
+const SLOW={t0:0,n:0,bad:0,shown:false,ok:false};
+function slowWatch(now){
+  if(!SLOW.ok&&BG.done&&T>INTRO_END+2){SLOW.ok=true;try{if(window.RV_SONDE)RV_SONDE.ok();}catch(e){}}   // chargement mené à bout : succès mémorisé
+  if(SLOW.shown||CAPTURE||document.hidden||!BG.done||T<INTRO_END+4)return;
+  if((SYS.prof&&SYS.prof.st&&SYS.prof.st.open)||(typeof MENU!=='undefined'&&MENU.open)){SLOW.t0=0;return;}
+  if(!SLOW.t0){SLOW.t0=now;SLOW.n=0;return;}
+  SLOW.n++;
+  if(now-SLOW.t0<6000)return;
+  const fps=SLOW.n*1000/(now-SLOW.t0);SLOW.t0=now;SLOW.n=0;
+  if(fps<16&&PERF.level>=PERF_K.length-1)SLOW.bad++;else SLOW.bad=Math.max(0,SLOW.bad-1);
+  if(SLOW.bad>=2){SLOW.shown=true;filmOffer(fps);}
+}
+function filmOffer(fps){
+  const d=document.createElement('div');d.id='rvslow';
+  d.innerHTML='<p>La 3D tourne à '+Math.round(fps)+' images/s sur cet appareil.</p><button type="button" data-m="film">Passer au film</button><button type="button" data-m="x">Rester en 3D</button>';
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='film'){RV_SONDE.set('film');location.reload();}else d.remove();});
+  document.body.appendChild(d);
+}
+/* menu : affichage (la sonde décide · film · 3D) — le choix est gardé sur l'appareil */
+function menuDisplay(o){
+  if(!window.RV_SONDE)return;
+  menuEl('p',null,'Affichage',o);const d=menuEl('div',null,null,o),cur=RV_SONDE.mode();
+  [['auto','Auto'],['film','Film'],['3d','3D']].forEach(([v,l])=>{const b=menuEl('button',cur===v?'on':'',l,d);b.type='button';
+    b.addEventListener('click',()=>{if(cur===v)return;RV_SONDE.set(v);location.reload();});});
+  const R=window.RV_TIER;if(R)menuEl('small','mm-dev',(R.film?'Film':'3D '+({ultra:'ultra',haute:'haute',legere:'allégée'}[R.tier]||R.tier))+(R.why.length?' · '+R.why.join(' · '):'')+(R.gpu?' · '+R.gpu:''),o);
+}
+/* ═══ Mode film : la scène est remplacée par son film (tourné en qualité maximale), l'interface reste entière ═══ */
+async function bootFilm(){
+  window.RV_BOOT=[['film',Math.round(performance.now())]];
+  try{localStorage.setItem('rvision_level','L2');}catch(e){}
+  try{menuInit();}catch(e){console.warn(e);}
+  try{DATA=loadL2Data(ALL_SUBJ);ALL_SUBJ.forEach(sj=>{const S=DATA.subjects[sj.key];sj.courses=S.courses;sj.done=S.done;});}catch(e){console.error(e);}
+  try{SYS.prof=buildProfile(()=>location.reload());}catch(e){console.error(e);}
+  addEventListener('rvision:synced',()=>{try{if(SYS.prof)SYS.prof.label();}catch(e){}});
+  const snd=document.getElementById('snd');if(snd)snd.style.display='none';
+  loadP=1;loaderTick(0);loaderEl.style.transition='opacity .5s ease';loaderEl.style.opacity='0';loaderEl.style.pointerEvents='none';setTimeout(()=>{loaderEl.style.display='none';},550);
+  const t0=performance.now();hudStart(0.25);
+  const run=()=>{const t=(performance.now()-t0)/1000;hudUpdate(t);if(SCR.some(s=>!s.done)&&t<8)requestAnimationFrame(run);else SCR.forEach(s=>{s.nodes.forEach(o=>{o.n.textContent=o.txt;});s.done=true;});};
+  requestAnimationFrame(run);
+  started=true;RV_BOOT.push(['start',Math.round(performance.now())]);
+  console.info('[R·Vision] mode film ('+((window.RV_TIER&&RV_TIER.why)||[]).join(', ')+')');
+  if(!profCurrent())setTimeout(()=>{if(SYS.prof)SYS.prof.open();},700);
+}
 async function boot(){
+  if(FILM)return bootFilm();
+  try{if(window.RV_SONDE)RV_SONDE.start();}catch(e){}   // drapeau : s'il survit (onglet tué), la visite suivante s'allège
   try{localStorage.setItem('rvision_level','L2');}catch(e){}
   try{menuInit();}catch(e){console.warn(e);}   // le menu est utilisable avant la scène 3D
   const tick=()=>new Promise(r=>setTimeout(r,0));
@@ -8554,6 +8622,8 @@ async function boot(){
   if(startP>=0.5){T=INTRO_END;SC.locked=false;}
   applyZone(zoneOf(SC.p),true);
   if(REDUCED){T=Math.max(T,INTRO_END);}
+  // palier de départ de la qualité adaptative selon la sonde (la qualité remonte seule si l'appareil a de la marge)
+  if(!CAPTURE&&TIER!=='ultra'){const lv=LIGHT?4:2;PERF.lv={desert:lv,scene:Math.max(0,lv-1),cave:Math.max(0,lv-1)};perfApply(PERF.lv[PERF.cls],true);}
   started=true;RV_BOOT.push(['start',Math.round(performance.now())]);
   // canyon de la finance : module téléchargé quand tout est calme (le portail s'ouvre ensuite sans attente)
   if(!CAPTURE)setTimeout(()=>{if(RVCH.st)return;fetch(RVC_URL,{priority:'low'}).catch(()=>{});},15000);
@@ -9147,22 +9217,23 @@ function menuBuild(){
   if(D.last){const k=menuEl('a','mm-k go','Continuer',a);k.href=D.last.url;menuEl('small',null,D.last.name+' — '+menuAgo(D.last.last),k);}
   const bt=(txt,sub,fn)=>{const k=menuEl('button','mm-k',txt,a);k.type='button';if(sub)menuEl('small',null,sub,k);k.addEventListener('click',fn);return k;};
   const lk=(txt,sub,href)=>{const k=menuEl('a','mm-k',txt,a);k.href=href;if(sub)menuEl('small',null,sub,k);return k;};
-  bt('Accueil','Retour au début du parcours',()=>menuGo(0));
-  bt('Statistiques','Progression, activité, analyse',()=>menuGo(P_STATS));
+  if(!FILM){bt('Accueil','Retour au début du parcours',()=>menuGo(0));
+  bt('Statistiques','Progression, activité, analyse',()=>menuGo(P_STATS));}
   lk('Bibliothèque','Coffres et collection d’objets','bibliotheque.html');
   lk('Classement en ligne','Tournoi du mois · les dix meilleurs','bibliotheque.html?salle=classement');
   lk('Licence 1','Changer de niveau','l1.html');
   const o=menuEl('div','mm-o',null,a);
   const grp=(title,key,vals)=>{menuEl('p',null,title,o);const d=menuEl('div',null,null,o);
     vals.forEach(v=>{const bb=menuEl('button',OPT[key]===v[0]?'on':'',v[1],d);bb.type='button';bb.addEventListener('click',()=>{OPT[key]=v[0];optSave();Array.from(d.children).forEach(c=>c.classList.toggle('on',c===bb));});});};
-  grp('Qualité graphique','q',[['auto','Auto'],['ultra','Ultra'],['haute','Haute'],['equil','Équilibrée'],['eco','Éco']]);
-  grp('Intro','intro',[['always','Toujours'],['session','Une fois par session'],['never','Jamais']]);
+  menuDisplay(o);
+  if(!FILM){grp('Qualité graphique','q',[['auto','Auto'],['ultra','Ultra'],['haute','Haute'],['equil','Équilibrée'],['eco','Éco']]);
+  grp('Intro','intro',[['always','Toujours'],['session','Une fois par session'],['never','Jamais']]);}
   const snd=document.getElementById('snd');
-  if(snd){menuEl('p',null,'Son',o);const d=menuEl('div',null,null,o),on0=snd.getAttribute('aria-pressed')==='true',sb=menuEl('button',on0?'on':'',on0?'Activé':'Coupé',d);sb.type='button';
+  if(snd&&!FILM){menuEl('p',null,'Son',o);const d=menuEl('div',null,null,o),on0=snd.getAttribute('aria-pressed')==='true',sb=menuEl('button',on0?'on':'',on0?'Activé':'Coupé',d);sb.type='button';
     sb.addEventListener('click',()=>{snd.click();setTimeout(()=>{const on=snd.getAttribute('aria-pressed')==='true';sb.textContent=on?'Activé':'Coupé';sb.classList.toggle('on',on);},80);});}
   const st=navStations();
   D.subs.forEach(S=>{const sec=menuEl('section','mm-s',null,b),h3=menuEl('h3',null,null,sec);menuEl('span',null,String(S.i+1).padStart(2,'0')+' · '+S.sj.name,h3);
-    const gb=menuEl('button',null,'Voir dans le parcours →',h3);gb.type='button';gb.addEventListener('click',()=>menuGo(st[S.i]));
+    if(!FILM){const gb=menuEl('button',null,'Voir dans le parcours →',h3);gb.type='button';gb.addEventListener('click',()=>menuGo(st[S.i]));}
     if(!S.list.length){menuEl('div','mm-e','Aucun cours pour l’instant',sec);return;}
     S.list.forEach(c=>{const l=menuEl('a','mm-c',null,sec);l.href=c.url;menuEl('span',null,c.name,l);menuEl('em',null,c.last?menuAgo(c.last):'jamais ouvert',l);
       const bar=menuEl('i',null,null,l),f=menuEl('b',null,null,bar);f.style.width=Math.round(Math.min(1,(c.xp||0)/(c.maxXp||1))*100)+'%';});});
@@ -9276,7 +9347,7 @@ let WARMING=false;
    Comme la forêt de la L1 : chargé à l'approche du portail, piloté image par image depuis frame(), dessiné
    sur son propre canvas par-dessus la scène. Si le module échoue (WebGL, réseau…), on retombe sur la scène
    de finance d'origine. */
-const RVCH={st:0,dead:false},RVC_URL=new URL('./l2/canyon.js?v=20261116g',import.meta.url).href;
+const RVCH={st:0,dead:false},RVC_URL=new URL('./l2/canyon.js?v=735b835458',import.meta.url).href;
 const rvcCovered=()=>!!(window.RVC&&window.RVC.covers);
 function rvcEnter(i){const F=SYS.fins&&SYS.fins[Math.max(0,Math.min(SYS.fins.length-1,i|0))];if(F&&!CAVE.on&&CAVE.k<0.05)caveEnter(F.sj,'sand',F);}
 function rvcDie(e){console.error('[RVC] canyon indisponible, retour à la scène d\u2019origine',e);RVCH.dead=true;
@@ -9794,7 +9865,7 @@ canvas.addEventListener('click',()=>{
 });
 
 /* si la carte graphique coupe le rendu : message, puis rechargement quand elle revient */
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(window.RV_SONDE)RV_SONDE.crash();}catch(_){}
   let m=document.getElementById('gllost');if(!m){m=document.createElement('div');m.id='gllost';m.textContent='Le rendu 3D a été interrompu par la carte graphique — reprise en cours…';document.body.appendChild(m);}
   setTimeout(()=>location.reload(),2500);},false);
 canvas.addEventListener('webglcontextrestored',()=>location.reload(),false);
@@ -9806,7 +9877,7 @@ function perfGpu(){if(PERF.gpu)return PERF.gpu;try{const gl=renderer.getContext(
 /* résolution effective : base du type de scène × palier ; l'anticrénelage (MSAA) suit */
 function perfSetPR(r){
   if(Math.abs(renderer.getPixelRatio()-r)>1e-3){renderer.setPixelRatio(r);composer.setPixelRatio(r);composer.setSize(VW,VH);}
-  const smp=MOBILE?0:(r>=1.5?2:4);
+  const smp=(MOBILE||LIGHT)?0:(r>=1.5||TIER==='haute'?2:4);
   [composer.renderTarget1,composer.renderTarget2].forEach(t=>{if(t.samples!==smp){t.samples=smp;t.dispose();}});
 }
 function perfApply(lv,force){
@@ -9852,6 +9923,7 @@ function perfTick(rawDt){
 }
 function loop(now){
   requestAnimationFrame(loop);
+  if(started)slowWatch(now);
   const raw=(now-last)/1000;last=now;
   const dt=Math.min(0.05,raw);
   if(!started){loaderTick(now/1000);return;}
@@ -9885,7 +9957,7 @@ window.RV={
   openPanel(i){SYS.ovl.open(ALL_SUBJ[i],DATA,T);},closePanel(){SYS.ovl.close();},
   setMastery(i,v,instant){if(i<SYS.blocks.length){const b=SYS.blocks[i];b.mT=clamp01(v);b.started=true;if(instant)b.m=b.mT;}else{const F=SYS.fins[i-SYS.blocks.length];F.fT=clamp01(v);F.started=true;if(instant)F.f=F.fT;}},
 };
-if(!CAPTURE) requestAnimationFrame(loop);
+if(!CAPTURE&&!FILM) requestAnimationFrame(loop);
 
 </script>
 <!-- mode en ligne : compte Google, synchronisation, classements, amis, tournoi (rien ne se charge tant que en-ligne/config.js est vide) -->

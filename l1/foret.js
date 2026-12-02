@@ -13,6 +13,8 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 const Q=new URLSearchParams(''),CAPTURE=new URLSearchParams(location.search).has('capture');
 const MOBILE=matchMedia('(max-width:760px)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 let TIER=MOBILE?0:(((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4)?1:2);
+/* palier de la sonde de puissance (rv-sonde.js) : ultra → 2, haute → 1, allégée → 0 (sans la sonde : réglage d'origine) */
+{const RT=!CAPTURE&&window.RV_TIER;if(RT&&RT.tier)TIER=Math.min(TIER,{ultra:2,haute:1,legere:0}[RT.tier]??TIER);}
 if(Q.get('q')!==null)TIER=Math.max(0,Math.min(2,+Q.get('q')||0));
 const PI=Math.PI,TAU=PI*2;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),clamp01=x=>clamp(x,0,1),lerp=(a,b,t)=>a+(b-a)*t;

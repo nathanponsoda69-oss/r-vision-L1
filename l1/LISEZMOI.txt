@@ -11,3 +11,7 @@ Pour modifier :
 - le code : remplacer l1/app.js ou l1/foret.js sur GitHub (pris en compte même sans changer le ?v= de l1.html) ;
 - une texture : remplacer le fichier dans l1/tex ET l1/tex-sd, puis changer la valeur V='?v=…' dans l'amorce en haut de l1.html.
 Mesurer la fluidité : ouvrir l1.html?fps (images/s et palier de qualité en haut à droite).
+
+Décembre 2026 — paliers de puissance
+rv-sonde.js (racine)  sonde chargée en premier : choisit ultra / haute / allégée / film (voir CLAUDE.md §5)
+films/                films d'accueil pour le mode film (+ images d'attente .webp) ; tournés avec outils/film.html

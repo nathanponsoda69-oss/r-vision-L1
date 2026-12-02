@@ -17,6 +17,8 @@ import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUt
 const PQ=new URLSearchParams(location.search),CAPTURE=PQ.has('capture');
 const MOBILE=matchMedia('(max-width:760px)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 let TIER=MOBILE?0:(((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4)?1:2);
+/* palier de la sonde de puissance (rv-sonde.js) : ultra → 2, haute → 1, allégée → 0 (sans la sonde : réglage d'origine) */
+{const RT=!CAPTURE&&window.RV_TIER;if(RT&&RT.tier)TIER=Math.min(TIER,{ultra:2,haute:1,legere:0}[RT.tier]??TIER);}
 if(PQ.get('cq')!==null)TIER=Math.max(0,Math.min(2,(+PQ.get('cq'))|0));
 const PI=Math.PI,TAU=PI*2;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),clamp01=x=>clamp(x,0,1),lerp=(a,b,t)=>a+(b-a)*t;

@@ -77,6 +77,11 @@ const CAPTURE = Q.has('capture');
 if(CAPTURE) document.documentElement.classList.add('capture');
 const REDUCED = !CAPTURE && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE = !CAPTURE && (matchMedia('(max-width: 760px)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent));
+/* palier choisi par la sonde de puissance (rv-sonde.js, chargée en premier par la page) :
+   ultra · haute · legere (3D allégée) · film (aucune 3D : le film de la scène, l'interface reste entière) */
+const RVT=(!CAPTURE&&window.RV_TIER)||{tier:'ultra',film:false};
+const TIER=RVT.tier, FILM=!!RVT.film, LIGHT=TIER==='legere';
+const TIER_PX=LIGHT?0.55:TIER==='haute'?0.8:1;   // budget de pixels de la 3D selon le palier
 
 /* RNG déterministe (rendus reproductibles) */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -233,7 +238,11 @@ function patch(mat, opts, key){
 
 /* ── Moteur ── */
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance', preserveDrawingBuffer:CAPTURE});
+/* mode film : aucun contexte graphique n'est créé (appareils sans WebGL 2 compris) ; un moteur « muet »
+   absorbe les réglages faits au chargement du module, et rien n'est jamais dessiné */
+function rvMute(){const f=function(){};return new Proxy(f,{get(t,k){if(k===Symbol.toPrimitive)return ()=>1;if(k==='then'||k===Symbol.iterator)return undefined;return rvMute();},
+  apply(){return rvMute();},construct(){return rvMute();},set(){return true;}});}
+const renderer = FILM ? rvMute() : new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance', preserveDrawingBuffer:CAPTURE});
 /* résolution interne : un budget de pixels par type de scène plutôt qu'une simple densité d'écran.
    Le désert (terrain, faune, poussière) reste à ~1,45 Mpx ; la glace, la finance et le mur
    montent à ~2 Mpx ; les grottes (scènes fermées, peu de lumières, sans ombre ni réfraction)
@@ -242,7 +251,7 @@ const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreferen
 const DPR_BUDGET=MOBILE?{desert:1.5e6,scene:1.4e6,cave:2.0e6}:{desert:2.9e6,scene:2.4e6,cave:3.8e6};   // jungle : feuillage fin → résolution élevée
 function dprFor(cls){
   if(CAPTURE) return +(Q.get('dpr')||1);
-  return Math.min(window.devicePixelRatio||1, MOBILE?1.75:2, Math.max(1, Math.sqrt((DPR_BUDGET[cls]||DPR_BUDGET.desert)/Math.max(1,window.innerWidth*window.innerHeight))));
+  return Math.min(window.devicePixelRatio||1, MOBILE?1.75:2, Math.max(LIGHT?0.75:1, Math.sqrt((DPR_BUDGET[cls]||DPR_BUDGET.desert)*TIER_PX/Math.max(1,window.innerWidth*window.innerHeight))));
 }
 const DPR = dprFor('desert');
 renderer.setPixelRatio(DPR);
@@ -9742,7 +9751,86 @@ const DES={fog:new THREE.Color('#c6b29e'),bg:new THREE.Color('#c6b29e'),sun:new 
    parallèle, à mesure qu'elles arrivent avec la page.
    Arrivée directe sur une matière (?p=…, liens « salle »), mode dev et captures : tout est fait avant. */
 const BG={lite:false,done:true,reapply:false,t0:0};
+/* ═══ Paliers de la sonde de puissance ═══ */
+/* 3D allégée : on éclaircit la végétation instanciée (une instance sur deux ou trois, tirée au hasard mais toujours
+   la même) et les petites plantes ne portent plus d'ombre. Seuls les maillages dont les attributs par instance
+   ne sont pas partagés sont touchés ; le reste de la scène est strictement identique. */
+const THIN={'rv-blobT':0.7,'rv-leafA':0.5,'rv-fernT':0.6,'rv-finrice':0.5,'rv-pad':0.6,'rv-shrinefern':0.6};
+const THIN_NOSHADOW=new Set(['rv-leafA','rv-fernT','rv-finrice','rv-pad','rv-shrinefern','rv-lotus']);
+function lightThin(root){
+  const users=new Map();root.traverse(o=>{if(o.isInstancedMesh)users.set(o.geometry,(users.get(o.geometry)||0)+1);});
+  root.traverse(o=>{
+    if(!o.isInstancedMesh||o.userData.rvThin)return;const m=o.material,key=m&&m.customProgramCacheKey?m.customProgramCacheKey():'';
+    if(THIN_NOSHADOW.has(key))o.castShadow=false;
+    const k=THIN[key];if(!k)return;o.userData.rvThin=true;
+    const g=o.geometry,inst=Object.values(g.attributes).filter(a=>a.isInstancedBufferAttribute);
+    if(inst.length&&users.get(g)>1)return;   // attributs partagés avec un autre maillage : on n'y touche pas
+    const n=o.count,A=[o.instanceMatrix].concat(o.instanceColor?[o.instanceColor]:[],inst);let j=0;
+    for(let i=0;i<n;i++){const h=Math.sin(i*12.9898+n*0.731)*43758.5453;if(h-Math.floor(h)>k)continue;
+      if(j!==i)A.forEach(a=>{const s=a.itemSize;a.array.copyWithin(j*s,i*s,i*s+s);});j++;}
+    o.count=Math.max(1,j);A.forEach(a=>{a.needsUpdate=true;});
+  });
+}
+/* l'appareil reste à la peine malgré la qualité au plus bas : on propose le film (une fois par visite) */
+const SLOW={t0:0,n:0,bad:0,shown:false,ok:false};
+function slowWatch(now){
+  if(!SLOW.ok&&BG.done&&T>INTRO_END+2){SLOW.ok=true;try{if(window.RV_SONDE)RV_SONDE.ok();}catch(e){}}   // chargement mené à bout : succès mémorisé
+  if(SLOW.shown||CAPTURE||document.hidden||!BG.done||T<INTRO_END+4||rvCalm())return;
+  if(!SLOW.t0){SLOW.t0=now;SLOW.n=0;return;}
+  SLOW.n++;
+  if(now-SLOW.t0<6000)return;
+  const fps=SLOW.n*1000/(now-SLOW.t0);SLOW.t0=now;SLOW.n=0;
+  if(fps<16&&PERF.level>=PERF_K.length-2)SLOW.bad++;else SLOW.bad=Math.max(0,SLOW.bad-1);
+  if(SLOW.bad>=2){SLOW.shown=true;filmOffer(fps);}
+}
+function filmOffer(fps){
+  const d=document.createElement('div');d.id='rvslow';
+  d.innerHTML='<p>La 3D tourne à '+Math.round(fps)+' images/s sur cet appareil.</p><button type="button" data-m="film">Passer au film</button><button type="button" data-m="x">Rester en 3D</button>';
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='film'){RV_SONDE.set('film');location.reload();}else d.remove();});
+  document.body.appendChild(d);
+}
+/* menu : affichage (la sonde décide · film · 3D) — le choix est gardé sur l'appareil */
+function menuDisplay(o){
+  if(!window.RV_SONDE)return;
+  menuEl('p',null,'Affichage',o);const d=menuEl('div',null,null,o),cur=RV_SONDE.mode();
+  [['auto','Auto'],['film','Film'],['3d','3D']].forEach(([v,l])=>{const b=menuEl('button',cur===v?'on':'',l,d);b.type='button';
+    b.addEventListener('click',()=>{if(cur===v)return;RV_SONDE.set(v);location.reload();});});
+  const R=window.RV_TIER;if(R)menuEl('small','mm-dev',(R.film?'Film':'3D '+({ultra:'ultra',haute:'haute',legere:'allégée'}[R.tier]||R.tier))+(R.why.length?' · '+R.why.join(' · '):'')+(R.gpu?' · '+R.gpu:''),o);
+}
+/* ═══ Mode film : la scène est remplacée par son film (tourné en qualité maximale), l'interface reste entière ═══ */
+function filmMount(page){
+  const v=document.createElement('video');v.id='film';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
+  const pick=()=>innerHeight>innerWidth*1.05?'portrait':'paysage';let cur='';
+  const load=()=>{const o=pick();if(o===cur)return;cur=o;const base='films/'+page+'_'+o;v.poster=base+'.webp?v=1';v.src=base+'.mp4?v=1';const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+  load();addEventListener('resize',()=>{clearTimeout(load.t);load.t=setTimeout(load,300);});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){const p=v.play();if(p&&p.catch)p.catch(()=>{});}});
+  // lecture automatique refusée (mode économie d'énergie) : le premier toucher la lance
+  const kick=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};addEventListener('pointerdown',kick,{once:true});
+  document.body.insertBefore(v,canvas);
+  const g=document.createElement('div');g.id='film-grain';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,canvas);
+  return v;
+}
+async function bootFilm(){
+  window.RV_BOOT=[['film',Math.round(performance.now())]];
+  try{localStorage.setItem('rvision_level','L1');}catch(e){}
+  try{menuInit();}catch(e){console.warn(e);}
+  try{DATA=loadL1Data(ALL_SUBJ);ALL_SUBJ.forEach(sj=>{const S=DATA.subjects[sj.key];sj.courses=S.courses;sj.done=S.done;});}catch(e){console.error(e);}
+  if(!document.getElementById('film'))filmMount('l1');   // normalement déjà montée par la page
+  try{SYS.prof=buildProfile(()=>location.reload());}catch(e){console.error(e);}
+  addEventListener('rvision:synced',()=>{try{if(SYS.prof)SYS.prof.label();}catch(e){}});
+  const snd=document.getElementById('snd');if(snd)snd.style.display='none';
+  loadP=1;loaderTick(0);loaderEl.classList.add('out');setTimeout(()=>{loaderEl.style.display='none';},950);
+  const t0=performance.now();hudStart(0.25);
+  const run=()=>{const t=(performance.now()-t0)/1000;hudUpdate(t);if(SCR.some(s=>!s.done)&&t<8)requestAnimationFrame(run);else SCR.forEach(s=>{s.nodes.forEach(o=>{o.n.textContent=o.txt;});s.done=true;});};
+  requestAnimationFrame(run);
+  started=true;RV_BOOT.push(['start',Math.round(performance.now())]);
+  console.info('[R·Vision] mode film ('+((window.RV_TIER&&RV_TIER.why)||[]).join(', ')+')');
+  if(!profCurrent())setTimeout(()=>{if(SYS.prof)SYS.prof.open();},700);
+}
 async function boot(){
+  if(FILM)return bootFilm();
+  try{if(window.RV_SONDE)RV_SONDE.start();}catch(e){}   // drapeau : s'il survit (onglet tué), la visite suivante s'allège
   try{localStorage.setItem('rvision_level','L1');}catch(e){}
   try{menuInit();}catch(e){console.warn(e);}   // le menu est utilisable avant la scène 3D
   const tick=()=>new Promise(r=>setTimeout(r,0));
@@ -9762,6 +9850,7 @@ async function boot(){
     if((!CAPTURE||Q.has('early'))&&!Q.has('nowarm')&&EARLY.has(crit[i][0]))earlyCompile();
     RV_BOOT.push([crit[i][0],Math.round(performance.now()-t0)]);prog((i+1)/nAll);await tick();}
   normalizeLights();
+  if(LIGHT)lightThin(scene);
   // textures de la jungle : décodées pendant la construction ; on attend les dernières
   {const t0=performance.now();while(TEXST.crit<TEXST.nCrit){await Promise.race([texReady(false),new Promise(r=>setTimeout(r,60))]);prog(1);}RV_BOOT.push(['texwait',Math.round(performance.now()-t0)]);}
   fixN3(scene);if(ENV.scene)fixN3(ENV.scene);
@@ -9783,7 +9872,7 @@ async function boot(){
   if(!CAPTURE){PERF.lv=Object.assign(PERF.lv,perfInitial());perfApply(PERF.lv[PERF.cls],true);}   // palier de départ : carte graphique + mémoire de l'appareil
   started=true;RV_BOOT.push(['start',Math.round(performance.now()-tB)]);
   // forêt de la finance : module et textures téléchargés quand tout est calme (le portail s'ouvre ensuite sans attente)
-  if(!CAPTURE)setTimeout(()=>{if(RVFH.st)return;const L=[new URL('./foret.js?v=6189f71776',import.meta.url).href].concat(window.RV_PREFETCH||[]);
+  if(!CAPTURE)setTimeout(()=>{if(RVFH.st)return;const L=[new URL('./foret.js?v=63008f85e8',import.meta.url).href].concat(window.RV_PREFETCH||[]);
     const go=()=>{const u=L.shift();if(!u)return;fetch(u,{priority:'low'}).catch(()=>{}).finally(go);};go();go();},15000);BG.ready=performance.now();
   console.info('[R·Vision] jungle prête en '+(BG.ready/1000).toFixed(1)+' s (depuis l\'ouverture de la page)');
   if(BG.lite){BG.done=false;bgBuild(S.late,tick);}
@@ -9847,6 +9936,7 @@ async function bgBuild(late,tick){
     for(const [nm,fn] of late){await gap();const t0=performance.now();try{const r=fn();if(r&&r.then){await r;}}catch(e){console.error('bg',nm,e);}RV_BOOT.push(['bg:'+nm,Math.round(performance.now()-t0)]);}
     await texReady(true);
     fixN3(scene);
+    if(LIGHT)lightThin(scene);
     {const t0=performance.now();await gap();await warmUp(tick,{stages:true,caves:true,bg:true});RV_BOOT.push(['bg:warm',Math.round(performance.now()-t0)]);}
     await gap();preUploadTextures();
   }catch(e){console.error('bg',e);}
@@ -10102,22 +10192,23 @@ function menuBuild(){
   if(D.last){const k=menuEl('a','mm-k go','Continuer',a);k.href=D.last.url;menuEl('small',null,D.last.name+' — '+menuAgo(D.last.last),k);}
   const bt=(txt,sub,fn)=>{const k=menuEl('button','mm-k',txt,a);k.type='button';if(sub)menuEl('small',null,sub,k);k.addEventListener('click',fn);return k;};
   const lk=(txt,sub,href)=>{const k=menuEl('a','mm-k',txt,a);k.href=href;if(sub)menuEl('small',null,sub,k);return k;};
-  bt('Accueil','Retour au début du parcours',()=>menuGo(0));
-  bt('Statistiques','Progression, activité, analyse',()=>menuGo(P_STATS));
+  if(!FILM){bt('Accueil','Retour au début du parcours',()=>menuGo(0));
+  bt('Statistiques','Progression, activité, analyse',()=>menuGo(P_STATS));}
   lk('Bibliothèque','Coffres et collection d’objets','bibliotheque.html');
   lk('Classement en ligne','Tournoi du mois · les dix meilleurs','bibliotheque.html?salle=classement');
   lk('Licence 2','Changer de niveau','l2.html');
   const o=menuEl('div','mm-o',null,a);
   const grp=(title,key,vals)=>{menuEl('p',null,title,o);const d=menuEl('div',null,null,o);
     vals.forEach(v=>{const bb=menuEl('button',OPT[key]===v[0]?'on':'',v[1],d);bb.type='button';bb.addEventListener('click',()=>{OPT[key]=v[0];optSave();Array.from(d.children).forEach(c=>c.classList.toggle('on',c===bb));});});};
-  grp('Qualité graphique','q',[['auto','Auto'],['ultra','Ultra'],['haute','Haute'],['equil','Équilibrée'],['eco','Éco']]);
-  grp('Intro','intro',[['always','Toujours'],['session','Une fois par session'],['never','Jamais']]);
+  menuDisplay(o);
+  if(!FILM){grp('Qualité graphique','q',[['auto','Auto'],['ultra','Ultra'],['haute','Haute'],['equil','Équilibrée'],['eco','Éco']]);
+  grp('Intro','intro',[['always','Toujours'],['session','Une fois par session'],['never','Jamais']]);}
   const snd=document.getElementById('snd');
-  if(snd){menuEl('p',null,'Son',o);const d=menuEl('div',null,null,o),on0=snd.getAttribute('aria-pressed')==='true',sb=menuEl('button',on0?'on':'',on0?'Activé':'Coupé',d);sb.type='button';
+  if(snd&&!FILM){menuEl('p',null,'Son',o);const d=menuEl('div',null,null,o),on0=snd.getAttribute('aria-pressed')==='true',sb=menuEl('button',on0?'on':'',on0?'Activé':'Coupé',d);sb.type='button';
     sb.addEventListener('click',()=>{snd.click();setTimeout(()=>{const on=snd.getAttribute('aria-pressed')==='true';sb.textContent=on?'Activé':'Coupé';sb.classList.toggle('on',on);},80);});}
   const st=navStations();
   D.subs.forEach(S=>{const sec=menuEl('section','mm-s',null,b),h3=menuEl('h3',null,null,sec);menuEl('span',null,String(S.i+1).padStart(2,'0')+' · '+S.sj.name,h3);
-    const gb=menuEl('button',null,'Voir dans le parcours →',h3);gb.type='button';gb.addEventListener('click',()=>menuGo(st[S.i]));
+    if(!FILM){const gb=menuEl('button',null,'Voir dans le parcours →',h3);gb.type='button';gb.addEventListener('click',()=>menuGo(st[S.i]));}
     if(!S.list.length){menuEl('div','mm-e','Aucun cours pour l’instant',sec);return;}
     S.list.forEach(c=>{const l=menuEl('a','mm-c',null,sec);l.href=c.url;menuEl('span',null,c.name,l);menuEl('em',null,c.last?menuAgo(c.last):'jamais ouvert',l);
       const bar=menuEl('i',null,null,l),f=menuEl('b',null,null,bar);f.style.width=Math.round(Math.min(1,(c.xp||0)/(c.maxXp||1))*100)+'%';});});
@@ -10255,7 +10346,7 @@ function rvfDie(e){console.error('[RVF] module forêt indisponible, retour à la
   if(window.RVF)window.RVF.covers=false;const c=document.getElementById('rvf');if(c)c.style.display='none';}
 function rvfLoad(){
   if(RVFH.st)return;RVFH.st=1;
-  const url=new URL('./foret.js?v=6189f71776',import.meta.url).href;
+  const url=new URL('./foret.js?v=63008f85e8',import.meta.url).href;
   import(url).then(m=>m.init({canvas,P_FIN,P_STATS,enter:rvfEnter})).then(()=>{RVFH.st=2;}).catch(rvfDie);
 }
 function rvfFrame(dt,P){
@@ -10802,7 +10893,7 @@ canvas.addEventListener('click',()=>{
 });
 
 /* si la carte graphique coupe le rendu : message, puis rechargement quand elle revient */
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(window.RV_SONDE)RV_SONDE.crash();}catch(_){}
   let m=document.getElementById('gllost');if(!m){m=document.createElement('div');m.id='gllost';m.textContent='Le rendu 3D a été interrompu par la carte graphique — reprise en cours…';document.body.appendChild(m);}
   setTimeout(()=>location.reload(),2500);},false);
 canvas.addEventListener('webglcontextrestored',()=>location.reload(),false);
@@ -10862,6 +10953,8 @@ function perfInitial(){
   else if(/intel/.test(g))lv=2;
   const r={desert:lv,scene:Math.max(0,lv-1),cave:Math.max(0,lv-1)};
   try{const m=JSON.parse(localStorage.getItem('rv_perf')||'null');if(m&&m.gpu===g&&m.lv)for(const k in r)if(m.lv[k]>=0&&m.lv[k]<PERF_K.length)r[k]=m.lv[k];}catch(e){}
+  // plancher fixé par la sonde de puissance : on part allégé, la qualité remonte seule si l'appareil a de la marge
+  const fl=LIGHT?5:TIER==='haute'?3:0;for(const k in r)r[k]=Math.max(r[k],k==='desert'?fl:Math.max(0,fl-1));
   return r;
 }
 function perfSave(){try{localStorage.setItem('rv_perf',JSON.stringify({gpu:(perfGpu()||'').toLowerCase(),lv:PERF.lv}));}catch(e){}}
@@ -10911,6 +11004,7 @@ const rvCalm=()=>!!((SYS.ovl&&SYS.ovl.st&&SYS.ovl.st.open&&!CAVE.on)||(SYS.prof&
 function loop(now){
   requestAnimationFrame(loop);
   if(!started){last=now;loaderTick(now/1000);return;}
+  slowWatch(now);
   if(document.hidden){last=now;return;}
   const pc=rafPace(now);if(!pc.draw)return;
   const raw=(now-last)/1000;last=now;
@@ -10947,5 +11041,5 @@ window.RV={
   setMastery(i,v,instant){if(i<SYS.blocks.length){const b=SYS.blocks[i];b.mT=clamp01(v);b.started=true;if(instant)b.m=b.mT;}else{const F=SYS.fins[i-SYS.blocks.length];F.fT=clamp01(v);F.started=true;if(instant)F.f=F.fT;}},
 };
 window.RV_STATE=()=>({bg:BG.done,lite:BG.lite,T:+T.toFixed(2),zone:ZONE,locked:SC.locked,started,progs:renderer.info.programs?renderer.info.programs.length:-1,boot:window.RV_BOOT,dummies:(SYS.dummyL||[]).length,lights:(SYS.allLights||[]).length});   // état du chargement (tests)
-if(!CAPTURE) requestAnimationFrame(loop);
+if(!CAPTURE&&!FILM) requestAnimationFrame(loop);
 

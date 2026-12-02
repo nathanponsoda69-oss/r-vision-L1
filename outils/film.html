@@ -129,6 +129,8 @@ async function shoot(page,orient,opt){
   const w=f.contentWindow,RV=w.RV,canvas=f.contentDocument.getElementById('gl');
   // fin de l'intro, scroll libre, puis 2 s de mise en route (rien n'est filmé)
   RV.setTime(INTRO_END[page]+0.5);RV.ev('SC.locked=false');
+  // sans le grain de pellicule : il est ajouté par-dessus la vidéo sur le site (un grain filmé se compresse très mal)
+  try{RV.ev("Object.defineProperty(finalPass.uniforms.uGrain,'value',{get(){return 0;},set(){}});");}catch(e){log('  (grain conservé : '+e.message+')');}
   st(`${name} : compilation des shaders (première image)…`);await tick();
   RV.step(1/fps);await tick();RV.sim(1/fps,Math.round(fps*1.5));RV.step(1/fps);await tick();
 

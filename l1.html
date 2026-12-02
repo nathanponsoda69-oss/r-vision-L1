@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>R·Vision — Licence 1 · Révisions Droit &amp; Finance</title>
+<!-- sonde de puissance : décide AVANT tout téléchargement entre la 3D (ultra, haute, allégée) et le film -->
+<script src="rv-sonde.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- polices : chargées sans bloquer la page (ni le script) -->
@@ -12,7 +14,8 @@
 <!-- moteur 3D (three.js) et code de la scène : fichiers locaux dans l1/, mis en cache -->
 <script>/* amorce : les textures partent toutes en parallèle dès la première ligne (fichiers WebP, mis en cache),
    pendant que le navigateur télécharge le moteur ; téléphones : textures en demi-définition (4× moins de mémoire) */
-(function(){var q=location.search,M=!/[?&]capture/.test(q)&&(matchMedia('(max-width: 760px)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent));
+(function(){var q=location.search,RT=window.RV_TIER||{};if(RT.film)return;   // mode film : aucune texture
+var M=!/[?&]capture/.test(q)&&(RT.tier==='legere'||matchMedia('(max-width: 760px)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent));
 var D=M?'l1/tex-sd/':'l1/tex/',V='?v=12487f7fd1',C=["banana", "banana_n", "bark_fern", "bark_fern_n", "bark_kapok", "bark_kapok_n", "bark_palm", "bark_palm_n", "bark_rough", "bark_rough_n", "bark_stem", "bark_stem_n", "bark_vine", "bark_vine_n", "canopy", "canopy_n", "colocasia", "colocasia_n", "fern", "fern_n", "ground_litter", "ground_litter_n", "ground_moss", "ground_moss_n", "ground_mud", "ground_mud_n", "leaf_atlas", "leaf_atlas_n", "palm", "palm_n", "rock", "rock_n", "water_n"],L=["tatami", "tatami_n", "washi", "thatch", "thatch_n", "wood_cedar", "wood_cedar_n"];
 window.RV_TEXDIR=D;window.RV_TEXV=V;window.RV_PREFETCH=["f_bark_rough", "f_bark_rough_n", "f_ground_moss_n", "f_rock_n"].map(function(k){return D+k+'.webp'+V;});
 window.RVTQ=[];window.RVT=function(k,b){RVTQ.push([k,b]);if(window.RVTcb)window.RVTcb(k,b);};
@@ -23,7 +26,7 @@ C.forEach(function(k){get(k,'high');});L.forEach(function(k){get(k,'low');});})(
 {"imports":{"three":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/geometries/RoundedBoxGeometry.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/EffectComposer.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/OutputPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/Pass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/RenderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/ShaderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/UnrealBloomPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/utils/BufferGeometryUtils.js":"./l1/vendor/three.js?v=6324f3ea3f"}}
 </script>
 <link rel="modulepreload" href="./l1/vendor/three.js?v=6324f3ea3f">
-<link rel="modulepreload" href="l1/app.js?v=628e9cd743">
+<link rel="modulepreload" href="l1/app.js?v=d7b0920a9f">
 <style>
 :root{--haze:#c3b2a1;--ink:#f7efe6;--ink2:rgba(247,239,230,.72);--ink3:rgba(247,239,230,.45);--mono:'JetBrains Mono',ui-monospace,monospace;--logo:'Unbounded','JetBrains Mono',sans-serif;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -247,6 +250,19 @@ a.lvl:hover{color:#fff;}
 #devm b#dm-mv{min-width:5ch;text-align:right;}
 .capture #devm{display:none;}
 @media(max-width:700px){#devm{width:calc(100% - 24px);right:12px;top:auto;bottom:12px;max-height:55vh;}}
+/* mode film (appareils trop faibles pour la 3D) : la vidéo de la scène remplace le canevas */
+#film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0b0907;z-index:0;}
+#film-grain{position:fixed;inset:-120px;z-index:1;pointer-events:none;opacity:.075;animation:ldGrain .7s steps(7) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+html.rv-film #gl{display:none;}
+html.rv-film #loader{transition:opacity .5s ease;}
+@media (prefers-reduced-motion: reduce){#film-grain{animation:none;}}
+#rvslow{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:92vw;
+  font:500 11px/1.4 var(--mono);color:#fff;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);padding:10px 14px;letter-spacing:.04em;}
+#rvslow p{margin-right:6px;}
+#rvslow button{font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);padding:6px 10px;cursor:pointer;}
+#rvslow button:first-of-type{background:#fff;color:#111;}
+.mm-o small.mm-dev{display:block;margin-top:6px;font-size:9px;line-height:1.45;color:rgba(255,255,255,.38);letter-spacing:.02em;}
 #gllost{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:80;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.6);padding:8px 14px;letter-spacing:.04em;}
 /* grottes : le panneau sur le côté, la scène reste visible */
 #ovl.cave{inset:0 0 0 auto;width:min(430px,38vw);background:linear-gradient(90deg,rgba(9,10,13,.8),rgba(9,10,13,.95) 12%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .45s ease;border-left:1px solid rgba(255,255,255,.1);overflow-y:auto;overscroll-behavior:contain;}
@@ -623,6 +639,15 @@ a.lvl:hover{color:#fff;}
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+<script>/* mode film : la vidéo (et son image d'attente) partent tout de suite, avant le code de la page */
+(function(){var R=window.RV_TIER;if(!R||!R.film)return;var c=document.getElementById('gl'),v=document.createElement('video');
+  v.id='film';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+  ['muted','playsinline','autoplay','loop'].forEach(function(a){v.setAttribute(a,'');});v.setAttribute('aria-hidden','true');
+  var cur='';function load(){var o=innerHeight>innerWidth*1.05?'portrait':'paysage';if(o===cur)return;cur=o;var b='films/l1_'+o;v.poster=b+'.webp?v=1';v.src=b+'.mp4?v=1';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  load();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(load,300);});
+  function kick(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  addEventListener('pointerdown',kick,{once:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+  document.body.insertBefore(v,c);var g=document.createElement('div');g.id='film-grain';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,c);})();</script>
 
 <!-- Chargement -->
 <div id="loader" role="status" aria-live="polite">
@@ -710,7 +735,7 @@ a.lvl:hover{color:#fff;}
 </div>
 <!-- code de la scène : l1/app.js (la forêt : l1/foret.js, chargée par app.js ; les textures : l1/tex et l1/tex-sd).
      Après une modification de textures, changer le ?v= correspondant (amorce en haut de page) pour vider le cache. -->
-<script type="module" src="l1/app.js?v=628e9cd743"></script>
+<script type="module" src="l1/app.js?v=d7b0920a9f"></script>
 <script>/* cache hors ligne (l1-sw.js) : visites suivantes quasi instantanées */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))&&!/[?&]capture/.test(location.search))addEventListener('load',function(){navigator.serviceWorker.register('l1-sw.js').catch(function(){});});</script>
 <!-- mode en ligne : compte Google, synchronisation, classements, amis, tournoi (rien ne se charge tant que en-ligne/config.js est vide) -->
