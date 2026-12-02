@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>R·Vision — Licence 2 · Révisions Droit &amp; Finance</title>
 <!-- sonde de puissance : décide AVANT tout téléchargement entre la 3D (ultra, haute, allégée) et le film -->
-<script src="rv-sonde.js?v=2"></script>
+<script src="rv-sonde.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -8641,7 +8641,7 @@ async function boot(){
   if(REDUCED){T=Math.max(T,INTRO_END);}
   // palier de départ de la qualité adaptative selon la sonde (la qualité remonte seule si l'appareil a de la marge)
   if(!CAPTURE&&TIER!=='ultra'){const lv=LIGHT?4:2;PERF.lv={desert:lv,scene:Math.max(0,lv-1),cave:Math.max(0,lv-1)};perfApply(PERF.lv[PERF.cls],true);}
-  started=true;RV_BOOT.push(['start',Math.round(performance.now())]);
+  started=true;try{if(window.RV_SONDE)RV_SONDE.ready();}catch(e){}RV_BOOT.push(['start',Math.round(performance.now())]);
   // canyon de la finance : module téléchargé quand tout est calme (le portail s'ouvre ensuite sans attente)
   if(!CAPTURE)setTimeout(()=>{if(RVCH.st)return;fetch(RVC_URL,{priority:'low'}).catch(()=>{});},15000);
   if(BG.lite){BG.done=false;bgWarm(tick);}

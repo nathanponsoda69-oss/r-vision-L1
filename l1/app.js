@@ -9883,7 +9883,7 @@ async function boot(){
   applyZone(zoneOf(SC.p),true);
   if(REDUCED){T=Math.max(T,INTRO_END);}
   if(!CAPTURE){PERF.lv=Object.assign(PERF.lv,perfInitial());perfApply(PERF.lv[PERF.cls],true);}   // palier de départ : carte graphique + mémoire de l'appareil
-  started=true;RV_BOOT.push(['start',Math.round(performance.now()-tB)]);
+  started=true;try{if(window.RV_SONDE)RV_SONDE.ready();}catch(e){}RV_BOOT.push(['start',Math.round(performance.now()-tB)]);
   // forêt de la finance : module et textures téléchargés quand tout est calme (le portail s'ouvre ensuite sans attente)
   if(!CAPTURE)setTimeout(()=>{if(RVFH.st)return;const L=[new URL('./foret.js?v=63008f85e8',import.meta.url).href].concat(window.RV_PREFETCH||[]);
     const go=()=>{const u=L.shift();if(!u)return;fetch(u,{priority:'low'}).catch(()=>{}).finally(go);};go();go();},15000);BG.ready=performance.now();

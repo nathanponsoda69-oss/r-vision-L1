@@ -40,8 +40,8 @@ une collection entière (30 nov. 2026).
 
 ## 5. Accueils L1/L2 : sonde de puissance, paliers et films (déc. 2026)
 - `rv-sonde.js` est le PREMIER script de `l1.html` et `l2.html` : il fixe `window.RV_TIER` (`ultra` · `haute` ·
-  `legere` · `film`) avant tout téléchargement. Téléphones et tablettes : 3D allégée d'abord ; le film
-  SEULEMENT si la 3D est impossible (pas de WebGL 2, rendu logiciel) ou si elle a planté (choix de Max). Clés locales à l'appareil (jamais
+  `legere` · `film`) avant tout téléchargement. Téléphones et tablettes : le FILM par défaut (choix de Max,
+  2 déc.), 3D allégée au menu ; ordinateurs : film seulement si la 3D est impossible ou a planté. Clés locales à l'appareil (jamais
   synchronisées) : `rv_mode` (choix du menu Affichage), `rv_sonde` (mesures, 7 j), `rv_sonde_h` / `rv_boot`
   (mémoire des plantages : un chargement 3D jamais arrivé au bout fait descendre d'un palier).
 - Palier `ultra` = rendu d'origine, strictement identique (vérifié pixel à pixel en `?capture`). Ne rien
