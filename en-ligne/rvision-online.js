@@ -292,7 +292,7 @@ async function onboard(o){
   if(!hs.exists())await fs.setDoc(hr,{uid:S.uid,t:Date.now()});
   if(S.prof&&S.prof.h&&S.prof.h!==h){try{await fs.deleteDoc(D('handles',S.prof.h));}catch(e){}}
   ensureProfile(p);if(!curUser())LS.set('rvision_current_user',p);
-  if(!S.pseudo){S.pseudo=p;await fs.setDoc(D('users',S.uid,'sync','meta'),{p,c:Date.now(),u:Date.now()},{merge:true});S.meta=Object.assign({},S.meta||{},{p});}
+  if(!S.pseudo){S.pseudo=p;await fs.setDoc(D('users',S.uid,'sync','meta'),{p,c:Date.now(),u:Date.now()},{merge:true});S.meta=Object.assign({},S.meta||{},{p,c:(S.meta&&S.meta.c)||Date.now()});}
   S.prof=Object.assign({},S.prof||{},{n:p,h,vis});S.onboarded=true;linkCheck();emit();
   await sync('inscription');await publish(true);settle().catch(()=>{});profEvt(c0);emit();
 }
@@ -461,7 +461,7 @@ async function removeFriend(id){await sdk();await FB.fs.deleteDoc(D('friendships
 const trophies=()=>{const p=S.pseudo||curUser();const t=p?J(LS.get('rvision_'+p+'_trophees'),[]):[];return Array.isArray(t)?t:[];};
 async function settle(){
   if(!S.onboarded||!FB)return;
-  const td=today(),cm=monthOf(td),day=+td.slice(8,10),joined=monthOf(dayOf((S.meta&&S.meta.c)||Date.now())),sk='rvo_settled_'+S.uid,done=J(LS.get(sk),[])||[];
+  const td=today(),cm=monthOf(td),day=+td.slice(8,10),joined=(S.meta&&S.meta.c)?monthOf(dayOf(S.meta.c)):202611,sk='rvo_settled_'+S.uid,done=J(LS.get(sk),[])||[];
   let m=prevMonth(cm);const todo=[],res=[];
   for(let i=0;i<3&&m>=joined;i++,m=prevMonth(m)){if(m===prevMonth(cm)&&day<3)continue;if(!done.includes(m))todo.push(m);}
   for(const mm of todo){
