@@ -629,7 +629,7 @@ html.rv-film #gl{display:none;}
 (function(){var R=window.RV_TIER;if(!R||!R.film)return;var c=document.getElementById('gl'),v=document.createElement('video');
   v.addEventListener('playing',function(){v.classList.add('playing');});v.id='film';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
   ['muted','playsinline','autoplay','loop'].forEach(function(a){v.setAttribute(a,'');});v.setAttribute('aria-hidden','true');
-  var cur='';function load(){var o=innerHeight>innerWidth*1.05?'portrait':'paysage';if(o===cur)return;cur=o;var b='films/l2_'+o;v.poster=b+'.webp?v=1';v.src=b+'.mp4?v=1';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  var cur='';function load(){var o=innerHeight>innerWidth*1.05?'portrait':'paysage';if(o===cur)return;cur=o;var b='films/l2_'+o;v.poster=b+'.webp?v=2';v.src=b+'.mp4?v=2';var p=v.play();if(p&&p.catch)p.catch(function(){});}
   load();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(load,300);});
   function kick(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   addEventListener('pointerdown',kick,{once:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});

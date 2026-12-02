@@ -9802,7 +9802,7 @@ function filmMount(page){
   const v=document.createElement('video');v.id='film';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
   v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
   const pick=()=>innerHeight>innerWidth*1.05?'portrait':'paysage';let cur='';
-  const load=()=>{const o=pick();if(o===cur)return;cur=o;const base='films/'+page+'_'+o;v.poster=base+'.webp?v=1';v.src=base+'.mp4?v=1';const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+  const load=()=>{const o=pick();if(o===cur)return;cur=o;const base='films/'+page+'_'+o;v.poster=base+'.webp?v=2';v.src=base+'.mp4?v=2';const p=v.play();if(p&&p.catch)p.catch(()=>{});};
   load();addEventListener('resize',()=>{clearTimeout(load.t);load.t=setTimeout(load,300);});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){const p=v.play();if(p&&p.catch)p.catch(()=>{});}});
   // lecture automatique refusée (mode économie d'énergie) : le premier toucher la lance
