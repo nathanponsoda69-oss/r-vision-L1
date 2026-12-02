@@ -9811,6 +9811,18 @@ function filmMount(page){
   const g=document.createElement('div');g.id='film-grain';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,canvas);
   return v;
 }
+/* mode film : « descendre » (molette, glisser vers le haut, flèche bas) ouvre directement les cours,
+   puisqu'il n'y a pas de parcours 3D à descendre */
+function filmScroll(){
+  document.querySelectorAll('#hud [data-scr]').forEach(p=>{if(/Scroll pour/.test(p.textContent))p.innerHTML='Scroll pour<br>les cours.';});
+  let lock=0;
+  const busy=t=>!!(t&&t.closest&&t.closest('#mm,#pm,.pm,[role="dialog"],input,textarea,select'));
+  const go=t=>{if(MENU.open||busy(t)||performance.now()<lock)return;if(document.querySelector('#pm.on,.pm.on'))return;lock=performance.now()+900;menuOpen();};
+  addEventListener('wheel',e=>{if(e.deltaY>6)go(e.target);},{passive:true});
+  let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+  addEventListener('touchmove',e=>{if(ty!==null&&ty-e.touches[0].clientY>45){ty=null;go(e.target);}},{passive:true});
+  addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))go(e.target);});
+}
 async function bootFilm(){
   window.RV_BOOT=[['film',Math.round(performance.now())]];
   try{localStorage.setItem('rvision_level','L1');}catch(e){}
@@ -9821,6 +9833,7 @@ async function bootFilm(){
   addEventListener('rvision:synced',()=>{try{if(SYS.prof)SYS.prof.label();}catch(e){}});
   const snd=document.getElementById('snd');if(snd)snd.style.display='none';
   loadP=1;loaderTick(0);loaderEl.classList.add('out');setTimeout(()=>{loaderEl.style.display='none';},950);
+  filmScroll();
   const t0=performance.now();hudStart(0.25);
   const run=()=>{const t=(performance.now()-t0)/1000;hudUpdate(t);if(SCR.some(s=>!s.done)&&t<8)requestAnimationFrame(run);else SCR.forEach(s=>{s.nodes.forEach(o=>{o.n.textContent=o.txt;});s.done=true;});};
   requestAnimationFrame(run);

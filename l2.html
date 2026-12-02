@@ -238,6 +238,10 @@ a.lvl:hover{color:#fff;}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
 @keyframes rvGrain{0%{transform:translate(0,0)}100%{transform:translate(-98px,-77px)}}
 html.rv-film #gl{display:none;}
+/* tant que le film n'a pas démarré (ou n'est pas encore en ligne) : l'image d'attente vit — lent travelling de caméra */
+#film:not(.playing){animation:filmKB 34s ease-in-out infinite alternate;transform-origin:50% 58%;will-change:transform;}
+@keyframes filmKB{0%{transform:scale(1.03) translate3d(.6%,.4%,0)}100%{transform:scale(1.12) translate3d(-1.4%,-1%,0)}}
+@media (prefers-reduced-motion: reduce){#film:not(.playing){animation:none;}}
 @media (prefers-reduced-motion: reduce){#film-grain{animation:none;}}
 #rvslow{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:92vw;
   font:500 11px/1.4 var(--mono);color:#fff;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);padding:10px 14px;letter-spacing:.04em;}
@@ -623,7 +627,7 @@ html.rv-film #gl{display:none;}
 <canvas id="gl" aria-hidden="true"></canvas>
 <script>/* mode film : la vidéo (et son image d'attente) partent tout de suite, avant le code de la page */
 (function(){var R=window.RV_TIER;if(!R||!R.film)return;var c=document.getElementById('gl'),v=document.createElement('video');
-  v.id='film';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+  v.addEventListener('playing',function(){v.classList.add('playing');});v.id='film';v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
   ['muted','playsinline','autoplay','loop'].forEach(function(a){v.setAttribute(a,'');});v.setAttribute('aria-hidden','true');
   var cur='';function load(){var o=innerHeight>innerWidth*1.05?'portrait':'paysage';if(o===cur)return;cur=o;var b='films/l2_'+o;v.poster=b+'.webp?v=1';v.src=b+'.mp4?v=1';var p=v.play();if(p&&p.catch)p.catch(function(){});}
   load();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(load,300);});
@@ -8540,6 +8544,18 @@ function menuDisplay(o){
   const R=window.RV_TIER;if(R)menuEl('small','mm-dev',(R.film?'Film':'3D '+({ultra:'ultra',haute:'haute',legere:'allégée'}[R.tier]||R.tier))+(R.why.length?' · '+R.why.join(' · '):'')+(R.gpu?' · '+R.gpu:''),o);
 }
 /* ═══ Mode film : la scène est remplacée par son film (tourné en qualité maximale), l'interface reste entière ═══ */
+/* mode film : « descendre » (molette, glisser vers le haut, flèche bas) ouvre directement les cours,
+   puisqu'il n'y a pas de parcours 3D à descendre */
+function filmScroll(){
+  document.querySelectorAll('#hud [data-scr]').forEach(p=>{if(/Scroll pour/.test(p.textContent))p.innerHTML='Scroll pour<br>les cours.';});
+  let lock=0;
+  const busy=t=>!!(t&&t.closest&&t.closest('#mm,#pm,.pm,[role="dialog"],input,textarea,select'));
+  const go=t=>{if(MENU.open||busy(t)||performance.now()<lock)return;if(document.querySelector('#pm.on,.pm.on'))return;lock=performance.now()+900;menuOpen();};
+  addEventListener('wheel',e=>{if(e.deltaY>6)go(e.target);},{passive:true});
+  let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+  addEventListener('touchmove',e=>{if(ty!==null&&ty-e.touches[0].clientY>45){ty=null;go(e.target);}},{passive:true});
+  addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key))go(e.target);});
+}
 async function bootFilm(){
   window.RV_BOOT=[['film',Math.round(performance.now())]];
   try{localStorage.setItem('rvision_level','L2');}catch(e){}
@@ -8549,6 +8565,7 @@ async function bootFilm(){
   addEventListener('rvision:synced',()=>{try{if(SYS.prof)SYS.prof.label();}catch(e){}});
   const snd=document.getElementById('snd');if(snd)snd.style.display='none';
   loadP=1;loaderTick(0);loaderEl.style.transition='opacity .5s ease';loaderEl.style.opacity='0';loaderEl.style.pointerEvents='none';setTimeout(()=>{loaderEl.style.display='none';},550);
+  filmScroll();
   const t0=performance.now();hudStart(0.25);
   const run=()=>{const t=(performance.now()-t0)/1000;hudUpdate(t);if(SCR.some(s=>!s.done)&&t<8)requestAnimationFrame(run);else SCR.forEach(s=>{s.nodes.forEach(o=>{o.n.textContent=o.txt;});s.done=true;});};
   requestAnimationFrame(run);
