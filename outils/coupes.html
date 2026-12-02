@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R·Vision — Atelier des coupes</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#050407;overflow:hidden;color:#f3ece0;font-family:'JetBrains Mono',monospace}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:26px 40px 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;pointer-events:none;
+  background:linear-gradient(0deg,rgba(5,4,7,.85),rgba(5,4,7,0))}
+#ui .k{font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;color:#d8b46a}
+#ui h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,3.4vw,42px);letter-spacing:.06em;margin:6px 0 6px;
+  background:linear-gradient(180deg,#fff6dc,#e9c271 60%,#a8772c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ui p{font-size:12px;line-height:1.7;max-width:620px;color:rgba(243,236,224,.78)}#ui p.m{color:rgba(243,236,224,.5);margin-top:4px;letter-spacing:.08em}
+#nav{display:flex;gap:8px;pointer-events:auto}#nav button{font:inherit;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#f3ece0;background:rgba(0,0,0,.3);border:1px solid rgba(243,236,224,.3);padding:10px 14px;cursor:pointer}
+#nav button:hover{background:#d8b46a;color:#140e05}
+#top{position:fixed;top:22px;left:40px;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(243,236,224,.55)}
+body.cap #ui,body.cap #top{display:none}body.cap.lbl #ui{display:flex}body.cap.lbl #nav{display:none}
+#grid{position:fixed;inset:0;pointer-events:none;display:none}body.planche #grid{display:block}body.planche #ui{display:none}
+#grid div{position:absolute;text-align:center;font-family:Cinzel,serif;font-size:13px;letter-spacing:.12em;color:#ead3a0;transform:translateX(-50%)}
+#grid div small{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.3em;color:rgba(243,236,224,.5);text-transform:uppercase;margin-bottom:3px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="top">R·Vision · Atelier des coupes du tournoi</div>
+<div id="grid"></div>
+<div id="ui"><div><div class="k" id="u-k"></div><h1 id="u-n"></h1><p id="u-d"></p><p class="m" id="u-m"></p></div>
+<div id="nav"><button id="b-p">←</button><button id="b-pl">Planche</button><button id="b-n">→</button></div></div>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {makeCup,CUP_LIST,MOIS} from '../coupes.js?v=3';
+
+const Q=new URLSearchParams(location.search),CAP=Q.has('capture'),SPD=+(Q.get('spd')||.22);
+if(CAP)document.body.classList.add('cap');if(Q.has('lbl'))document.body.classList.add('lbl');
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:CAP});
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x050407);
+const camera=new THREE.PerspectiveCamera(30,1,.05,60);
+const PX={value:600};
+
+/* reflets : un atelier sombre avec trois grandes sources (fenêtre chaude, bande froide, chandelles) — c'est ce que l'or reflète */
+function studioEnv(){
+  const W=2048,H=1024,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#4a3a2c');g.addColorStop(.3,'#2e241c');g.addColorStop(.5,'#1a1512');g.addColorStop(.56,'#0e0c0c');g.addColorStop(1,'#050405');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const box=(cx,cy,w,h,col,blur)=>{x.save();x.filter='blur('+blur+'px)';x.fillStyle=col;x.fillRect(cx-w/2,cy-h/2,w,h);x.restore();};
+  box(W*.73,H*.3,W*.2,H*.3,'#d9b48a',60);box(W*.73,H*.3,W*.12,H*.2,'#fff0d8',24);box(W*.84,H*.22,W*.05,H*.22,'#ffe6c4',30);        // grande fenêtre chaude (clé)
+  box(W*.13,H*.36,W*.05,H*.4,'#8fb0e8',30);                                                  // bande froide (contre-jour)
+  box(W*.38,H*.36,W*.06,H*.3,'#ffc88a',40);box(W*.6,H*.44,W*.08,H*.08,'#ff9a48',40);box(W*.5,H*.03,W,H*.06,'#7a6450',40);        // chandelles
+  box(W*.5,H*.66,W,H*.08,'#3a2a1c',40);box(W*.75,H*.6,W*.3,H*.14,'#8a6440',60);box(W*.68,H*.57,W*.03,H*.1,'#e8c08a',24);box(W*.83,H*.57,W*.025,H*.1,'#d8b080',24);box(W*.75,H*.5,W*.34,H*.12,'#6a5038',50);box(W*.655,H*.42,W*.035,H*.42,'#ffe3bd',22);box(W*.85,H*.42,W*.025,H*.42,'#f3d2a8',22);box(W*.75,H*.42,W*.25,H*.5,'rgba(120,90,60,.5)',80);                                                     // sol éclairé
+  for(let i=0;i<30;i++){x.fillStyle='rgba(255,200,140,'+(.25+Math.random()*.5)+')';x.beginPath();x.arc(Math.random()*W,H*.35+Math.random()*H*.15,2+Math.random()*4,0,7);x.fill();}
+  const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;
+  const pm=new THREE.PMREMGenerator(renderer);const e=pm.fromEquirectangular(t).texture;pm.dispose();t.dispose();return e;}
+scene.environment=studioEnv();scene.environmentIntensity=1;
+
+/* présentoir : colonne de marbre noir, cerclée d'or */
+const ped=new THREE.Group();scene.add(ped);
+{ const mm=new THREE.MeshPhysicalMaterial({color:0x0b0a0d,roughness:.14,clearcoat:1,clearcoatRoughness:.05});
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(.46,.5,1.6,96),mm);c.position.y=-.8;c.receiveShadow=true;ped.add(c);
+  const gm=new THREE.MeshPhysicalMaterial({color:0xd9ac55,metalness:1,roughness:.3});
+  const r=new THREE.Mesh(new THREE.TorusGeometry(.462,.008,12,160),gm);r.rotation.x=Math.PI/2;r.position.y=-.012;ped.add(r);
+  const fl=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x0a090b,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.position.y=-1.6;fl.receiveShadow=true;scene.add(fl);}
+/* lumières : une douche chaude au-dessus (ombre portée), deux contre-jours, une faible ambiance */
+const key=new THREE.SpotLight(0xffe2b8,70,9,.42,.65,1.6);key.position.set(-.9,3.2,2.2);key.target.position.set(0,.35,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=4;scene.add(key,key.target);
+const rimL=new THREE.SpotLight(0x9fc0ff,22,8,.5,.8,1.6);rimL.position.set(-1.8,1.6,-2.4);rimL.target.position.set(0,.5,0);scene.add(rimL,rimL.target);
+const rimR=new THREE.SpotLight(0xffb070,20,8,.5,.8,1.6);rimR.position.set(2,1.4,-2.2);rimR.target.position.set(0,.5,0);scene.add(rimR,rimR.target);
+scene.add(new THREE.HemisphereLight(0x3a3040,0x050407,.35));
+/* cône de lumière visible au-dessus de la coupe */
+const cone=new THREE.Mesh(new THREE.ConeGeometry(.9,3.4,64,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  uniforms:{uT:{value:0}},vertexShader:'varying vec3 vP;varying vec3 vN;varying vec3 vV;void main(){vP=position;vec4 w=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-w.xyz);gl_Position=projectionMatrix*w;}',
+  fragmentShader:'uniform float uT;varying vec3 vP;varying vec3 vN;varying vec3 vV;void main(){float h=clamp((vP.y+1.7)/3.4,0.,1.);float e=pow(abs(dot(vN,vV)),2.2);float n=.75+.25*sin(vP.x*7.+uT*.4)*sin(vP.z*5.-uT*.3);gl_FragColor=vec4(vec3(1.,.86,.66)*e*(1.-h)*h*.11*n,1.);}'}));
+cone.position.set(0,1.75,0);scene.add(cone);
+/* poussière dans le faisceau */
+const dust=(()=>{const n=240,g=new THREE.BufferGeometry(),p=new Float32Array(n*3),s=[];for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.8;p.set([Math.cos(a)*r,Math.random()*3,Math.sin(a)*r],i*3);s.push(Math.random());}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=new THREE.PointsMaterial({color:0xffe2b8,size:.008,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false});const pt=new THREE.Points(g,m);scene.add(pt);
+  pt.userData.tick=(t)=>{for(let i=0;i<n;i++){let y=p[i*3+1]+.0016+Math.sin(t*.3+i)*.0004;if(y>3)y=0;p[i*3+1]=y;p[i*3]+=Math.sin(t*.2+i*1.7)*.0004;}g.attributes.position.needsUpdate=true;};return pt;})();
+
+/* rendu */
+const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4}));
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.32,.5,.9);composer.addPass(bloom);composer.addPass(new OutputPass());
+composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null},uT:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D tDiffuse;uniform float uT;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 q=vUv-.5;c.rgb*=mix(.42,1.,smoothstep(.85,.2,length(q*vec2(1.,.8))));float g=fract(sin(dot(gl_FragCoord.xy+fract(uT)*91.7,vec2(12.9898,78.233)))*43758.5453);c.rgb+=(g-.5)*.022;gl_FragColor=c;}'}));
+function resize(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);renderer.setPixelRatio(d);renderer.setSize(w,h,false);composer.setPixelRatio(d);composer.setSize(w,h);
+  camera.aspect=w/h;camera.updateProjectionMatrix();PX.value=h*d/(2*Math.tan(camera.fov*Math.PI/360));}
+addEventListener('resize',resize);resize();
+
+/* coupes */
+const LIST=CUP_LIST();let cur=null,curM=+(Q.get('m')||11),PL=Q.has('planche'),plancheG=null;
+const year=+(Q.get('a')||2026);
+const $=id=>document.getElementById(id);
+function show(m){
+  curM=((m-1+12)%12)+1;if(cur){scene.remove(cur);dispose(cur);}cur=makeCup(curM,{annee:year,px:PX,fx:2});scene.add(cur);
+  const L=LIST[curM-1],i=cur.userData.info;$('u-k').textContent='Tournoi de '+MOIS[curM-1];$('u-n').textContent=i.n;$('u-d').textContent=i.d;$('u-m').textContent=i.mat;
+  history.replaceState(null,'','?m='+curM+(CAP?'&capture':''));frame0();}
+function dispose(o){o.traverse(x=>{if(x.geometry)x.geometry.dispose();});}
+function planche(){
+  document.body.classList.add('planche');if(cur){scene.remove(cur);cur=null;}plancheG=new THREE.Group();scene.add(plancheG);ped.visible=false;cone.visible=false;
+  const gd=$('grid');gd.innerHTML='';const cols=6,sp=.95;
+  for(let i=0;i<12;i++){const c=makeCup(i+1,{annee:year,px:PX,fx:1}),col=i%cols,row=(i/cols)|0;c.position.set((col-(cols-1)/2)*sp,row?-1.25:.2,0);plancheG.add(c);
+    const d=document.createElement('div');d.innerHTML='<small>'+MOIS[i]+'</small>'+c.userData.info.n.replace('Coupe ','');d.dataset.i=i;gd.appendChild(d);}
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(12,6),new THREE.MeshStandardMaterial({color:0x08070a,roughness:.5}));fl.rotation.x=-Math.PI/2;fl.position.y=-1.25;plancheG.add(fl);
+  key.position.set(-1.5,4.5,4.5);key.angle=.7;key.target.position.set(0,-.2,0);key.intensity=90;}
+
+let T=0,last=performance.now(),drag=null,spin=0;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,s:spin};});addEventListener('pointerup',()=>{drag=null;});
+addEventListener('pointermove',e=>{if(drag)spin=drag.s+(e.clientX-drag.x)*.008;});
+$('b-p').onclick=()=>show(curM-1);$('b-n').onclick=()=>show(curM+1);$('b-pl').onclick=()=>{location.search='?planche';};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(curM-1);if(e.key==='ArrowRight')show(curM+1);});
+function frame0(){}
+function place(t){
+  if(PL){camera.position.set(0,.05,6.3);camera.lookAt(0,-.45,0);
+    const gd=$('grid').children;for(const d of gd){const c=plancheG.children[+d.dataset.i],v=c.position.clone();v.y-=.12;v.project(camera);d.style.left=((v.x+1)/2*innerWidth)+'px';d.style.top=((1-v.y)/2*innerHeight)+'px';}
+    plancheG.children.forEach((c,i)=>{if(c.userData.info)c.rotation.y=Math.sin(t*.35+i)*.35;});return;}
+  const h=cur?cur.userData.h:1;const r=1.3+h*1.55,a=Math.sin(t*.11)*.32;
+  camera.position.set(Math.sin(a)*r,h*.62+.18,Math.cos(a)*r);camera.lookAt(0,h*.48,0);
+  if(cur)cur.rotation.y=spin+t*SPD;}
+function render(t,dt){T=t;place(t);if(cur)cur.userData.tick(t,dt);if(plancheG)plancheG.children.forEach(c=>c.userData.tick&&c.userData.tick(t,dt));
+  dust.userData.tick(t);cone.material.uniforms.uT.value=t;composer.passes[3].uniforms.uT.value=t;composer.render();}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;render(T+dt,dt);}
+if(PL)planche();else show(curM);
+window.ATELIER={THREE,render:(t,dt)=>render(t,dt||1/30),show,cam:camera,scene,ready:true,
+  /* avance de n images (effets compris) avant une capture */
+  warm:(n,dt)=>{for(let i=0;i<n;i++)render(T+(dt||1/30),dt||1/30);}};
+if(!CAP)requestAnimationFrame(loop);
+</script>
+</body>
+</html>

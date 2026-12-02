@@ -479,7 +479,10 @@ async function settle(){
     done.push(mm);}
   /* résultat du tournoi : animation spéciale, une seule fois par mois clôturé */
   const last=res.sort((a,b)=>b.m-a.m)[0],sk2='rvo_mres_'+S.uid;
-  if(last&&LS.get(sk2)!==String(last.m)){LS.set(sk2,String(last.m));setTimeout(()=>monthShow(last),900);}
+  if(last&&LS.get(sk2)!==String(last.m)){LS.set(sk2,String(last.m));
+    /* victoire : la cérémonie se joue dans la Bibliothèque (elle écoute « trophy ») ; ailleurs, une invitation à s'y rendre */
+    if(last.won){if(!/bibliotheque/.test(location.pathname))setTimeout(()=>cerInvite(last),1200);}
+    else setTimeout(()=>monthShow(last),900);}
   if(todo.length){LS.set(sk,JSON.stringify(done.slice(-24)));await publish(true);sync('trophée');}
 }
 const podium=m=>J(LS.get('rvo_podium_'+m),null);
@@ -697,13 +700,19 @@ function monthShow(r){
   b.onclick=close;addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'){removeEventListener('keydown',k);close();}});
 }
 
+function cerInvite(r){if(document.getElementById('rvo-inv'))return;const lab=monthLabel(r.m),a=document.createElement('a');a.id='rvo-inv';a.href='bibliotheque.html?ceremonie='+r.m;
+  a.style.cssText='position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:310;display:flex;gap:14px;align-items:center;padding:14px 20px;background:linear-gradient(180deg,rgba(40,26,6,.95),rgba(14,10,4,.95));border:1px solid #e7c27a;color:#f6efe0;font:12px "JetBrains Mono",monospace;letter-spacing:.06em;text-decoration:none;box-shadow:0 0 40px rgba(240,190,90,.35);opacity:0;transition:opacity .8s,transform .8s;';
+  a.innerHTML='<b style="font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;color:#ffd77a">Vainqueur</b><span></span><em style="font-style:normal;color:#ffd77a;letter-spacing:.2em;text-transform:uppercase;font-size:10px">Entrer ›</em>';
+  a.children[1].textContent='Tu remportes le tournoi de '+lab+' — ta cérémonie t’attend dans la Bibliothèque';document.body.appendChild(a);
+  requestAnimationFrame(()=>{a.style.opacity=1;a.style.transform='translate(-50%,0)';});setTimeout(()=>{a.style.opacity=0;setTimeout(()=>a.remove(),900);},30000);}
+
 window.RVO={
   version:'1.0',ready:!!CFG,
   on:(t,f)=>EV.addEventListener(t,e=>f(e.detail)),
   state,ensure,signIn,signOut,onboard,setVis,link,syncNow,
   board,profileOf,friends,requestFriend,acceptFriend,removeFriend,
   periods,myScores:()=>myScores(S.pseudo||curUser()),myStats:()=>publicStats(S.pseudo||curUser()),trophies,podium,
-  slug,monthLabel,SCORE,monthShow,   // monthShow({m:202611,won:true,s:3120}) : aperçu de l'animation de fin de mois
+  slug,monthLabel,SCORE,monthShow,cerInvite,   // monthShow({m:202611,won:true,s:3120}) : aperçu de l'animation de fin de mois
   _t:{mergeVal,deep,mergeBiblio,localMap,toLocal,H,shardOf,weekOf,monthOf,dayScore,periodScore,ledgerUpdate,collect,S,sync,dirty,publicStats,
     inject:fb=>{FB=fb;S.sdk='ready';},render:()=>{ACC.scr='';accRender();}}   // pour les tests uniquement
 };

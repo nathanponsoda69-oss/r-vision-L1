@@ -222,6 +222,43 @@ img.oav{width:24px;height:24px;border-radius:50%;object-fit:cover;image-renderin
 /* ── salle du classement (mode en ligne) ── */
 #fade{position:fixed;inset:0;z-index:40;background:#05040a;opacity:0;pointer-events:none;transition:opacity .4s ease;}
 #fade.on{opacity:1;pointer-events:auto;}
+/* ── cérémonie du tournoi : film du couronnement, puis la coupe apparaît dans la nef et rejoint la tablette ── */
+#cer{position:fixed;inset:0;z-index:60;display:none;color:#f6efe0;font-family:var(--mono);}
+#cer.on{display:block;}#cer.pass{pointer-events:none;}#cer.pass .t-card,#cer.pass button{pointer-events:auto;}
+#cer .bk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#2a1a07 0%,#07050a 70%);transition:opacity 1.2s ease;}
+#cer.film .bk{background:#000;}#cer.scene .bk{opacity:0;}
+#cer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;background:#000;}
+#cer.film video{opacity:1;}
+#cer .wh{position:absolute;inset:0;background:#fff7e2;opacity:0;pointer-events:none;transition:opacity 1.5s ease;}
+#cer.white .wh{opacity:1;}
+#cer .intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .9s ease;}
+#cer:not(.intro-on) .intro{opacity:0;pointer-events:none;}
+#cer .k{font-size:10.5px;letter-spacing:.44em;text-transform:uppercase;color:#e7c27a;}
+#cer h2{font-family:Cinzel,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,6vw,62px);letter-spacing:.08em;line-height:1.08;margin:12px 0 14px;
+  background:linear-gradient(180deg,#fff6d8,#f0c25a 55%,#9c6a1c);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#cer p{font-size:12.5px;line-height:1.75;color:rgba(246,239,224,.78);max-width:520px;margin:0 auto;}
+#cer .go{margin-top:20px;font:inherit;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#1a1206;background:linear-gradient(180deg,#ffe3a0,#d9a441);border:0;padding:14px 26px;cursor:pointer;box-shadow:0 0 40px rgba(240,190,90,.35);}
+#cer .go:hover{filter:brightness(1.1);}
+#cer .sm{display:block;margin-top:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,239,224,.45);}
+#cer .skip{position:absolute;right:26px;bottom:24px;font:inherit;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);padding:9px 14px;cursor:pointer;opacity:0;transition:opacity .6s;}
+#cer.film .skip{opacity:1;}
+#cer .t-card{position:absolute;left:50%;bottom:2vh;transform:translate(-50%,18px);text-align:center;width:min(600px,92vw);opacity:0;pointer-events:none;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1);
+  padding:22px 26px 24px;background:radial-gradient(ellipse at 50% 100%,rgba(30,20,6,.82),rgba(8,6,10,.0) 75%);}
+#cer .t-card.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+#cer .t-card h2{font-size:clamp(28px,4.4vw,50px);margin:2px 0 0;}
+#cer .t-card .cn{font-family:Cinzel,'Times New Roman',serif;font-size:clamp(15px,2.2vw,21px);letter-spacing:.08em;color:#f3dca2;}
+#cer .t-card .cd{margin-top:4px;font-size:11px;line-height:1.55;max-width:470px;}
+#cer .tt{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center;}
+#cer .tt span{font-size:11px;letter-spacing:.12em;color:#f6efe0;border:1px solid rgba(231,194,122,.45);padding:7px 14px;background:rgba(20,14,6,.55);}
+#cer .tt span em{font-style:normal;color:#e7c27a;letter-spacing:.3em;text-transform:uppercase;font-size:9.5px;margin-right:10px;}
+#cer .tt span.sec{border-color:#ffd77a;box-shadow:0 0 26px rgba(255,200,90,.45);background:linear-gradient(90deg,rgba(60,36,6,.7),rgba(20,12,4,.7));}
+.tro-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.tro-l li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;}
+.tro-l button{font:inherit;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.3);padding:5px 8px;cursor:pointer;}
+.tro-l button:hover{background:#e7c27a;color:#140e05;}
+.op-ti{display:flex;flex-direction:column;gap:5px;margin:4px 0 2px;}
+.op-ti span{font-size:11px;letter-spacing:.06em;padding:5px 9px;border:1px solid rgba(231,194,122,.35);color:#f3e6c6;}
+.op-ti span.sec{border-color:#ffd77a;color:#ffe3a0;box-shadow:0 0 16px rgba(255,200,90,.25);}
 #onl{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:7px;max-width:calc(100vw - 24px);}
 #onl.on{display:flex;}
 #onl .tabs,#onl .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;}
@@ -513,6 +550,14 @@ img.oav{width:24px;height:24px;border-radius:50%;object-fit:cover;image-renderin
   <aside id="reg" class="op" aria-live="polite" aria-label="Mon compte"></aside>
   <aside id="ocard" class="op" aria-live="polite" aria-label="Fiche d’un étudiant"></aside>
 </div>
+<div id="cer" role="dialog" aria-label="Cérémonie du tournoi">
+  <div class="bk"></div><video playsinline preload="none"></video><div class="wh"></div>
+  <div class="intro"><div><div class="k" id="cer-k"></div><h2 id="cer-h">Le tournoi est clos</h2><p id="cer-p"></p>
+    <button type="button" class="go" id="cer-go">Entrer dans la salle du trône</button><span class="sm">Monte le son · <a href="#" id="cer-no" style="color:inherit">passer la cérémonie</a></span></div></div>
+  <button type="button" class="skip" id="cer-skip">Passer ›</button>
+  <div class="t-card" id="cer-t"><div class="k" id="cer-tk"></div><h2>Vainqueur</h2><div class="cn" id="cer-tn"></div><p class="cd" id="cer-td"></p><div class="tt" id="cer-tt"></div>
+    <button type="button" class="go" id="cer-place">Exposer la coupe dans la tablette</button></div>
+</div>
 <div id="flash" aria-hidden="true"></div>
 <div id="fade" aria-hidden="true"></div>
 <div id="err"></div>
@@ -530,6 +575,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {makeCup,titres,SECRETS} from './coupes.js?v=3';
 
 const Q=new URLSearchParams(location.search);
 const TEST=Q.has('test');
@@ -1452,9 +1498,10 @@ function buildShowcase(){
     bookPile(g,lx+.1,ty,.05,3,.3);plant(g,lx-1.02,ty,-.1,1.25,false);candle(g,lx+1.08,ty,.22,.18,true);skull(g,lx+.12,ty+.16,.06,-.5);
     const sy=2.36;g.add(at(bx(2.0,.045,.3,MAT.darkwood),lx,sy-.022,-.15));for(const sx of [-1,1])g.add(at(bx(.04,.2,.24,MAT.blackwood),lx+sx*.85,sy-.14,-.18));
     const dg=new THREE.SphereGeometry(.13,18,10,0,TAU,0,PI/2);
-    for(let i=-1;i<=1;i++){g.add(at(cyl(.07,.085,.04,MAT.brass,16),lx+i*.6,sy+.02,-.14),at(mesh(dg,CM.glass),lx+i*.6,sy+.04,-.14),at(box(.12,.03,.008,MAT.brass),lx+i*.6,sy-.022,.004));}
+    const domes=[];for(let i=-1;i<=1;i++){const b0=at(cyl(.07,.085,.04,MAT.brass,16),lx+i*.6,sy+.02,-.14),d0=at(mesh(dg,CM.glass),lx+i*.6,sy+.04,-.14);domes.push(b0,d0);g.add(b0,d0,at(box(.12,.03,.008,MAT.brass),lx+i*.6,sy-.022,.004));}
     const hit=box(2.0,.5,.4,MAT.ghost);hit.position.set(lx,sy+.15,-.12);hit.visible=false;hit.userData.trophy=true;g.add(hit);SYS.hit.push(hit);
-    SYS.troph={g,pos:[-1,0,1].map(i=>V3(lx+i*.6,sy+.04,-.14)),objs:[]}; }   // les coupes du tournoi du mois s'exposent sous ces cloches
+    SYS.troph={g,pos:[-1,0,1].map(i=>V3(lx+i*.6,sy+.04,-.14)),objs:[],domes,hit,lx,sy,dy:.56};
+    if(TIER>0){const sl=new THREE.SpotLight(0xffd9a8,9,4.5,.62,.75,1.6);sl.position.set(lx,sy+1.9,1.1);const tg=new THREE.Object3D();tg.position.set(lx,sy+.3,-.14);g.add(sl,tg);sl.target=tg;} }   // les coupes du tournoi du mois s'exposent sous ces cloches
   /* 5 · bibliothèque de droite */
   const E=tall(7.1,2.6,4.6,6,[[12,2,-.62,.52,0],[13,1,.55,.5,2]],[[1,-.55,.5],[2,.45,.5],[3,-.2,.5],[3,.8,.4]]);
   { const y1=E.userData.shelfY(1),y2=E.userData.shelfY(2),y3=E.userData.shelfY(3);
@@ -1838,7 +1885,7 @@ function mergeSt(o){
 function load(){const o=readStored();if(o){if(!LOADED){Object.assign(ST,o);if(!ST.owned||typeof ST.owned!=='object')ST.owned={};}else mergeSt(o);}LOADED=true;}
 /* version de la page : un onglet resté ouvert sur une version plus ancienne cesse d'écrire dès qu'une version plus
    récente s'ouvre ailleurs (et propose de se recharger). À INCRÉMENTER à chaque mise à jour de la bibliothèque. */
-const BUILD='2026-11-30c',BUILD_KEY='rvision_biblio_build';
+const BUILD='2026-12-03a',BUILD_KEY='rvision_biblio_build';
 let STALE_BUILD=false;
 function buildCheck(){try{const b=localStorage.getItem(BUILD_KEY)||'';if(b>BUILD){if(!STALE_BUILD){STALE_BUILD=true;staleBuildWarn();}}else if(b<BUILD&&!TEST)localStorage.setItem(BUILD_KEY,BUILD);}catch(e){}}
 function save(){if(STALE_BUILD||PASSIVE)return;try{mergeSt(readStored());ST.bv=BUILD;localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}bakWrite();}
@@ -2208,7 +2255,7 @@ function resize(){
 addEventListener('resize',resize);
 
 /* ─────────────── caméra ─────────────── */
-const VIEWS={nef:{p:[0,2.3,8.3],t:[0,2.7,-4]},vitrine:{p:[2.3,1.6,-1],t:[6,1.52,-1],pan:7.4},coffre:{p:[1.7,2.25,5.9],t:[0,1.28,2.6]},porte:{p:[0,2.5,-3.4],t:[0,2.75,-11]},crypte:{p:[0,2.05,-12.25],t:[0,1.3,-17.6]}};
+const VIEWS={nef:{p:[0,2.3,8.3],t:[0,2.7,-4]},vitrine:{p:[2.3,1.6,-1],t:[6,1.52,-1],pan:7.4},coffre:{p:[1.7,2.25,5.9],t:[0,1.28,2.6]},porte:{p:[0,2.5,-3.4],t:[0,2.75,-11]},crypte:{p:[0,2.05,-12.25],t:[0,1.3,-17.6]},trophees:{p:[4.2,2.5,2.75],t:[5.82,2.55,2.75]},ceremonie:{p:[0,1.85,5.6],t:[0,1.68,2.6]}};
 const CAM={p:V3(0,2.6,9.4),t:V3(0,2.7,-4),gp:V3(0,2.3,8.3),gt:V3(0,2.7,-4),view:'nef',back:'vitrine',focus:null,shake:0,mx:0,my:0,pan:0,push:0,lift:0};
 const $=id=>document.getElementById(id);
 function setView(v,keepFocus){
@@ -2279,7 +2326,7 @@ function bkPanel(){const b=bakRead(),ds=Object.keys(b).sort().reverse(),miss=bak
   $('bkp').innerHTML=h;const g=$('bkgo');if(g)g.onclick=()=>{const n=bakRestore();if(n<0){tip('Restauration impossible depuis cet onglet (lecture seule ou version périmée)',3600);return;}refreshSlots();hud();bkPanel();tip(n+' objet'+(n>1?'s':'')+' restauré'+(n>1?'s':''),3600);};}
 $('bkbtn').addEventListener('click',()=>{const p=$('bkp'),on=!p.classList.contains('on');if(on)bkPanel();p.classList.toggle('on',on);$('bkbtn').setAttribute('aria-expanded',on);if(on){$('qp').classList.remove('on');$('qbtn').setAttribute('aria-expanded',false);$('oddsp').classList.remove('on');$('odds').setAttribute('aria-expanded',false);}});
 $('qbtn').addEventListener('click',()=>{const p=$('qp'),on=!p.classList.contains('on');if(on)qPanel();p.classList.toggle('on',on);$('qbtn').setAttribute('aria-expanded',on);if(on){$('oddsp').classList.remove('on');$('odds').setAttribute('aria-expanded',false);}});
-document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{if(SEQ.run||DOOR.run)return;setView(b.dataset.v);}));
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{if(SEQ.run||DOOR.run||CER.run)return;setView(b.dataset.v);}));
 $('c-x').addEventListener('click',()=>setView(CAM.back));
 $('d-ok').addEventListener('click',()=>dismiss(false));
 $('d-wear').addEventListener('click',()=>{const R=SEQ.res;if(!R||!R.av||!window.RVAV)return;if(RVAV.set(USER,R.av.id)){$('d-wear').textContent='Portrait porté ✓';$('d-wear').disabled=true;}});
@@ -2307,11 +2354,11 @@ addEventListener('keydown',e=>{if(CAM.view!=='vitrine'||CAM.focus)return;if(e.ke
 canvas.addEventListener('pointerdown',e=>{PT.down=true;PT.x0=e.clientX;PT.pan0=CAM.pan;PT.moved=0;});
 addEventListener('pointerup',e=>{if(!PT.down)return;PT.down=false;
   if(CAM.room===2&&e.target===canvas){const dx=e.clientX-PT.x0,dy=e.clientY-(PT.y0===undefined?e.clientY:PT.y0);if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.3){hallStep(dx<0?1:-1);return;}}   // salle du classement : on glisse d'une étape à l'autre
-  if(PT.moved>8||SEQ.run||DOOR.run||e.target!==canvas)return;
+  if(PT.moved>8||SEQ.run||DOOR.run||CER.run||e.target!==canvas)return;
   const u=pick(e.clientX,e.clientY);
   if(!u){if(CAM.focus)setView(CAM.back);return;}
   if(u.note){tip(u.note,4200);return;}
-  if(u.trophy){tip(trophyNote(),6500);return;}
+  if(u.trophy){trophyOpen();return;}
   if(u.board){boardClick();return;}
   if(u.lectern){setView('registre');return;}
   if(u.slot)focusSlot(u.slot);
@@ -2350,7 +2397,7 @@ function sfxSuspense(dur){const c=actx();if(!c||dur<.6)return;try{const t=c.curr
   f.type='lowpass';f.frequency.setValueAtTime(120,t);f.frequency.exponentialRampToValueAtTime(900,t+dur+.4);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+dur+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.6);
   o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.7);}catch(e){}}
 function openChest(forceRi){
-  if(SEQ.run||DOOR.run)return;
+  if(SEQ.run||DOOR.run||CER.run)return;
   if(PASSIVE||STALE_BUILD){tip(PASSIVE?'Lecture seule : la bibliothèque est ouverte dans un autre onglet — « Utiliser ici » pour reprendre la main':'Nouvelle version disponible : recharge la page pour ouvrir un coffre',4200);return;}
   if(chests()<=0){tip('Aucun coffre — '+orbNext()+' / '+ORB_PER_CHEST+' orbes avant le prochain · coffre gratuit demain · voir [ Quêtes ]',3600);return;}
   if(!TEST&&freeLeft()>0){ST.free.left=(ST.free.left|0)-1;ST.freeUsed=(ST.freeUsed|0)+1;save();}
@@ -2362,12 +2409,12 @@ function dismiss(again){if(!SEQ.wait)return;SEQ.wait=false;SEQ.closing=.0001;SEQ
   try{const R=window.RVO;if(R&&R.state().uid&&!TEST)setTimeout(()=>R.syncNow(),2500);}catch(e){}}   // la collection part vers le cloud
 function disposeObj(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();});scene.remove(o);}
 function seqTick(dt,t){
-  const C=SYS.chest,live=SEQ.run&&!SEQ.closing,target=live&&SEQ.t>.12?DROP[SEQ.res.ri].dim:1;
+  const C=SYS.chest,live=SEQ.run&&!SEQ.closing,target=CER.run&&CER.dim<1?CER.dim:live&&SEQ.t>.12?DROP[SEQ.res.ri].dim:1;
   /* lumière de la salle : elle baisse pendant les ouvertures rares, et les faisceaux des vitraux ressortent d'autant */
   SYS.dim+=(target-SYS.dim)*(1-Math.exp(-dt*(target<SYS.dim?2.4:1.5)));
   for(const l of SYS.lights)l[0].intensity=l[1]*SYS.dim;scene.environmentIntensity=.85*(.25+.75*SYS.dim);
   for(const sh of SYS.shafts)sh.material.uniforms.uI.value=.085*(1+(1-SYS.dim)*.9);
-  if(!SEQ.run){C.light.intensity=0;CAM.push=0;CAM.lift=0;return;}
+  if(!SEQ.run){if(!CER.run)C.light.intensity=0;CAM.push=0;CAM.lift=0;return;}
   const R=SEQ.res,ri=R.ri,P=DROP[ri],a=.45+P.pre;   // a : instant où le couvercle cède
   if(!SEQ.closing){
     SEQ.t+=dt;const s=SEQ.t,k0=clamp01(s/a),e=s-a;
@@ -2584,7 +2631,9 @@ async function cardOpen(r){
   if(Array.isArray(s.c)&&s.c.length){E('p','op-k','Avancement des cours',body);const cl=E('div','op-cl',null,body);
     s.c.slice(0,16).forEach(co=>{const row=E('div',null,null,cl),t=E('span',null,co.n,row);if(co.lv)E('em',null,co.lv,t);
       const bar=E('i',null,null,row);E('b',null,null,bar).style.width=Math.round((co.m||0)*100)+'%';E('small',null,Math.round((co.m||0)*100)+' %',row);});}
-  if(Array.isArray(p.tr)&&p.tr.length){E('p','op-k','Trophées',body);E('p',null,p.tr.map(t=>'Coupe de '+monthLbl(t.m)).join(' · '),body);}
+  if(Array.isArray(p.tr)&&p.tr.length){const T=titres(p.tr);E('p','op-k','Titres',body);const tl=E('div','op-ti',null,body);
+    T.secrets.forEach(x=>E('span','sec',x.t+' — '+x.d,tl));T.mois.forEach(x=>E('span',null,x.t,tl));
+    E('p','op-k','Trophées',body);E('p',null,p.tr.map(t=>'Coupe de '+monthLbl(t.m)).join(' · '),body);}
 }
 
 /* ── Mon compte : connexion, inscription, participation au tournoi ── */
@@ -2637,7 +2686,7 @@ function regLive(st){const el=$('reg');if(!el)return;const R=RV();
   el.querySelectorAll('.op-vis.sm button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.vis));
   const me=el.querySelector('.op-me');if(me&&R){me.textContent='';const x=R.myScores().month;
     [['Points',nf(x.s)],['Temps',fmtMin(x.t)],['Jours actifs',String(x.d||0)]].forEach(([t,v])=>{const c=E('div',null,null,me);E('b',null,v,c);E('small',null,t,c);});}
-  const tr=el.querySelector('.op-tr');if(tr){tr.textContent='';if(st.trophies&&st.trophies.length){E('p','op-k','Trophées',tr);E('p',null,st.trophies.map(t=>'Coupe de '+monthLbl(t.m)+' ('+nf(t.s)+' pts)').join(' · '),tr);}}}
+  const tr=el.querySelector('.op-tr');if(tr){tr.textContent='';if(st.trophies&&st.trophies.length){const T=titres(st.trophies);E('p','op-k','Titres',tr);const tl=E('div','op-ti',null,tr);T.secrets.forEach(x=>E('span','sec',x.t,tl));T.mois.forEach(x=>E('span',null,x.t,tl));E('p','op-k','Trophées',tr);E('p',null,st.trophies.map(t=>'Coupe de '+monthLbl(t.m)+' ('+nf(t.s)+' pts)').join(' · '),tr);}}}
 
 /* ── podium du mois dernier, coupe en jeu ── */
 async function podiumLoad(){
@@ -2656,10 +2705,28 @@ function podiumCard(){
 
 /* ── coupes gagnées, sous les cloches de la tablette des trophées (collection) ── */
 function myTrophies(){try{const t=JSON.parse(localStorage.getItem('rvision_'+(USER?USER+'_':'')+'trophees')||'[]');return Array.isArray(t)?t:[];}catch(e){return [];}}
-function placeTrophies(){
-  const T=SYS.troph;if(!T)return;T.objs.forEach(o=>{T.g.remove(o);disposeObj(o);});T.objs=[];
-  const L=myTrophies().slice(-3),slots=L.length===1?[1]:L.length===2?[0,2]:[0,1,2];
-  L.forEach((t,i)=>{const o=fitObj(itCup(MAT.gold),[.15,.115]);o.position.copy(T.pos[slots[i]]);T.g.add(o);empower(o,3);T.objs.push(o);});
+/* Les coupes gagnées (coupes.js : une coupe unique par mois) sous des globes de verre ; trois par étage, et la tablette
+   gagne un étage au-dessus dès la 4ᵉ coupe, puis la 7ᵉ, etc. hideM : coupe encore cachée (elle arrive en volant). */
+const TRO={objs:[],cups:[],ticks:[],slots:[],lv:1};
+function trophyList(){return myTrophies().filter(t=>t&&t.m).sort((a,b)=>a.m-b.m);}
+let JAR=null,JARM=null;
+function placeTrophies(hideM){
+  const T=SYS.troph;if(!T)return;
+  for(const o of TRO.objs){T.g.remove(o);o.traverse(m=>{if(m.geometry&&m.geometry!==JAR)m.geometry.dispose();});}
+  TRO.objs=[];TRO.cups=[];TRO.ticks=[];TRO.slots=[];
+  const L=trophyList(),lv=Math.max(1,Math.ceil(L.length/3));TRO.lv=lv;
+  for(const d of T.domes)d.visible=false;   // les petites cloches cèdent la place aux globes
+  if(!JAR)JAR=new THREE.LatheGeometry([[.118,0],[.118,.3],[.112,.33],[.09,.36],[.05,.378],[0,.382]].map(p=>new THREE.Vector2(p[0],p[1])),40);
+  const add=o=>{T.g.add(o);TRO.objs.push(o);return o;};
+  for(let k=0;k<lv;k++){const y=T.sy+k*T.dy;
+    if(k>0){add(at(bx(2.0,.045,.3,MAT.darkwood),T.lx,y-.022,-.15));for(const sx of [-1,1])add(at(bx(.04,.2,.24,MAT.blackwood),T.lx+sx*.85,y-.14,-.18));
+      add(at(bx(2.06,.02,.32,MAT.blackwood),T.lx,y+.003-.045,-.15));}
+    for(let i=-1;i<=1;i++){const x=T.lx+i*.6;add(at(cyl(.125,.135,.026,MAT.brass,28),x,y+.013,-.14));const j=add(at(mesh(JAR,JARM||(JARM=new THREE.MeshPhysicalMaterial({color:0x161618,transparent:true,opacity:.2,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.6,specularIntensity:1,depthWrite:false}))),x,y+.026,-.14));j.renderOrder=3;
+      add(at(sph(.016,MAT.brass,10,8),x,y+.026+.392,-.14));TRO.slots.push(V3(x,y+.028,-.14));}}
+  L.forEach((t,i)=>{const c=makeCup(t.m%100,{annee:Math.floor(t.m/100),px:U.uPx,fx:1}),w=fitObj(c,[.19,.3]);w.position.copy(TRO.slots[i]);w.userData.m=t.m;
+    if(hideM===t.m)w.visible=false;add(w);TRO.cups.push(w);if(w.userData.tick)TRO.ticks.push(w.userData.tick);});
+  T.hit.scale.y=lv*1.1;T.hit.position.y=T.sy+.18+(lv-1)*T.dy/2;
+  VIEWS.trophees.t[1]=2.55+(lv-1)*T.dy*.5;VIEWS.trophees.p[1]=2.45+(lv-1)*T.dy*.4;VIEWS.trophees.p[0]=4.2-(lv-1)*.35;
 }
 function trophyNote(){const L=myTrophies();return L.length?'Tablette des trophées — '+L.map(t=>'Coupe de '+monthLbl(t.m)+' ('+nf(t.s)+' pts)').join(' · ')
   :'Tablette des trophées — remporte le tournoi du mois (salle du Classement) pour y exposer ta coupe.';}
@@ -2718,7 +2785,7 @@ addEventListener('rvision:avatar',()=>{try{const a=RVAV.get(USER);if(BD.data){(B
 function onlWire(){
   const R=RV();if(!R){setTimeout(onlWire,400);return;}
   R.on('state',st=>{onlHud();if(ONL.open==='reg')regRender();const k=(st.uid||'')+'|'+st.onboarded+'|'+st.vis;if(k!==ONL.sk){const was=ONL.sk;ONL.sk=k;if(was&&CAM.room===2){bdLoad(true);podiumLoad();}}});
-  R.on('trophy',()=>{placeTrophies();tip('Tu as remporté la coupe du mois — elle est exposée dans ta collection',7000);});
+  R.on('trophy',()=>{placeTrophies();setTimeout(cerCheck,600);});
 }
 /* trois étapes : vue d'ensemble → tableau → Mon compte (boutons, molette, flèches, glisser) */
 const STEPS=['salle','classement','registre'];
@@ -2754,6 +2821,130 @@ function onlBoot(h0){
   setInterval(()=>{if(CAM.room===2&&!document.hidden&&!ONL.open){bdTexts();bdLoad(false);}},60000);
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════════
+   CÉRÉMONIE DU TOURNOI — le vainqueur du mois est couronné
+   1 · carton d'ouverture (un clic : il autorise le son)   2 · film du couronnement (films/couronnement.mp4)
+   3 · fondu au blanc → la nef : colonne d'or, cercle de runes, la coupe se forme dans un tourbillon d'étincelles
+   4 · « Vainqueur », la coupe et les titres gagnés          5 · la coupe s'envole vers la tablette et se pose sous son globe
+   Jouée une fois par coupe (clé rvision_<profil>_ceremonies) ; rejouable depuis la tablette ou avec ?ceremonie[=AAAAMM].
+   ═══════════════════════════════════════════════════════════════════════════════ */
+const CER={run:false,ph:'',t:0,m:0,demo:false,obj:null,dim:1,fly:null,sparks:null,shown:false,burst:false};
+const cerKey=()=>'rvision_'+(USER?USER+'_':'')+'ceremonies';
+function cerDone(){try{const a=JSON.parse(localStorage.getItem(cerKey())||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function cerMark(m){if(PASSIVE||STALE_BUILD||TEST)return;const a=cerDone();if(a.includes(m))return;a.push(m);a.sort((x,y)=>x-y);try{localStorage.setItem(cerKey(),JSON.stringify(a));}catch(e){}}   // relecture puis union : un autre onglet ne perd rien
+function cerPending(){const d=cerDone();return trophyList().filter(t=>!d.includes(t.m)).map(t=>t.m);}
+function cerCheck(){if(CER.run||SEQ.run||DOOR.run||PASSIVE||STALE_BUILD||ROOMSW)return;const p=cerPending();if(p.length)cerStart(p[p.length-1],{});}
+const cerEl=$('cer'),cerVid=cerEl.querySelector('video');
+function cerStart(m,o){
+  if(CER.run)return;o=o||{};closeCard();panel('');tip('');
+  Object.assign(CER,{run:true,ph:'intro',t:0,m,demo:!!o.demo,obj:null,dim:1,fly:null,shown:false,burst:false});
+  const lab=monthLbl(m);$('cer-k').textContent='Tournoi de '+lab+' · classement clos';$('cer-h').textContent='Le tournoi est clos';
+  $('cer-p').textContent=o.demo?'Aperçu de la cérémonie réservée au vainqueur du mois.':'La cour s’est rassemblée. Les chevaliers t’attendent au bout de l’allée.';
+  cerEl.className='on intro-on';$('hud').classList.remove('on');
+  if(o.direct)cerFilm();
+}
+function cerFilm(){
+  if(!CER.run||CER.ph!=='intro')return;CER.ph='film';cerEl.classList.remove('intro-on');cerEl.classList.add('film');
+  try{if(!cerVid.src)cerVid.src='films/couronnement.mp4?v=1';cerVid.currentTime=0;cerVid.muted=false;cerVid.volume=1;
+    const p=cerVid.play();if(p&&p.catch)p.catch(()=>{cerVid.muted=true;cerVid.play().catch(()=>cerScene());});}catch(e){cerScene();}
+}
+cerVid.addEventListener('timeupdate',()=>{if(CER.ph==='film'&&cerVid.duration&&cerVid.currentTime>cerVid.duration-1.5)cerEl.classList.add('white');});
+cerVid.addEventListener('ended',()=>{if(CER.ph==='film')cerScene();});
+cerVid.addEventListener('error',()=>{if(CER.ph==='film')cerScene();});
+$('cer-go').addEventListener('click',()=>{actx();cerFilm();});
+$('cer-skip').addEventListener('click',()=>{if(CER.ph==='film')cerScene();});
+$('cer-no').addEventListener('click',e=>{e.preventDefault();cerFilm();cerScene();});
+/* 3 · la nef : on arrive par un fondu au blanc */
+function cerScene(){
+  if(!CER.run||CER.ph==='scene'||CER.ph==='title'||CER.ph==='place')return;
+  CER.ph='scene';cerEl.classList.add('white');
+  setTimeout(()=>{try{cerVid.pause();}catch(e){}
+    if(CAM.room!==1)showRoom(1);const C=SYS.chest,cy=C.top.y+.38+.55;VIEWS.ceremonie={p:[0,cy-.2,C.top.z+2.35],t:[0,cy-.46,C.top.z]};
+    CER.hid=[];C.c.children.forEach(o=>{if(o!==C.light&&o.visible){o.visible=false;CER.hid.push(o);}});C.g.children.forEach(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='BoxGeometry'&&o.visible){o.visible=false;CER.hid.push(o);}});
+    CER.lp=C.light.position.clone();C.c.updateWorldMatrix(true,false);C.light.position.copy(C.c.worldToLocal(V3(0,cy+.15,C.top.z+.95)));   // le coffre s'efface : la coupe flotte sur le cercle de runes, éclairée de face
+    CAM.view='ceremonie';CAM.focus=null;viewGoal('ceremonie',CAM.gp,CAM.gt);CAM.p.copy(CAM.gp).add(V3(0,.3,1.4));CAM.t.copy(CAM.gt);
+    const c=makeCup(CER.m%100,{annee:Math.floor(CER.m/100),px:U.uPx,fx:2}),w=fitObj(c,[.85,1.1]);w.position.copy(C.top).add(V3(0,.38,0));
+    w.userData.s0=w.scale.x;w.scale.setScalar(.0001);scene.add(w);CER.obj=w;CER.t=0;CER.dim=.2;CER.sparks=cerSparks();scene.add(CER.sparks);
+    cerEl.classList.remove('film');cerEl.classList.add('scene','pass');
+    requestAnimationFrame(()=>cerEl.classList.remove('white'));sfxFanfare(0);
+  },REDUCED?100:1100);
+}
+/* étincelles qui convergent vers la coupe, puis gerbe */
+function cerSparks(){const n=TIER?420:200,g=new THREE.BufferGeometry(),P=new Float32Array(n*3),D=[];const C=SYS.chest.top;
+  for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*TAU,r=1.2+Math.random()*1.4,s=Math.sqrt(1-u*u);D.push({x:Math.cos(a)*s*r,y:u*r*.8+.6,z:Math.sin(a)*s*r,d:.6+Math.random()*.8});}
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));const m=new THREE.PointsMaterial({map:TEXS.glow||null,color:0xffd27a,size:.05,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+  const pt=new THREE.Points(g,m);pt.frustumCulled=false;pt.userData.fx=true;
+  pt.userData.tick=(s)=>{for(let i=0;i<n;i++){const q=D[i],k=s<1.6?easeIO(Math.min(1,s/(1.6*q.d))):1+(s-1.6)*2.2*q.d;const f=s<1.6?1-k:k-1;
+      P[i*3]=C.x+q.x*f;P[i*3+1]=C.y+.6+(q.y-.6)*f+(s>1.6?-(s-1.6)*(s-1.6)*.25:0);P[i*3+2]=C.z+q.z*f;}
+    g.attributes.position.needsUpdate=true;m.opacity=s<1.6?Math.min(1,s*1.5):Math.max(0,1-(s-1.6)*.6);};return pt;}
+function sfxFanfare(d){const c=actx();if(!c)return;try{const t=c.currentTime+(d||0),br=(f,t0,dur,v)=>{const o=c.createOscillator(),o2=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.004;
+    fl.type='lowpass';fl.frequency.setValueAtTime(400,t0);fl.frequency.linearRampToValueAtTime(2600,t0+.12);fl.frequency.exponentialRampToValueAtTime(900,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+.05);g.gain.setValueAtTime(v,t0+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t0);o2.start(t0);o.stop(t0+dur+.05);o2.stop(t0+dur+.05);};
+  /* fanfare : sol-do-mi-sol, accord final tenu */
+  [[392,0,.22],[523.25,.24,.22],[659.25,.48,.22],[783.99,.72,.5]].forEach(([f,a,l])=>br(f,t+1.5+a,l,.05));
+  [[261.63],[329.63],[392],[523.25],[783.99]].forEach(([f])=>br(f,t+2.75,2.6,.035));tone(65.4,t+1.6,3,.12,'sine');}catch(e){}}
+function cerTick(dt,t){
+  if(!CER.run||!CER.obj){CER.last=0;return;}const now=performance.now()/1000;dt=Math.min(.25,CER.last?now-CER.last:dt);CER.last=now;   // horloge réelle : la cérémonie garde son rythme même si l'image saccade
+  const C=SYS.chest,o=CER.obj,G0=TMPC.setHex(0xffc861);CER.t+=dt;const s=CER.t;
+  if(CER.ph==='scene'||CER.ph==='title'){
+    if(CER.sparks)CER.sparks.userData.tick(s);
+    if(s>1.6&&!CER.burst){CER.burst=true;flash(.7);CAM.shake=1.1;bloom.strength=1.1;}
+    if(CER.burst)bloom.strength=Math.max(.62,bloom.strength-dt*.5);
+    const k=easeOut((s-1.45)/2.6);o.scale.setScalar(Math.max(.0001,k*o.userData.s0));o.rotation.y+=dt*(.35+9*Math.max(0,1-k)*(k>0?1:0));o.position.y=C.top.y+.38+.04*Math.sin(s*1.1)*k;
+    if(o.userData.tick)o.userData.tick(t,dt);
+    C.pillar.visible=true;C.pillar.scale.y=Math.max(.001,easeOut(s/1.3));C.pillar.position.y=.92+4.15*C.pillar.scale.y;C.pillar.material.color.copy(G0);C.pillar.material.opacity=.085*(1-.5*smooth((s-3)/2));C.pillar.rotation.y=-t*.3;
+    C.rune.visible=true;C.rune.material.color.copy(G0);C.rune.material.opacity=.75*smooth(s/1.2);C.rune.rotation.z+=dt*.4;
+    C.fan.visible=s>1.6;C.fan.material.color.copy(G0);C.fan.material.opacity=.09*smooth((s-1.6)/.6)*(1-.55*smooth((s-2.8)/1.5));C.fan.material.rotation+=dt*.2;const fk=5.5*(1+.05*Math.sin(t*2.3));C.fan.scale.set(fk,fk,1);
+    C.rain.visible=s>1.7;C.rain.material.uniforms.uCol.value.copy(G0);C.rain.material.uniforms.uA.value=smooth((s-1.7)/1.2);
+    C.light.color.copy(G0);C.light.intensity=5*smooth((s-1.4)/.8);
+    for(let i=0;i<4;i++){const rg=C.rings[i],u=(s-1.6-i*.25)/1.6;if(u>0&&u<1){rg.visible=true;rg.scale.setScalar(.7+easeOut(u)*10);rg.material.color.copy(G0);rg.material.opacity=(1-u)*.85;}else rg.visible=false;}
+    if(s>4.6&&!CER.shown){CER.shown=true;cerTitle();}
+  }else if(CER.ph==='place'&&CER.fly){
+    const F=CER.fly;F.t+=dt;const k=easeIO(F.t/2.6),u=1-k;
+    o.position.set(u*u*F.p0.x+2*u*k*F.c.x+k*k*F.p1.x,u*u*F.p0.y+2*u*k*F.c.y+k*k*F.p1.y,u*u*F.p0.z+2*u*k*F.c.z+k*k*F.p1.z);
+    o.scale.setScalar(F.s0+(F.s1-F.s0)*k);o.rotation.y+=dt*(1.5+4*Math.sin(k*PI));if(o.userData.tick)o.userData.tick(t,dt);
+    const f=1-smooth(F.t/1.2);C.pillar.material.opacity*=f;C.fan.material.opacity*=f;C.rune.material.opacity*=f;C.rain.material.uniforms.uA.value*=f;C.light.intensity*=f;
+    if(F.t>=2.6){F.w.visible=true;scene.remove(o);o.traverse(m=>{if(m.geometry)m.geometry.dispose();});CER.obj=null;flash(.25);cerEnd();}
+  }
+}
+function cerTitle(){
+  CER.ph='title';const R=CER.obj.children[0]?CER.obj.children[0].userData.info:null,info=R||{n:'Coupe de '+monthLbl(CER.m),d:''};
+  $('cer-tk').textContent='Tournoi de '+monthLbl(CER.m);$('cer-tn').textContent=info.n;$('cer-td').textContent=info.d;
+  const L=CER.demo?[{m:CER.m}]:trophyList(),T=titres(L),tt=$('cer-tt');tt.textContent='';
+  const sp=(cls,k,v)=>{const e=document.createElement('span');if(cls)e.className=cls;const em=document.createElement('em');em.textContent=k;e.append(em,v);tt.appendChild(e);};
+  sp('','Titre obtenu','Vainqueur du tournoi de '+monthLbl(CER.m));
+  const nw=SECRETS.find(x=>x.n===T.n);if(nw&&!CER.demo)sp('sec','Titre secret débloqué',nw.t);
+  $('cer-place').textContent=CER.demo?'Terminer l’aperçu':'Exposer la coupe dans la tablette';$('cer-t').classList.add('on');
+}
+$('cer-place').addEventListener('click',()=>{if(CER.ph!=='title')return;$('cer-t').classList.remove('on');
+  if(CER.demo){cerEl.classList.add('white');setTimeout(()=>{const o=CER.obj;if(o){scene.remove(o);CER.obj=null;}cerEnd();},900);return;}
+  CER.ph='place';placeTrophies(CER.m);const w=TRO.cups.find(x=>x.userData.m===CER.m);
+  if(!w){const o=CER.obj;scene.remove(o);CER.obj=null;cerEnd();return;}
+  SYS.troph.g.updateMatrixWorld(true);const p1=w.getWorldPosition(V3()),sc=w.getWorldScale(V3()).x,o=CER.obj;
+  CER.fly={t:0,w,p0:o.position.clone(),p1,c:o.position.clone().lerp(p1,.5).add(V3(0,1.6,0)),s0:o.scale.x,s1:sc};
+  CAM.back='vitrine';CAM.view='trophees';CER.dim=.6;});
+function cerEnd(){
+  const C=SYS.chest;C.pillar.visible=C.fan.visible=C.rune.visible=C.rain.visible=false;for(const rg of C.rings)rg.visible=false;C.light.intensity=0;bloom.strength=.62;if(CER.hid){CER.hid.forEach(o=>o.visible=true);CER.hid=null;}if(CER.lp){C.light.position.copy(CER.lp);CER.lp=null;}
+  if(CER.sparks){scene.remove(CER.sparks);CER.sparks.geometry.dispose();CER.sparks=null;}
+  const m=CER.m,demo=CER.demo;CER.run=false;CER.dim=1;CER.ph='';cerEl.className='';$('hud').classList.add('on');
+  if(!demo){cerMark(m);setView('trophees');trophyOpen(true);tip('Coupe de '+monthLbl(m)+' exposée dans ta tablette des trophées',6500);setTimeout(cerCheck,2500);}
+  else setView('nef');
+}
+/* la tablette : vue rapprochée, la liste des coupes, la cérémonie rejouable */
+function trophyOpen(keepView){
+  if(!keepView)setView('trophees',true);CAM.back='vitrine';
+  const L=trophyList(),T=titres(L),c=$('card');c.style.setProperty('--rc','#ffc24a');
+  $('c-r').textContent='Tablette des trophées';$('c-i').textContent=L.length?L.length+' coupe'+(L.length>1?'s':''):'';
+  $('c-n').textContent=L.length?(T.phare||'Vainqueur'):'Aucune coupe pour l’instant';
+  const d=$('c-d');d.textContent='';
+  if(!L.length){d.textContent='Remporte le tournoi du mois (salle du Classement) : ta coupe — unique pour chaque mois — viendra se poser ici.';
+    const ul=document.createElement('ul');ul.className='tro-l';const li=document.createElement('li');li.append('Voir la cérémonie du vainqueur');const b=document.createElement('button');b.type='button';b.textContent='Aperçu';
+    b.onclick=()=>{const P=window.RVO&&RVO.periods?RVO.periods():null;let m=P?P.month.id:202611;m=m%100===1?(Math.floor(m/100)-1)*100+12:m-1;cerStart(m,{demo:true,direct:true});};li.appendChild(b);ul.appendChild(li);d.appendChild(ul);}
+  else{const ul=document.createElement('ul');ul.className='tro-l';L.slice().reverse().forEach(t=>{const li=document.createElement('li');li.append('Coupe de '+monthLbl(t.m));const b=document.createElement('button');b.type='button';b.textContent='Revivre';
+      b.onclick=()=>cerStart(t.m,{direct:true,replay:true});li.appendChild(b);ul.appendChild(li);});d.appendChild(ul);}
+  $('c-c').textContent=T.secrets.length?'Titre secret : '+T.secrets[0].t:'';c.classList.add('on');
+}
+
 /* ─────────────── reflets d'ambiance : la salle se reflète sur le verre, le métal, le dallage ─────────────── */
 function captureEnv(){
   const rt=new THREE.WebGLCubeRenderTarget(TIER?256:128,{type:THREE.HalfFloatType}),cc=new THREE.CubeCamera(.1,60,rt);cc.position.set(0,2.4,0);
@@ -2775,7 +2966,8 @@ function frame(now){
     if(s.light)s.light.intensity=7*(.85+.15*Math.sin(t*2.1+s.k));
     if(s.ri===4&&s.group.userData.rimCols){TMPC.setHSL((t*.06)%1,.85,.62);for(const c of s.group.userData.rimCols)c.copy(TMPC);}
     if(s.pulse>0){s.pulse=Math.max(0,s.pulse-dt*.8);const k=1+Math.sin(s.pulse*PI)*.18;s.group.scale.setScalar((s.group.userData.s0||(s.group.userData.s0=s.group.scale.x))*k);}}
-  seqTick(dt,t);doorTick(dt,t);camTick(dt,t);
+  seqTick(dt,t);cerTick(dt,t);doorTick(dt,t);camTick(dt,t);
+  if(CAM.room===1)for(const f of TRO.ticks)f(t,dt);
   if(PT.dirty&&!PT.down){PT.dirty=false;const u=SEQ.run||DOOR.run?null:pick(PT.cx,PT.cy);canvas.style.cursor=u?'pointer':'default';}
   composer.render();
   /* qualité adaptative : si l'image saccade, on réduit la définition, puis on coupe le miroir du sol */
@@ -2799,6 +2991,10 @@ async function boot(){
   await new Promise(r=>setTimeout(r,CAPTURE?0:650));
   const L=$('loader');L.style.opacity=0;setTimeout(()=>{L.style.display='none';},950);$('hud').classList.add('on');started=true;
   if(!ST.door&&ownedBase()>=20)setTimeout(openDoor,1400);else setTimeout(qToast,900);
+  { const qc=Q.get('ceremonie');   // ?ceremonie (dernière coupe, ou aperçu) · ?ceremonie=AAAAMM
+    if(qc!==null){const L=trophyList();let m=+qc||0;if(m>0&&m<13){const P=window.RVO&&RVO.periods?RVO.periods():null;m=(P?Math.floor(P.month.id/100):new Date().getFullYear())*100+m;}
+      if(!m)m=L.length?L[L.length-1].m:202611;setTimeout(()=>cerStart(m,{demo:!L.some(t=>t.m===m)}),900);}
+    else setTimeout(cerCheck,1600); }
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
