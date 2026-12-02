@@ -2726,7 +2726,7 @@ function placeTrophies(hideM){
   L.forEach((t,i)=>{const c=makeCup(t.m%100,{annee:Math.floor(t.m/100),px:U.uPx,fx:1}),w=fitObj(c,[.19,.3]);w.position.copy(TRO.slots[i]);w.userData.m=t.m;
     if(hideM===t.m)w.visible=false;add(w);TRO.cups.push(w);if(w.userData.tick)TRO.ticks.push(w.userData.tick);});
   T.hit.scale.y=lv*1.1;T.hit.position.y=T.sy+.18+(lv-1)*T.dy/2;
-  VIEWS.trophees.t[1]=2.55+(lv-1)*T.dy*.5;VIEWS.trophees.p[1]=2.45+(lv-1)*T.dy*.4;VIEWS.trophees.p[0]=4.2-(lv-1)*.35;
+  VIEWS.trophees.t[1]=2.55+(lv-1)*T.dy*.5;VIEWS.trophees.p[1]=2.45+(lv-1)*T.dy*.4;VIEWS.trophees.p[0]=4.2-(lv-1)*.45;
 }
 function trophyNote(){const L=myTrophies();return L.length?'Tablette des trophées — '+L.map(t=>'Coupe de '+monthLbl(t.m)+' ('+nf(t.s)+' pts)').join(' · ')
   :'Tablette des trophées — remporte le tournoi du mois (salle du Classement) pour y exposer ta coupe.';}
