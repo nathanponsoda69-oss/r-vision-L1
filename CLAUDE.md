@@ -40,10 +40,12 @@ une collection entière (30 nov. 2026).
 
 ## 5. Accueils L1/L2 : sonde de puissance, paliers et films (déc. 2026)
 - `rv-sonde.js` est le PREMIER script de `l1.html` et `l2.html` : il fixe `window.RV_TIER` (`ultra` · `haute` ·
-  `legere` · `film`) avant tout téléchargement. Téléphones et tablettes : le FILM par défaut (choix de Max,
-  2 déc.), 3D allégée au menu ; ordinateurs : film seulement si la 3D est impossible ou a planté. Clés locales à l'appareil (jamais
-  synchronisées) : `rv_mode2` (choix du menu Affichage), `rv_sonde` (mesures, 7 j), `rv_sonde_h` / `rv_boot`
-  (mémoire des plantages : un chargement 3D jamais arrivé au bout fait descendre d'un palier).
+  `legere` · `film`) avant tout téléchargement. Ordre de confiance : mesure RÉELLE des visites précédentes
+  (`rv_sonde_real`, envoyée par `RV_SONDE.report` après l'intro) > test graphique (M4 = 2,9 ms) > mémoire
+  (Android `deviceMemory`, iPhone : génération déduite de l'écran). Choix de Max (2 déc.) : PAS de film d'office
+  sur mobile ; film seulement si la 3D est impossible, si le mobile ne la supporte pas (puce/mémoire) ou après
+  un plantage. Clés locales à l'appareil (jamais synchronisées) : `rv_mode2` (menu Affichage), `rv_sonde`
+  (mesures, 7 j), `rv_sonde_real` (30 j), `rv_sonde_h` / `rv_boot` (plantages, garde-fou de chargement).
 - Palier `ultra` = rendu d'origine, strictement identique (vérifié pixel à pixel en `?capture`). Ne rien
   alourdir sans le rattacher à `TIER`/`LIGHT` dans `l1/app.js` et le module de `l2.html`.
 - Mode film : aucun contexte WebGL (moteur « muet » `rvMute`), seuls menu, profil et interface tournent.

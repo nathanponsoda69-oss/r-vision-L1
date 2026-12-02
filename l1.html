@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>R·Vision — Licence 1 · Révisions Droit &amp; Finance</title>
 <!-- sonde de puissance : décide AVANT tout téléchargement entre la 3D (ultra, haute, allégée) et le film -->
-<script src="rv-sonde.js?v=4"></script>
+<script src="rv-sonde.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- polices : chargées sans bloquer la page (ni le script) -->
@@ -26,7 +26,7 @@ C.forEach(function(k){get(k,'high');});L.forEach(function(k){get(k,'low');});})(
 {"imports":{"three":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/geometries/RoundedBoxGeometry.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/EffectComposer.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/OutputPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/Pass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/RenderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/ShaderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/UnrealBloomPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/utils/BufferGeometryUtils.js":"./l1/vendor/three.js?v=6324f3ea3f"}}
 </script>
 <link rel="modulepreload" href="./l1/vendor/three.js?v=6324f3ea3f">
-<link rel="modulepreload" href="l1/app.js?v=448c5acb75">
+<link rel="modulepreload" href="l1/app.js?v=d7737a0d82">
 <style>
 :root{--haze:#c3b2a1;--ink:#f7efe6;--ink2:rgba(247,239,230,.72);--ink3:rgba(247,239,230,.45);--mono:'JetBrains Mono',ui-monospace,monospace;--logo:'Unbounded','JetBrains Mono',sans-serif;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -739,7 +739,7 @@ html.rv-film #loader{transition:opacity .5s ease;}
 </div>
 <!-- code de la scène : l1/app.js (la forêt : l1/foret.js, chargée par app.js ; les textures : l1/tex et l1/tex-sd).
      Après une modification de textures, changer le ?v= correspondant (amorce en haut de page) pour vider le cache. -->
-<script type="module" src="l1/app.js?v=448c5acb75"></script>
+<script type="module" src="l1/app.js?v=d7737a0d82"></script>
 <script>/* cache hors ligne (l1-sw.js) : visites suivantes quasi instantanées */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))&&!/[?&]capture/.test(location.search))addEventListener('load',function(){navigator.serviceWorker.register('l1-sw.js').catch(function(){});});</script>
 <!-- mode en ligne : compte Google, synchronisation, classements, amis, tournoi (rien ne se charge tant que en-ligne/config.js est vide) -->

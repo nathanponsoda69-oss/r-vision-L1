@@ -1,22 +1,16 @@
 /* R·Vision — sonde de puissance de l'appareil (chargée EN PREMIER par l1.html et l2.html, avant tout téléchargement).
    ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   En moins d'un quart de seconde, elle croise :
-     · le type d'appareil (téléphone, tablette — un iPad se déclare « Mac » : il est démasqué par l'écran tactile —, ordinateur) ;
-     · la mémoire vive et le nombre de cœurs annoncés par le navigateur ;
-     · la carte graphique exacte (nom du modèle, classé par génération) et le support de WebGL 2 ;
-     · un mini-test chronométré de la carte graphique : compilation d'un shader lourd + calcul de 4 images 512×512 ;
-     · un mini-test du processeur (15 ms) ;
-     · la mémoire des plantages : un chargement de la 3D qui n'est jamais allé au bout (onglet tué par manque de mémoire,
-       carte graphique qui lâche) fait descendre d'un palier à la visite suivante, tout seul.
-   Elle en déduit un palier :
-     ultra  — la 3D telle quelle (cartes graphiques dédiées, puces Apple M récentes) ;
-     haute  — la 3D complète, un peu moins définie (puces intégrées récentes : Iris Xe, Apple M1, Radeon 680M…) ;
-     legere — la 3D allégée : textures en demi-définition, végétation éclaircie, ombres et reflets recalculés moins souvent ;
-     film   — pas de 3D : le film de la scène. Par défaut sur téléphone et tablette (la 3D reste au menu) ; sur
-              ordinateur, seulement si la 3D est impossible (pas de WebGL 2, pas de carte graphique) ou si elle a planté.
-   Résultat : window.RV_TIER = {tier, film, why[], …}. La page appelle RV_SONDE.ok() quand la 3D est prête,
-   RV_SONDE.crash() si la carte graphique lâche. Choix manuel (menu) : RV_SONDE.set('auto'|'film'|'3d').
-   Tests : ?mode=film | ?mode=ultra|haute|legere (forçage pour cette visite) · ?sonde (détail dans la console). */
+   Ordre de confiance :
+     1. la MESURE RÉELLE : images/s de la vraie scène relevées après l'intro lors des visites précédentes
+        (RV_SONDE.report, 30 jours) — dès la 2ᵉ visite, le palier repose sur ce que l'appareil a réellement donné ;
+     2. le test graphique chronométré (meilleur de 5 lots ; Apple M4 = 2,9 ms par image 512×512) ;
+     3. la mémoire : Android (navigator.deviceMemory), iPhone (génération de puce déduite de l'écran, Safari
+        cachant le modèle) — sur mobile, c'est le manque de mémoire qui fait fermer l'onglet ;
+     4. la mémoire des plantages et le garde-fou de chargement (un échec fait descendre d'un palier).
+   Paliers : ultra (rendu d'origine) · haute · legere (3D allégée) · film (pas de 3D). Le film n'est choisi que si
+   la 3D est impossible (pas de WebGL 2, pas de carte graphique), si le téléphone/la tablette ne la supporte pas
+   (puce ou mémoire trop justes) ou si elle a planté. Choix manuel : menu Affichage (RV_SONDE.set).
+   Tests : ?mode=film|3d|ultra|haute|legere · ?sonde (détail en console) · ?sonde_fill=ms (simule un test graphique). */
 (function(){
   'use strict';
   var Q=location.search,PAGE=/l2\.html/.test(location.pathname)?'l2':'l1';
@@ -44,7 +38,7 @@
 
   /* ── 2. choix de l'étudiant (menu) ou forçage de test ── */
   var qm=(Q.match(/[?&]mode=(film|3d|ultra|haute|legere)/)||[])[1];
-  // le film devient le défaut des mobiles (2 déc.) : un ancien choix « 3D » (clé rv_mode) est oublié
+  // ancienne clé du choix d'affichage (avant le 2 déc. au soir) : oubliée
   if(ls('rv_mode')!==null)ls('rv_mode',null);
   var pref=qm||ls('rv_mode2')||'auto';
   /* ── 3. mémoire des plantages : drapeau posé au démarrage de la 3D, retiré quand elle est prête
@@ -63,7 +57,9 @@
   ls('rv_sonde_h',JSON.stringify(H));
   R.crashes=H.down||0;
 
-  /* ── 4. carte graphique : nom du modèle + mini-test ── */
+  /* ── 4. carte graphique : nom du modèle + mini-test chronométré ──
+     Le test est répété (5 lots) et on garde le MEILLEUR lot : le premier est faussé par la montée en fréquence
+     de la puce et par la compilation. Référence mesurée : Apple M4 = 2,9 ms par image 512×512. */
   function probeGPU(){
     var c=document.createElement('canvas');c.width=512;c.height=512;
     var gl=null;try{gl=c.getContext('webgl2',{antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false,preserveDrawingBuffer:false});}catch(e){}
@@ -87,59 +83,91 @@
       var ut=gl.getUniformLocation(pr,'t'),px=new Uint8Array(4);
       gl.viewport(0,0,512,512);gl.uniform1f(ut,0.1);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
       out.compileMs=Math.round(performance.now()-t0);
-      var t1=performance.now();
-      for(var k=0;k<4;k++){gl.uniform1f(ut,0.3+k);gl.drawArrays(gl.TRIANGLES,0,3);}
-      gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
-      out.fillMs=+((performance.now()-t1)/4).toFixed(2);   // une image 512×512 de ce shader
+      // 5 lots de 3 images ; on s'arrête si le temps dépasse 180 ms (appareil très lent : la mesure est déjà claire)
+      var best=1e9,spent=0,k=0;
+      for(var lot=0;lot<5&&spent<180;lot++){var t1=performance.now();
+        for(var j=0;j<3;j++){gl.uniform1f(ut,0.3+(k++));gl.drawArrays(gl.TRIANGLES,0,3);}
+        gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);var d=(performance.now()-t1)/3;spent+=d*3;if(d<best)best=d;}
+      out.fillMs=+best.toFixed(2);
     }catch(e){}
     try{var lc=gl.getExtension('WEBGL_lose_context');if(lc)lc.loseContext();}catch(e){}
     return out;
   }
-  function probeCPU(){var t0=performance.now(),n=0,x=0;while(performance.now()-t0<15){for(var i=0;i<2000;i++)x+=Math.sin(i*0.37+x)*Math.sqrt(i+1);n++;}return Math.round(n*(15/Math.max(1,performance.now()-t0)));}
+  function probeCPU(){var best=0;for(var r=0;r<3;r++){var t0=performance.now(),n=0,x=0;while(performance.now()-t0<5){for(var i=0;i<2000;i++)x+=Math.sin(i*0.37+x)*Math.sqrt(i+1);n++;}var v=n*(5/Math.max(1,performance.now()-t0));if(v>best)best=v;}return Math.round(best*3);}
 
-  /* classement de la carte graphique : 3 = dédiée ou puce Apple récente · 2 = intégrée récente · 1 = intégrée ancienne · 0 = logicielle */
-  function gpuClass(g){
+  /* logiciel (pas de carte graphique) : la 3D est impossible */
+  function isSoftware(g){return /swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic|mesa offscreen/i.test(g);}
+  /* iPhone : Safari cache le nom de la puce (« Apple GPU ») ; la taille d'écran donne la génération.
+     4 = A16 et + (iPhone 14 Pro, 15, 16 : 6-8 Go) · 3 = A14/A15 (12, 13, 14 : 4-6 Go) · 2 = A12/A13 (XR, XS, 11 : 3-4 Go) · 1 = plus ancien */
+  function iPhoneGen(){
+    var w=sw,h=sh,ios=parseFloat(((ua.match(/OS (\d+)_(\d+)/)||[])[1]||0)+'.'+((ua.match(/OS (\d+)_(\d+)/)||[])[2]||0));
+    if((w===393&&h===852)||(w===430&&h===932)||(w===402&&h===874)||(w===440&&h===956))return 4;
+    if((w===390&&h===844)||(w===428&&h===926))return 3;
+    if(w===375&&h===812)return ios>=17?3:2;   // 12 mini / 13 mini (iOS 17+) ou X/XS/11 Pro
+    if(w===414&&h===896)return 2;
+    return 1;
+  }
+  /* repère de secours quand le test graphique a échoué : nom du modèle */
+  function gpuGuess(g){
     g=g.toLowerCase();
-    if(!g)return -1;
-    if(/swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic|mesa offscreen/.test(g))return 0;
-    if(/rtx|gtx (9[5-8]0|1[0-6][5-8]0)|radeon rx|radeon pro|arc\(tm\) a|arc a\d|quadro|apple m\d (pro|max|ultra)|apple m[2-9]/.test(g))return 3;
-    if(/geforce mx|gtx (7|8|9)\d\d|iris\(r\) xe|iris xe|apple m1|radeon\(tm\) (680|780|880|890)m|radeon (680|780|880|890)m|radeon\(tm\) graphics|radeon graphics|intel\(r\) arc|arc\(tm\) graphics|adreno \(tm\) (7[3-9]\d|8\d\d)|xclipse/.test(g))return 2;
-    if(/apple gpu|apple/.test(g))return 2;   // Safari masque le modèle : Mac Apple Silicon le plus souvent
-    if(/intel|uhd|hd graphics|iris|vega|radeon\(tm\) r[0-9]|mali|adreno|powervr|videocore/.test(g))return 1;
-    if(/nvidia|geforce|amd|radeon/.test(g))return 2;
-    return -1;
+    if(/rtx|gtx (9[5-8]0|1[0-6][5-8]0)|radeon rx|radeon pro|arc a\d|arc\(tm\) a|quadro|apple m\d/.test(g))return 'ultra';
+    if(/iris\(r\) xe|iris xe|radeon\(tm\) (680|780|880|890)m|radeon (680|780|880|890)m|geforce mx|apple gpu/.test(g))return 'haute';
+    return 'legere';
   }
 
   var forcedTier=qm&&qm!=='3d'&&qm!=='film'?qm:null;
   if(pref==='film'){R.tier='film';R.forced=true;R.why.push('choix : film');fin();return;}
 
   var cache=lj('rv_sonde');var key=ua+'|'+R.screen;
-  var P=(cache&&cache.key===key&&Date.now()-cache.t<7*864e5)?cache.p:null;
-  if(!P){P=probeGPU();P.cpu=probeCPU();ls('rv_sonde',JSON.stringify({key:key,t:Date.now(),p:P}));}
+  var P=(cache&&cache.v===2&&cache.key===key&&Date.now()-cache.t<7*864e5)?cache.p:null;
+  if(!P){P=probeGPU();P.cpu=probeCPU();ls('rv_sonde',JSON.stringify({v:2,key:key,t:Date.now(),p:P}));}
+  var qf=(Q.match(/[?&]sonde_fill=([\d.]+)/)||[])[1];if(qf){P=JSON.parse(JSON.stringify(P));P.fillMs=+qf;P.compileMs=20;}   // tests : ?sonde_fill=ms
   R.gpu=(P.gpu||'').replace(/ANGLE \(|\)$/g,'').slice(0,80);R.bench={compileMs:P.compileMs,fillMs:P.fillMs,cpu:P.cpu,maxTex:P.maxTex};
-  var cls=gpuClass(R.gpu);R.gpuClass=cls;
+  // puissance graphique relative : 1 = Apple M4 (2,9 ms) ; 0,35 ≈ Iris Xe ; 0,15 ≈ Intel UHD 620 ; 0,05 ≈ Mali-G52
+  var f=P.fillMs||0,pw=f>0?2.9/f:0;R.power=+pw.toFixed(2);
+  var dkey=R.gpu+'|'+R.kind+'|'+R.screen;
+  /* ── 5. mesure RÉELLE de la scène, retenue des visites précédentes (la donnée la plus sûre) ── */
+  var REAL=lj('rv_sonde_real')||{},real=REAL[dkey+'|'+PAGE]||REAL[dkey+'|'+(PAGE==='l1'?'l2':'l1')];
+  if(real&&Date.now()-real.t>30*864e5)real=null;
 
   var t;
-  if(!P.webgl2){t='film';R.why.push('WebGL 2 absent');}
-  else if(cls===0){t='film';R.why.push('rendu logiciel (pas de carte graphique)');}
+  if(!P.webgl2){t='film';R.why.push('WebGL 2 absent : 3D impossible');}
+  else if(isSoftware(P.gpu)){t='film';R.why.push('aucune carte graphique active (accélération matérielle coupée ?)');}
+  else if(real){
+    // la scène a déjà tourné ici : on se cale sur ce qu'elle a vraiment donné
+    t=real.tier;
+    if(real.fps>=50&&real.lv<=1)t=TIERS[Math.min(3,TIERS.indexOf(t)+1)];
+    else if(real.fps<22&&real.lvMax)t=t==='legere'?'legere':TIERS[Math.max(1,TIERS.indexOf(t)-1)];
+    R.why.push('mesure réelle : '+Math.round(real.fps)+' img/s en '+real.tier);
+    if(R.kind!=='pc'&&real.fps<14&&real.lvMax){t='film';R.why.push('la 3D ne suit pas sur cet appareil');}
+  }
+  else if(R.kind==='pc'){
+    // ordinateur : le test graphique décide, le nom du modèle sert de repère s'il a échoué
+    t=!f?gpuGuess(R.gpu):pw>=0.8?'ultra':pw>=0.33?'haute':'legere';
+    if(f)R.why.push('test graphique : '+f+' ms (M4 = 2,9)');
+    if(R.mem&&R.mem<=4&&t==='ultra'){t='haute';R.why.push(R.mem+' Go de mémoire');}
+    if(R.cores&&R.cores<=2){t='legere';R.why.push(R.cores+' cœurs');}
+  }
   else{
-    t=cls===3?'ultra':cls===2?'haute':cls===1?'legere':'haute';
-    // téléphones et tablettes : le film par défaut (choix de Max, 2 déc. 2026) — la 3D allégée reste au menu (Affichage → 3D)
-    if(R.kind==='phone'){t=pref==='3d'?cap(t,'legere'):'film';R.why.push('téléphone');}
-    else if(R.kind==='tablet'){t=pref==='3d'?cap(t,'legere'):'film';R.why.push('tablette');}
-    // le mini-test corrige le nom (cartes inconnues, pilotes bridés, mode économie d'énergie)
-    var f=P.fillMs||0,c=P.compileMs||0;
-    if(f>14||c>600){t=cap(t,'legere');R.why.push('test graphique : '+f+' ms');}
-    else if(f>5||c>250){t=cap(t,'haute');R.why.push('test graphique : '+f+' ms');}
-    else if(cls===-1&&f>0&&f<2.5&&c<150)t='ultra';
-    if(R.mem&&R.mem<=4){t=cap(t,'legere');R.why.push(R.mem+' Go de mémoire');}
-    if(R.cores&&R.cores<=2){t=cap(t,'legere');R.why.push(R.cores+' cœurs');}
-    if(P.cpu&&P.cpu<25){t=cap(t,'legere');R.why.push('processeur lent');}
+    /* téléphone / tablette : la 3D n'est lancée que si l'appareil la supporte vraiment — assez de puissance
+       graphique ET assez de mémoire (le manque de mémoire fait fermer l'onglet par le système) */
+    var iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&tp>1),gen=0,memOk,why;
+    if(iOS){
+      if(R.kind==='phone'){gen=iPhoneGen();memOk=gen>=4||(gen===3&&pw>=0.4);why='iPhone génération '+gen+'/4';}
+      else{memOk=pw>=0.35;why='iPad';}   // iPad récent (puce M ou A14+) : la puissance mesurée suffit à les distinguer
+    }else{
+      memOk=R.mem>=8||(!R.mem&&pw>=0.5);why=(R.mem?R.mem+' Go':'mémoire inconnue');
+    }
+    var gpuOk=pw>=(R.kind==='tablet'?0.2:0.25)&&(P.compileMs||0)<400;
+    R.why.push((R.kind==='phone'?'téléphone':'tablette')+' · '+why+' · test '+f+' ms');
+    if(gpuOk&&memOk)t='legere';
+    else{t='film';R.why.push(!gpuOk?'puce graphique trop juste pour la 3D':'mémoire trop juste pour la 3D');}
   }
   if(R.crashes&&!forcedTier)t=down(t,R.crashes);
   // l'étudiant a demandé la 3D : au minimum la version allégée — sauf si elle a déjà planté deux fois
-  if(pref==='3d'&&t==='film'&&R.crashes<2&&P.webgl2&&cls!==0){t='legere';R.forced=true;R.why.push('choix : 3D');}
+  if(pref==='3d'&&t==='film'&&R.crashes<2&&P.webgl2&&!isSoftware(P.gpu)){t='legere';R.forced=true;R.why.push('choix : 3D');}
   if(forcedTier){t=forcedTier;R.forced=true;R.why.push('forçage ?mode='+qm);}
+  R.dkey=dkey;
   R.tier=t;fin();
   /* garde-fou : la 3D doit s'ouvrir. Au bout de 10 s, un bouton propose le film ; au bout de 35 s (téléphone,
      tablette) ou 60 s (ordinateur) sans ouverture, la page bascule seule d'un palier plus bas (le film, si on y est). */
@@ -169,6 +197,10 @@ window.RV_SONDE={
     addEventListener('pagehide',function(){clearInterval(S._hb);if(S._crashed)return;
       try{if(S._ready||Date.now()-t0<15000)localStorage.removeItem('rv_boot');
         else localStorage.setItem('rv_boot',JSON.stringify({t:t0,crash:1,slow:1,tier:R.tier,page:R.page}));}catch(e){}});},
+  /* mesure réelle de la scène (images/s après l'intro, niveau de qualité atteint) : retenue 30 jours pour cet appareil */
+  report:function(fps,lv,lvMax){var R=window.RV_TIER;if(!R||R.film||R.forced||!R.dkey)return;
+    try{var A=JSON.parse(localStorage.getItem('rv_sonde_real')||'{}')||{};A[R.dkey+'|'+R.page]={tier:R.tier,fps:Math.round(fps*10)/10,lv:lv,lvMax:!!lvMax,t:Date.now()};
+      localStorage.setItem('rv_sonde_real',JSON.stringify(A));}catch(e){}},
   /* la 3D est affichée (la page a démarré) : le garde-fou s'arrête */
   ready:function(){window.RV_SONDE._ready=true;},
   /* la 3D ne s'ouvre pas : palier inférieur et rechargement */

@@ -9780,6 +9780,8 @@ function slowWatch(now){
   SLOW.n++;
   if(now-SLOW.t0<6000)return;
   const fps=SLOW.n*1000/(now-SLOW.t0);SLOW.t0=now;SLOW.n=0;
+  // mesure réelle de la scène, retenue pour cet appareil : c'est elle qui fixe le palier des visites suivantes
+  SLOW.win=(SLOW.win||0)+1;if(SLOW.win===2){try{if(window.RV_SONDE&&RV_SONDE.report)RV_SONDE.report(fps,PERF.level,PERF.level>=PERF_K.length-2);}catch(e){}}
   if(fps<16&&PERF.level>=PERF_K.length-2)SLOW.bad++;else SLOW.bad=Math.max(0,SLOW.bad-1);
   if(SLOW.bad>=2){SLOW.shown=true;filmOffer(fps);}
 }
