@@ -41,7 +41,7 @@ une collection entière (30 nov. 2026).
 ## 5. Accueils L1/L2 : sonde de puissance, paliers et films (déc. 2026)
 - `rv-sonde.js` est le PREMIER script de `l1.html` et `l2.html` : il fixe `window.RV_TIER` (`ultra` · `haute` ·
   `legere` · `film`) avant tout téléchargement. Ordre de confiance : mesure RÉELLE des visites précédentes
-  (`rv_sonde_real`, envoyée par `RV_SONDE.report` après l'intro) > test graphique (M4 = 2,9 ms) > mémoire
+  (`rv_sonde_real`, envoyée par `RV_SONDE.report` après l'intro) > test graphique (M4 = 0,73 ms, meilleur de 5 lots) > mémoire
   (Android `deviceMemory`, iPhone : génération déduite de l'écran). Choix de Max (2 déc.) : PAS de film d'office
   sur mobile ; film seulement si la 3D est impossible, si le mobile ne la supporte pas (puce/mémoire) ou après
   un plantage. Clés locales à l'appareil (jamais synchronisées) : `rv_mode2` (menu Affichage), `rv_sonde`

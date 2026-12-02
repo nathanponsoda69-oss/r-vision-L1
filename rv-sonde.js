@@ -3,7 +3,7 @@
    Ordre de confiance :
      1. la MESURE RÉELLE : images/s de la vraie scène relevées après l'intro lors des visites précédentes
         (RV_SONDE.report, 30 jours) — dès la 2ᵉ visite, le palier repose sur ce que l'appareil a réellement donné ;
-     2. le test graphique chronométré (meilleur de 5 lots ; Apple M4 = 2,9 ms par image 512×512) ;
+     2. le test graphique chronométré (meilleur de 5 lots ; Apple M4 = 0,73 ms par image 512×512) ;
      3. la mémoire : Android (navigator.deviceMemory), iPhone (génération de puce déduite de l'écran, Safari
         cachant le modèle) — sur mobile, c'est le manque de mémoire qui fait fermer l'onglet ;
      4. la mémoire des plantages et le garde-fou de chargement (un échec fait descendre d'un palier).
@@ -59,7 +59,7 @@
 
   /* ── 4. carte graphique : nom du modèle + mini-test chronométré ──
      Le test est répété (5 lots) et on garde le MEILLEUR lot : le premier est faussé par la montée en fréquence
-     de la puce et par la compilation. Référence mesurée : Apple M4 = 2,9 ms par image 512×512. */
+     de la puce et par la compilation. Référence mesurée sur l'Apple M4 de Max (meilleur lot, 2 déc.) : 0,73 ms par image 512×512. */
   function probeGPU(){
     var c=document.createElement('canvas');c.width=512;c.height=512;
     var gl=null;try{gl=c.getContext('webgl2',{antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false,preserveDrawingBuffer:false});}catch(e){}
@@ -123,8 +123,8 @@
   if(!P){P=probeGPU();P.cpu=probeCPU();ls('rv_sonde',JSON.stringify({v:2,key:key,t:Date.now(),p:P}));}
   var qf=(Q.match(/[?&]sonde_fill=([\d.]+)/)||[])[1];if(qf){P=JSON.parse(JSON.stringify(P));P.fillMs=+qf;P.compileMs=20;}   // tests : ?sonde_fill=ms
   R.gpu=(P.gpu||'').replace(/ANGLE \(|\)$/g,'').slice(0,80);R.bench={compileMs:P.compileMs,fillMs:P.fillMs,cpu:P.cpu,maxTex:P.maxTex};
-  // puissance graphique relative : 1 = Apple M4 (2,9 ms) ; 0,35 ≈ Iris Xe ; 0,15 ≈ Intel UHD 620 ; 0,05 ≈ Mali-G52
-  var f=P.fillMs||0,pw=f>0?2.9/f:0;R.power=+pw.toFixed(2);
+  // puissance graphique relative : 1 = Apple M4 (0,73 ms) ; ≈0,4 Iris Xe ; ≈0,15 Intel UHD 620 ; ≈0,05 Mali-G52
+  var f=P.fillMs||0,pw=f>0?0.73/f:0;R.power=+pw.toFixed(2);
   var dkey=R.gpu+'|'+R.kind+'|'+R.screen;
   /* ── 5. mesure RÉELLE de la scène, retenue des visites précédentes (la donnée la plus sûre) ── */
   var REAL=lj('rv_sonde_real')||{},real=REAL[dkey+'|'+PAGE]||REAL[dkey+'|'+(PAGE==='l1'?'l2':'l1')];
@@ -144,7 +144,7 @@
   else if(R.kind==='pc'){
     // ordinateur : le test graphique décide, le nom du modèle sert de repère s'il a échoué
     t=!f?gpuGuess(R.gpu):pw>=0.8?'ultra':pw>=0.33?'haute':'legere';
-    if(f)R.why.push('test graphique : '+f+' ms (M4 = 2,9)');
+    if(f)R.why.push('test graphique : '+f+' ms (M4 = 0,73)');
     if(R.mem&&R.mem<=4&&t==='ultra'){t='haute';R.why.push(R.mem+' Go de mémoire');}
     if(R.cores&&R.cores<=2){t='legere';R.why.push(R.cores+' cœurs');}
   }
