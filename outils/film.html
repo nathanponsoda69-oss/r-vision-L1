@@ -79,7 +79,9 @@ const logEl=$('#log'),stEl=$('#st'),barEl=$('#bar i');
 function log(t,c){const d=document.createElement('div');if(c)d.className=c;d.textContent=t;logEl.appendChild(d);logEl.scrollTop=1e9;}
 function st(t){stEl.textContent=t;}
 let STOP=false;
-const tick=()=>new Promise(r=>setTimeout(r,0));
+// rendez-vous par messages : contrairement aux minuteries, ils ne sont pas ralentis quand l'onglet est en arrière-plan
+const MC=new MessageChannel(),MQ=[];MC.port1.onmessage=()=>{const r=MQ.shift();if(r)r();};
+const tick=()=>new Promise(r=>{MQ.push(r);MC.port2.postMessage(0);});
 const fmt=s=>{s=Math.max(0,Math.round(s));return (s>=60?Math.floor(s/60)+' min ':'')+(s%60)+' s';};
 
 async function pickCodec(W,H,fps,bps){
@@ -149,7 +151,7 @@ async function shoot(page,orient,opt){
     RV.step(1/fps);
     const vf=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});
     enc.encode(vf,{keyFrame:i%(fps*2)===0});vf.close();
-    while(enc.encodeQueueSize>3){await new Promise(r=>setTimeout(r,4));}
+    while(enc.encodeQueueSize>3){await new Promise(r=>{let d=false;const f=()=>{if(!d){d=true;r();}};enc.addEventListener('dequeue',f,{once:true});setTimeout(f,50);});}
     if(i%4===0||i===N-1){
       const el=(performance.now()-t0)/1000,rest=el/(i+1)*(N-i-1);
       barEl.style.width=((i+1)/N*100).toFixed(1)+'%';
