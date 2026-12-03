@@ -43,10 +43,10 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {makeCup,CUP_LIST,MOIS} from '../coupes.js?v=3';
 
-const Q=new URLSearchParams(location.search),CAP=Q.has('capture'),SPD=+(Q.get('spd')||.22);
+const Q=new URLSearchParams(location.search),CAP=Q.has('capture'),THUMB=Q.has('thumb'),SPD=+(Q.get('spd')||.22);
 if(CAP)document.body.classList.add('cap');if(Q.has('lbl'))document.body.classList.add('lbl');
 const canvas=document.getElementById('gl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:CAP});
+const renderer=new THREE.WebGLRenderer({canvas,antialias:THUMB,alpha:THUMB,powerPreference:'high-performance',preserveDrawingBuffer:CAP});if(THUMB)renderer.setClearColor(0x000000,0);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x050407);
 const camera=new THREE.PerspectiveCamera(30,1,.05,60);
@@ -103,7 +103,7 @@ const LIST=CUP_LIST();let cur=null,curM=+(Q.get('m')||11),PL=Q.has('planche'),pl
 const year=+(Q.get('a')||2026);
 const $=id=>document.getElementById(id);
 function show(m){
-  curM=((m-1+12)%12)+1;if(cur){scene.remove(cur);dispose(cur);}cur=makeCup(curM,{annee:year,px:PX,fx:2});scene.add(cur);
+  curM=((m-1+12)%12)+1;if(cur){scene.remove(cur);dispose(cur);}cur=makeCup(curM,{annee:year,px:PX,fx:THUMB?0:2});scene.add(cur);
   const L=LIST[curM-1],i=cur.userData.info;$('u-k').textContent='Tournoi de '+MOIS[curM-1];$('u-n').textContent=i.n;$('u-d').textContent=i.d;$('u-m').textContent=i.mat;
   history.replaceState(null,'','?m='+curM+(CAP?'&capture':''));frame0();}
 function dispose(o){o.traverse(x=>{if(x.geometry)x.geometry.dispose();});}
@@ -125,12 +125,14 @@ function place(t){
   if(PL){camera.position.set(0,.05,6.3);camera.lookAt(0,-.45,0);
     const gd=$('grid').children;for(const d of gd){const c=plancheG.children[+d.dataset.i],v=c.position.clone();v.y-=.12;v.project(camera);d.style.left=((v.x+1)/2*innerWidth)+'px';d.style.top=((1-v.y)/2*innerHeight)+'px';}
     plancheG.children.forEach((c,i)=>{if(c.userData.info)c.rotation.y=Math.sin(t*.35+i)*.35;});return;}
+  if(THUMB){const h=cur?cur.userData.h:1;camera.position.set(Math.sin(.5)*(1.1+h*1.5),h*.6+.1,Math.cos(.5)*(1.1+h*1.5));camera.lookAt(0,h*.5,0);if(cur)cur.rotation.y=-.35;return;}
   const h=cur?cur.userData.h:1;const r=1.3+h*1.55,a=Math.sin(t*.11)*.32;
   camera.position.set(Math.sin(a)*r,h*.62+.18,Math.cos(a)*r);camera.lookAt(0,h*.48,0);
   if(cur)cur.rotation.y=spin+t*SPD;}
-function render(t,dt){T=t;place(t);if(cur)cur.userData.tick(t,dt);if(plancheG)plancheG.children.forEach(c=>c.userData.tick&&c.userData.tick(t,dt));
+function render(t,dt){T=t;place(t);if(THUMB){if(cur)cur.userData.tick(t,dt);renderer.render(scene,camera);return;}if(cur)cur.userData.tick(t,dt);if(plancheG)plancheG.children.forEach(c=>c.userData.tick&&c.userData.tick(t,dt));
   dust.userData.tick(t);cone.material.uniforms.uT.value=t;composer.passes[3].uniforms.uT.value=t;composer.render();}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;render(T+dt,dt);}
+if(THUMB){scene.background=null;scene.children.forEach(o=>{if(!o.isLight&&o!==key.target&&o!==rimL.target&&o!==rimR.target)o.visible=false;});document.body.classList.add('cap');}
 if(PL)planche();else show(curM);
 window.ATELIER={THREE,render:(t,dt)=>render(t,dt||1/30),show,cam:camera,scene,ready:true,
   /* avance de n images (effets compris) avant une capture */

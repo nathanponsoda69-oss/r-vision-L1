@@ -22,6 +22,7 @@ window.RVTQ=[];window.RVT=function(k,b){RVTQ.push([k,b]);if(window.RVTcb)window.
 function get(k,p){var u=D+k+'.webp'+V;fetch(u,{priority:p}).then(function(r){if(!r.ok)throw r.status;return r.blob();}).then(function(b){RVT(k,b);},function(){RVT(k,u);});}
 C.forEach(function(k){get(k,'high');});L.forEach(function(k){get(k,'low');});})();</script>
 <script src="avatars.js?v=4"></script>
+<script src="profil.js?v=1"></script>
 <script type="importmap">
 {"imports":{"three":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/geometries/RoundedBoxGeometry.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/EffectComposer.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/OutputPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/Pass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/RenderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/ShaderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/UnrealBloomPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/utils/BufferGeometryUtils.js":"./l1/vendor/three.js?v=6324f3ea3f"}}
 </script>

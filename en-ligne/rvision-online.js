@@ -201,7 +201,7 @@ function publicStats(p){
   const cat=catalog(),cur=collect(p),L=J(LS.get(ledgerKey(p)),null),P=periods(),courses=[];let tot=0;
   for(const id in cur){const o=cur[id],c=cat[id];tot+=o.t;if(!(o.x>0||o.t>=60))continue;
     const m=Math.max(c&&c.mx?Math.min(1,o.x/c.mx):0,Math.min(1,Math.floor(o.t/5400)*.25));   // même règle que les accueils : XP ou paliers de 1 h 30
-    courses.push({n:c?c.n:id,lv:c?c.lv:'',m:Math.round(m*100)/100,t:Math.round(o.t/60)});}
+    courses.push({k:id,n:c?c.n:id,lv:c?c.lv:'',m:Math.round(m*100)/100,t:Math.round(o.t/60)});}
   courses.sort((a,b)=>b.m-a.m||b.t-a.t);
   const wk=[];for(let i=7;i>=0;i--){const ws=dayOf((P.week.id-7*i)*DAY);let t=0;for(let k=0;k<7;k++){const b=L&&L.days&&L.days[addDays(ws,k)];if(b)t+=+b.t||0;}wk.push(Math.round(t/60));}
   let streak=0;for(let d=P.today;;d=addDays(d,-1)){const x=dayScore(L&&L.days&&L.days[d]);if(x.on)streak++;else if(d!==P.today)break;if(streak>400)break;}
@@ -372,6 +372,8 @@ async function publish(force){
   if(!S.onboarded||!S.uid||!FB)return;
   if(!force&&Date.now()-pubT<45000)return;pubT=Date.now();
   const p=S.pseudo,sc=myScores(p),st=publicStats(p),tr=trophies(),pr=S.prof;
+  { const cd=J(LS.get('rvision_'+p+'_carte'),null);   // carte de profil (profil.js) : titre, cours et palmarès choisis
+    if(cd&&typeof cd==='object')st.card={t:String(cd.t||'').slice(0,60),c:(Array.isArray(cd.c)?cd.c:[]).slice(0,5).map(x=>String(x).slice(0,24)),s:(Array.isArray(cd.s)?cd.s:[]).slice(0,5).map(x=>String(x).slice(0,24))}; }
   const av=avOf(p),useAv=av&&!(+LS.get('rvo_noav')>Date.now()-6*36e5);
   const doc={n:p.slice(0,24),h:pr.h,vis:pr.vis,w:{id:sc.week.id,s:sc.week.s,t:sc.week.t,p:sc.week.p,r:sc.week.r,d:sc.week.d},
     m:{id:sc.month.id,s:sc.month.s,t:sc.month.t,p:sc.month.p,r:sc.month.r,d:sc.month.d},st,tr:tr.slice(-24),u:Date.now()};
@@ -393,6 +395,7 @@ async function publish(force){
 }
 
 let avT=0;
+let cardT=0;addEventListener('rvision:carte',()=>{clearTimeout(cardT);cardT=setTimeout(()=>{if(S.onboarded&&S.uid&&FB)publish(true).catch(()=>{});},2500);});   // la carte change : la fiche suit
 addEventListener('rvision:avatar',e=>{if(!S.onboarded||!S.uid||!FB||(e.detail&&e.detail.user&&e.detail.user!==S.pseudo))return;
   if((S.prof&&S.prof.a||'')===avOf(S.pseudo)||+LS.get('rvo_noav')>Date.now()-6*36e5)return;
   clearTimeout(avT);avT=setTimeout(()=>{publish(true).catch(er=>fail('publication',er));},1500);});   // nouveau portrait : la fiche publique suit

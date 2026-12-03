@@ -9651,7 +9651,7 @@ function buildProfile(onChange){
   $('.pm-in').addEventListener('input',()=>{$('.pm-cnt').textContent=String($('.pm-in').value.length).padStart(2,'0')+' / 20';$('.pm-in').classList.remove('err');});
   m.addEventListener('click',e=>{if(e.target===m)close();});
   window.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.open)close();});
-  chip.addEventListener('click',open);
+  chip.addEventListener('click',()=>{if(profCurrent()&&window.RVCARD)RVCARD.open({own:true,onSwitch:open});else open();});   // carte de profil (profil.js), et « Changer de profil » depuis la carte
   window.addEventListener('rvision:avatar',()=>{label();if(st.open)render();});
   label();
   return {open,close,st,label};

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Test — carte de profil</title><style>html,body{margin:0;height:100%;background:#0b0908 url(../profil/cartes/bibliotheque.webp) center/cover}</style>
+<script>
+/* banc d'essai : ?seed remplit un profil fictif « essai » (n'écrase jamais un vrai profil) */
+(function(){const Q=new URLSearchParams(location.search);if(!Q.has('seed'))return;const u='essai',S=(k,v)=>localStorage.setItem('rvision_'+u+'_'+k,typeof v==='string'?v:JSON.stringify(v));
+  localStorage.setItem('rvision_users',JSON.stringify(['essai']));localStorage.setItem('rvision_current_user',u);
+  const C=[['pen_gen',2400,14],['civ_obl',2100,11],['ana_fi',2600,9],['adm_sp',1700,8],['aff_2',1200,5],['pen_resp',900,4],['cpt_soc',700,3]];
+  C.forEach(([k,x,h])=>{S(k+'_xp',String(x));S(k+'_time',String(h*3600));});
+  S('trophees',[{m:202611,s:3120}]);S('biblio',{owned:{av_mage:1,av_hibou:1,crapaud:2,chapeau:1,fiole_azur:1,grimoire:1,phenix:1,bougie:3,plume:1,boule:1,cape:1,lanterne:1,sablier:1,cle:1,balai:1,codex:1}});
+  S('avatar','av_mage');S('avatars',['av_mage','av_hibou','av_chevalier']);
+  const days={},now=Date.now();for(let i=0;i<56;i++){const d=new Date(now-i*864e5);const ds=d.toISOString().slice(0,10);if(i<9||Math.random()<.6)days[ds]={t:Math.round((40+Math.random()*120)*60*(1+(56-i)/40)),p:20,a:10};}
+  S('online',{days,last:new Date().toISOString().slice(0,10)});
+  if(Q.has('card'))S('carte',{t:'Vainqueur du tournoi de novembre 2026',c:['pen_gen','civ_obl','ana_fi','adm_sp','aff_2'],s:['c:202611','o:phenix','o:codex','o:crapaud','o:boule']});})();
+</script>
+<script>const COURSES_L2=[
+  {id:"civ_obl",key:"civ_obl",subject:"l2_civ",name:"Droit civil · Obligations et contrat",url:"civil_L2_droit_des_contrats_v5.html",maxXp:4000,maxSuc:65},
+  {id:"civ_c2",key:"civ_c2",subject:"l2_civ",name:"Droit civil · Le contenu du contrat",url:"civil_L2_contenu_du_contrat_v3.html",maxXp:4000,maxSuc:60},
+  {id:"adm_police",key:"adm_police",subject:"l2_adm",name:"Droit administratif · Introduction et police",url:"admin_L2_intro_police_v8.html",maxXp:4000,maxSuc:69},
+  {id:"adm_sp",key:"adm_sp",subject:"l2_adm",name:"Droit administratif · Le service public",url:"service_public_L2_v6.html",maxXp:4000,maxSuc:65},
+  {id:"adm_rsp",key:"adm_rsp",subject:"l2_adm",name:"Droit administratif · Le régime du service public",url:"regime_service_public_L2_v2.html",maxXp:4000,maxSuc:65},
+  {id:"adm_lgl",key:"adm_lgl",subject:"l2_adm",name:"Droit administratif · La légalité administrative : les sources",url:"legalite_administrative_L2_v1.html",maxXp:4000,maxSuc:65},
+  {id:"pen_gen",key:"pen_gen",subject:"l2_pen",name:"Droit pénal · Cours 1 à 5",url:"penal_L2_cours_1_a_5_v9.html",maxXp:3000,maxSuc:57},
+  {id:"pen_resp",key:"pen_resp",subject:"l2_pen",name:"Droit pénal · Élément moral et responsabilité",url:"penal_L2_responsabilite_penale_v1.html",maxXp:3000,maxSuc:56},
+  {id:"pen_cp",key:"pen_cp",subject:"l2_pen",name:"Droit pénal · Cas pratiques (méthode S1 à S4)",url:"penal_L2_cas_pratiques_v1.html",maxXp:3000,maxSuc:39},
+  {id:"aff_1",key:"aff_1",subject:"l2_aff",name:"Droit des affaires · Partie 1",url:"af1_droit_des_affaires_partie1_v5.html",maxXp:4000,maxSuc:63},
+  {id:"aff_2",key:"aff_2",subject:"l2_aff",name:"Droit des affaires · Partie 2",url:"af2_droit_des_affaires_partie2_v5.html",maxXp:4000,maxSuc:62},
+  {id:"aff_3",key:"aff_3",subject:"l2_aff",name:"Droit des affaires · Partie 3",url:"af3_droit_des_affaires_partie3_v5.html",maxXp:4000,maxSuc:62},
+  {id:"cpt_soc",key:"cpt_soc",subject:"l2_fin",name:"Comptabilité des sociétés · Capital, IS, résultat",url:"compta_societes_L2_v1.html",maxXp:4000,maxSuc:40},
+  {id:"ana_fi",key:"ana_fi",subject:"l2_fin",name:"Analyse financière · SIG, CAF, bilan fonctionnel, ratios",url:"analyse_financiere_L2_v1.html",maxXp:4000,maxSuc:25}
+];
+window.RV_CATALOG_L2=COURSES_L2;</script>
+<script src="../avatars.js?v=4"></script><script src="../profil.js?v=1"></script>
+<script type="module" src="../en-ligne/rvision-online.js"></script>
+</head><body><script>setTimeout(()=>RVCARD.open({own:true,onSwitch:()=>alert('changer')}),600);</script></body></html>

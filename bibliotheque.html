@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@700;800&family=Cinzel:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <script src="avatars.js?v=4"></script>
+<script src="profil.js?v=1"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
 </script>
@@ -2349,6 +2350,7 @@ function hud(){
   $('k-next').textContent=orbNext();ORBW.set(orbNext()/ORB_PER_CHEST);
   qPanel();
   $('k-prof').textContent=USER?'Profil : '+USER:'';
+  { const kp=$('k-prof');if(kp&&USER){kp.style.cursor='pointer';kp.title='Voir ma carte de profil';kp.style.pointerEvents='auto';kp.addEventListener('click',()=>{if(window.RVCARD)RVCARD.open({own:true});});} }
   const b=$('b-crypte');b.disabled=false;b.firstChild.nodeValue=ST.door?'Crypte':'???';
   const w=weights(),tot=w.reduce((a,c)=>a+c,0);let h='';
   RAR.forEach((r,i)=>{if(i===4&&!ST.door)return;h+='<div><span><i style="background:'+r.css+';box-shadow:0 0 8px '+r.css+'"></i>'+r.n+'</span><b>'+(w[i]/tot*100).toFixed(1).replace('.',',')+' %</b></div>';});
@@ -2650,30 +2652,13 @@ function panel(id){ONL.open=id;['reg','ocard'].forEach(k=>{const e=$(k);if(e)e.c
 function onlEsc(){if(ONL.open){panel('');return true;}if(ONL.big){bigClose();return true;}return false;}
 
 /* ── fiche d'un étudiant : son mois, son rythme, ses cours ── */
-async function cardOpen(r){
-  const R=RV(),el=$('ocard');if(!R||!el)return;el.textContent='';panel('ocard');
-  const h=E('div','op-h',null,el);avImg(r.a,h);E('b',null,r.n||'',h);E('em',null,r.h?'@'+r.h:'',h);Bt('Fermer ✕','op-x',()=>panel(''),h);
-  const body=E('div',null,null,el);E('p','op-m','Lecture de la fiche…',body);
-  const st=R.state(),mine=!!(r.uid&&st.uid===r.uid);let p=null;
-  try{if(mine){const sc=R.myScores();p={n:st.pseudo,h:st.handle,m:sc.month,st:R.myStats(),tr:R.trophies()};}else p=await R.profileOf(r.uid);}
-  catch(e){body.textContent='';E('p','op-m','Cette fiche est privée.',body);return;}
-  body.textContent='';if(!p){E('p','op-m','Fiche introuvable.',body);return;}
-  const P=R.periods(),z={s:0,t:0,p:0,r:0,d:0},m=p.m&&p.m.id===P.month.id?p.m:z;
-  if(r.rank)E('p','op-rk',r.rank+(r.rank===1?'ᵉʳ':'ᵉ')+' du tournoi de '+MOISL[(P.month.id%100)-1],body);
-  const mo=E('div','op-mo',null,body);E('b',null,nf(m.s),mo);E('small',null,'points ce mois-ci',mo);
-  const tot=Math.max(1,m.s),sb=E('div','op-stk',null,body);[['kt',m.t],['kp',m.p],['kr',m.r]].forEach(([k,v])=>{E('i',k,null,sb).style.width=(v/tot*100).toFixed(1)+'%';});
-  const lg=E('div','op-lg',null,body);[['kt','Temps',fmtMin(m.t)],['kp','Cours','+'+nf(m.p)],['kr','Jours actifs',String(m.d||0)]].forEach(([k,t,v])=>{const x=E('span',null,null,lg);E('i',k,null,x);E('em',null,t,x);E('b',null,v,x);});
-  const s=p.st||{};E('p','op-k','Rythme',body);
-  E('p',null,'Série en cours : '+(s.st||0)+' jour'+((s.st||0)>1?'s':'')+' · temps total : '+fmtMin(s.tt||0),body);
-  if(Array.isArray(s.wk)&&s.wk.length){const sp=E('div','op-wk',null,body),mx=Math.max(30,...s.wk);
-    s.wk.forEach((v,i)=>{const b=E('i',i===s.wk.length-1?'on':'',null,sp);b.style.height=Math.max(4,v/mx*100).toFixed(0)+'%';b.title=fmtMin(v);});
-    E('p','op-n','Les huit dernières semaines',body);}
-  if(Array.isArray(s.c)&&s.c.length){E('p','op-k','Avancement des cours',body);const cl=E('div','op-cl',null,body);
-    s.c.slice(0,16).forEach(co=>{const row=E('div',null,null,cl),t=E('span',null,co.n,row);if(co.lv)E('em',null,co.lv,t);
-      const bar=E('i',null,null,row);E('b',null,null,bar).style.width=Math.round((co.m||0)*100)+'%';E('small',null,Math.round((co.m||0)*100)+' %',row);});}
-  if(Array.isArray(p.tr)&&p.tr.length){const T=titres(p.tr);E('p','op-k','Titres',body);const tl=E('div','op-ti',null,body);
-    T.secrets.forEach(x=>E('span','sec',x.t+' — '+x.d,tl));T.mois.forEach(x=>E('span',null,x.t,tl));
-    E('p','op-k','Trophées',body);E('p',null,p.tr.map(t=>'Coupe de '+monthLbl(t.m)).join(' · '),body);}
+async function cardOpen(r){   // la carte de profil du joueur (profil.js), telle qu'il l'a composée
+  const R=RV();if(!R)return;const st=R.state(),mine=!!(r.uid&&st.uid===r.uid);
+  if(mine&&window.RVCARD){RVCARD.open({own:true});return;}
+  let p=null;try{p=await R.profileOf(r.uid);}catch(e){tip('Cette fiche est privée.',3500);return;}
+  if(!p){tip('Fiche introuvable.',3500);return;}
+  if(!p.a&&r.a)p.a=r.a;const P=R.periods();p.rank=r.rank||0;p.mpts=p.m&&p.m.id===P.month.id?p.m.s:0;
+  if(window.RVCARD)RVCARD.open({data:p});
 }
 
 /* ── Mon compte : connexion, inscription, participation au tournoi ── */
@@ -2977,7 +2962,7 @@ function cupAt(hit){if(!hit||!TRO.cups.length)return null;const T=SYS.troph,p=T.
 /* VISIONNEUSE — la coupe seule, sur fond noir, sous une douche de lumière ; on la fait tourner du doigt (la bibliothèque se met en pause) */
 const VW={on:false,r:null,sc:null,cam:null,comp:null,cup:null,t:0,last:0,spin:0,drag:null,m:0,px:{value:600}};
 function vwInit(){
-  const cv=$('vw-c'),r=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  const cv=$('vw-c'),r=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'});r.setClearColor(0x000000,1);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
   const sc=new THREE.Scene();sc.background=new THREE.Color(0x000000);
   { const W=2048,H=1024,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
     const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a2e24');g.addColorStop(.3,'#241c16');g.addColorStop(.5,'#141110');g.addColorStop(.56,'#0a0909');g.addColorStop(1,'#030303');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -3012,6 +2997,13 @@ $('vw-x').addEventListener('click',vwClose);
 $('vw-rv').addEventListener('click',()=>{const m=VW.m;vwClose();setTimeout(()=>cerStart(m,{direct:true,replay:true}),350);});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&VW.on)vwClose();});
 window.BIB_VW=(m)=>vwOpen(m);   // tests
+/* vignettes des objets de la collection (outil : outils/ → profil/objets/) : chaque objet seul, fond transparent */
+window.BIB_VIG=(px)=>{px=px||360;if(!VW.r)vwInit();const r=VW.r,sc=VW.sc,cam=VW.cam,out={},bg=sc.background,hid=[];
+  sc.children.forEach(o=>{if(o.isMesh){o.visible=false;hid.push(o);}});if(VW.cup)VW.cup.visible=false;sc.background=null;r.setPixelRatio(1);r.setSize(px,px,false);r.setClearColor(0x000000,0);
+  cam.aspect=1;cam.fov=30;cam.updateProjectionMatrix();
+  for(const it of ITEMS){let o;try{o=fitObj(it.b(),[1,1]);}catch(e){continue;}sc.add(o);const h=o.userData.h||1;cam.position.set(Math.sin(.45)*(1.2+h*1.4),h*.62+.15,Math.cos(.45)*(1.2+h*1.4));cam.lookAt(0,h*.5,0);
+    if(o.userData.tick)o.userData.tick(1.5,1/30);r.render(sc,cam);out[it.id]=r.domElement.toDataURL('image/png');sc.remove(o);}
+  hid.forEach(o=>o.visible=true);if(VW.cup)VW.cup.visible=true;sc.background=bg;r.setClearColor(0x000000,1);vwSize();return out;};
 /* la tablette : vue rapprochée, la liste des coupes, la cérémonie rejouable */
 function trophyOpen(keepView){
   if(!keepView)setView('trophees',true);CAM.back='vitrine';

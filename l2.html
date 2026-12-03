@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <script src="avatars.js?v=4"></script>
+<script src="profil.js?v=1"></script>
 <!-- moteur 3D : le même fichier local que la L1 (three.js 0.169 + modules utilisés), mis en cache — plus de serveur externe -->
 <script type="importmap">
 {"imports":{"three":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/geometries/RoundedBoxGeometry.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/EffectComposer.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/OutputPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/Pass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/RenderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/ShaderPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/postprocessing/UnrealBloomPass.js":"./l1/vendor/three.js?v=6324f3ea3f","three/addons/utils/BufferGeometryUtils.js":"./l1/vendor/three.js?v=6324f3ea3f"}}
@@ -8416,7 +8417,7 @@ function buildProfile(onChange){
   $('.pm-in').addEventListener('input',()=>{$('.pm-cnt').textContent=String($('.pm-in').value.length).padStart(2,'0')+' / 20';$('.pm-in').classList.remove('err');});
   m.addEventListener('click',e=>{if(e.target===m)close();});
   window.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.open)close();});
-  chip.addEventListener('click',open);
+  chip.addEventListener('click',()=>{if(profCurrent()&&window.RVCARD)RVCARD.open({own:true,onSwitch:open});else open();});   // carte de profil (profil.js), et « Changer de profil » depuis la carte
   window.addEventListener('rvision:avatar',()=>{label();if(st.open)render();});
   label();
   return {open,close,st,label};
