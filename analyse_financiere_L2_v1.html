@@ -342,6 +342,7 @@ ol.reflex{padding-left:22px}ol.reflex li{margin:7px 0}
 .flash input{width:150px;text-align:center;font:700 1.2rem 'JetBrains Mono',monospace}
 .weak{display:flex;flex-wrap:wrap;gap:6px}.weak span{font:600 .74rem 'JetBrains Mono',monospace;border:1px solid var(--ko);border-radius:8px;padding:2px 8px;color:#f3c9d0}
 .err-card{border:1px solid rgba(229,84,107,.45);background:rgba(229,84,107,.05)}
+.levr label{flex:1;min-width:240px;display:block;font-size:.92rem}.levr input[type=range]{width:100%;accent-color:var(--gold);margin-top:6px}
 
 @media(max-width:760px){.sticky{position:static}.ed td.lib,.ed th.thl{display:none}.ed td.acc{width:auto}.ed input,.ed select{font-size:.8rem;padding:6px 5px}.ed td.amt{width:26%}.hero.sm{padding:20px 18px}.hero.sm h1{font-size:1.5rem}.tpl-r{grid-template-columns:48px 48px 1fr 70px 70px;font-size:.72rem}}
 #toasts .toast:nth-last-child(n+4){display:none}
@@ -493,7 +494,7 @@ table.tw td:first-child{font-weight:700;color:var(--hd)}
 <button class="stab" data-c="c3" aria-selected="false">3 · Bilan fonctionnel<small>FRNG · BFR · trésorerie</small></button>
 <button class="stab" data-c="c4" aria-selected="false">4 · Retraitements<small>les 9 des exercices</small></button>
 <button class="stab" data-c="c5" aria-selected="false">5 · Ratios<small>expliqués un par un</small></button>
-<button class="stab" data-c="c6" aria-selected="false">6 · Rentabilité<small>levier · seuil</small></button>
+<button class="stab" data-c="c6" aria-selected="false">6 · Rentabilité<small>seuil · LO · effet de levier</small></button>
 <button class="stab" data-c="c7" aria-selected="false">7 · Tableau de financement<small>le film entre deux bilans</small></button>
 </div>
 
@@ -698,21 +699,206 @@ table.tw td:first-child{font-weight:700;color:var(--hd)}
 <p class="mini">Limites de l’analyse par ratios : données historiques et comptables, date de clôture parfois choisie (saisonnalité), comparaison délicate entre entreprises aux méthodes différentes (crédit-bail), ratio isolé non significatif.</p></section>
 </div>
 
-<!-- ═════════ CHAPITRE 6 · RENTABILITÉ ═════════ -->
+<!-- ═════════ CHAPITRE 6 · RENTABILITÉ ET LEVIERS ═════════ -->
 <div class="chap" data-c="c6">
-<section class="card"><div class="lab">L’idée</div><h2>Rentable pour qui ? Risqué jusqu’où ?</h2>
-<p>Deux questions différentes. La <b>rentabilité</b> compare un gain à l’argent engagé ; la <b>profitabilité</b> le compare aux ventes. Une épicerie peut être peu profitable (2 % sur chaque vente) mais très rentable si elle tourne vite avec peu de capital. Ensuite, l’endettement modifie la rentabilité des associés (effet de levier), et la structure des charges modifie le risque (levier d’exploitation).</p>
+<section class="card"><div class="lab">L’idée</div><h2>Deux leviers montés en série</h2>
+<p>Ce chapitre répond à deux questions qu’on confond : <b>est-ce rentable ?</b> (un gain rapporté à l’argent engagé) et <b>est-ce risqué ?</b> (de combien ce gain fond si les ventes baissent). Un seul mécanisme relie les deux : les <b>charges fixes</b>. Une charge fixe se paie quoi qu’il arrive ; elle agit donc comme un levier, qui amplifie dans les deux sens toute variation de ce qui se trouve en amont.</p>
+<ul>
+<li><b>Premier levier, l’exploitation</b> : les charges fixes d’exploitation (loyers, salaires mensuels, amortissements) amplifient sur le <b>résultat d’exploitation</b> toute variation du <b>CA</b>. C’est le <b>levier opérationnel (LO)</b>, aussi appelé levier d’exploitation.</li>
+<li><b>Second levier, le financement</b> : les intérêts de la dette, autre charge fixe, amplifient sur la <b>rentabilité des associés</b> toute variation de la rentabilité de l’outil. C’est l’<b>effet de levier</b> financier.</li>
+</ul>
+<div class="chain"><span>CA</span><i>− charges variables →</i><span>MCV</span><i>− charges fixes (levier 1) →</i><span>RE</span><i>÷ actif économique →</i><span>Re</span><i>− intérêts (levier 2), − IS, ÷ CP →</i><span>Rf</span></div>
+<div class="why"><small>Le fil rouge du chapitre</small>Chaque partie est une marche de cet escalier, illustrée avec <b>ton exercice 1</b> (RE.xlsx) : CA 10 000, charges variables 6 000, charges fixes 2 500, capitaux propres 6 000, dettes financières 4 000 à 5 %, IS 25 %. Tes exercices 2 et 3 servent aux cas particuliers.</div>
 </section>
-<section class="card"><div class="lab">Les formules</div><div class="fslot" data-f="rentab"></div><div class="fslot" data-f="profit"></div><div class="fslot" data-f="reco"></div><div class="fslot" data-f="rfin"></div><div class="fslot" data-f="levier"></div>
+
+<section class="card"><div class="lab">Le fil rouge · exercice 1 en entier</div><h2>Toute la chaîne sur une page</h2>
+<div class="tbw"><table class="tb calc"><tr><th>Étape</th><th>Formule</th><th>Calcul</th><th>Résultat</th></tr>
+<tr><td>Marge sur coût variable</td><td>CA − CV</td><td>10 000 − 6 000</td><td>4 000</td></tr>
+<tr><td>Taux de MCV</td><td>MCV / CA</td><td>4 000 / 10 000</td><td>40 %</td></tr>
+<tr><td>Résultat d’exploitation</td><td>MCV − CF</td><td>4 000 − 2 500</td><td>1 500</td></tr>
+<tr><td>Seuil de rentabilité</td><td>CF / taux de MCV</td><td>2 500 / 0,40</td><td>6 250</td></tr>
+<tr><td>Point mort (date)</td><td>SR / CA × 12</td><td>6 250 / 10 000 × 12</td><td>7,5 mois</td></tr>
+<tr><td>Marge de sécurité</td><td>CA − SR</td><td>10 000 − 6 250</td><td>3 750</td></tr>
+<tr><td>Indice de sécurité</td><td>MS / CA</td><td>3 750 / 10 000</td><td>37,5 %</td></tr>
+<tr><td>Levier opérationnel</td><td>MCV / RE</td><td>4 000 / 1 500</td><td>2,67</td></tr>
+<tr><td>Contrôle du LO</td><td>1 / indice de sécurité</td><td>1 / 0,375</td><td>2,67</td></tr>
+<tr><td>Re avant IS</td><td>RE / (CP + D)</td><td>1 500 / 10 000</td><td>15 %</td></tr>
+<tr><td>Re après IS (Re′)</td><td>Re × (1 − t)</td><td>15 % × 0,75</td><td>11,25 %</td></tr>
+<tr><td>i après IS (i′)</td><td>i × (1 − t)</td><td>5 % × 0,75</td><td>3,75 %</td></tr>
+<tr><td>Résultat avant impôt</td><td>RE − i × D</td><td>1 500 − 200</td><td>1 300</td></tr>
+<tr><td>Résultat net</td><td>(RE − i × D) × (1 − t)</td><td>1 300 × 0,75</td><td>975</td></tr>
+<tr><td>Rentabilité financière</td><td>RN / CP</td><td>975 / 6 000</td><td>16,25 %</td></tr>
+<tr><td>Contrôle de Rf</td><td>Re′ + (Re′ − i′) × D/C</td><td>11,25 + 7,5 × 0,667</td><td>16,25 %</td></tr></table></div>
+<p class="mini">Deux contrôles sont intégrés : le LO par deux formules, Rf par deux chemins. Si les deux chemins ne donnent pas le même chiffre, l’erreur est dans l’un d’eux. C’est un filet de sécurité gratuit le jour de l’examen.</p>
+</section>
+
+<section class="card"><div class="lab">A · Trier les charges</div><h2>Fixes ou variables : la question qui précède tout</h2>
+<p>Le compte de résultat classe les charges par <b>nature</b> (achats, salaires, amortissements). Pour mesurer le risque, on les reclasse selon leur <b>comportement</b> face au volume d’activité : c’est le <b>compte de résultat différentiel</b>.</p>
+<ul>
+<li><b>Charge variable</b> : proportionnelle au CA (matières, sous-traitance à la pièce, commissions des vendeurs, transport des ventes). Si le CA double, elle double.</li>
+<li><b>Charge fixe</b> : indépendante du CA, à capacité donnée (loyers, salaires mensuels, assurances, <b>amortissements</b>). Si le CA double, elle ne bouge pas.</li>
+<li><b>MCV = CA − charges variables</b> : ce que les ventes laissent pour payer les charges fixes, puis pour faire du bénéfice.</li>
+<li><b>Taux de MCV = MCV / CA</b> : la part de chaque euro de CA qui reste. Il est <b>constant</b> par hypothèse, et c’est lui qui rend tout le chapitre calculable.</li>
+</ul>
+<div class="fslot" data-f="mcv"></div>
+<div class="vig"><small>Les hypothèses du modèle (un argument de commentaire)</small>Le modèle suppose un taux de MCV constant (prix et coûts unitaires stables) et des charges fixes qui restent fixes <b>à structure donnée</b>. En réalité, certaines charges sont <b>semi-variables</b> (l’électricité : un abonnement plus une consommation) et les charges fixes montent <b>par paliers</b> : au-delà d’une certaine capacité, il faut un second entrepôt. Les résultats ne valent donc que pour des variations raisonnables autour de l’activité actuelle.</div>
+<div class="eco"><small>Le pont économique</small>C’est la distinction micro-économique entre <b>coût fixe</b> et <b>coût marginal</b>. Le taux de MCV est la marge sur le coût marginal ; et plus la part des coûts fixes est forte, plus le coût <b>moyen</b> baisse quand le volume monte : ce sont les <b>économies d’échelle</b>. Le levier opérationnel en est la face « risque » : ce qui fait gagner vite à la hausse fait perdre vite à la baisse.</div>
+</section>
+
+<section class="card"><div class="lab">B · Seuil, marge et indice de sécurité</div><h2>Où est le point mort, et à quelle distance suis-je ?</h2>
+<p>Raisonnement en chaîne : chaque vente apporte sa MCV ; tant que la somme des MCV n’a pas couvert les charges fixes, l’entreprise perd. Le seuil est le CA où les deux se croisent.</p>
+<div class="chain"><span>Au seuil, RE = 0</span><i>⇔</i><span>MCV = CF</span><i>⇔</i><span>taux de MCV × SR = CF</span><i>⇔</i><span>SR = CF / taux de MCV</span></div>
+<div class="fslot" data-f="sr"></div><div class="fslot" data-f="pmort"></div><div class="fslot" data-f="ms"></div><div class="fslot" data-f="isec"></div>
+<div class="why"><small>L’identité qui débloque tout</small>Le résultat n’est rien d’autre que la marge gagnée sur la partie du CA <b>située au-delà du seuil</b> : <b>RE = taux de MCV × MS</b>. Fil rouge : 0,40 × 3 750 = 1 500. Les 6 250 premiers euros de CA ont payé les charges fixes ; seuls les 3 750 suivants travaillent pour le bénéfice. Toute la partie C découle de cette identité.</div>
+<div class="tbw"><table class="tb"><tr><th>Grandeur</th><th>Elle répond à</th><th>Unité</th><th>Fil rouge</th></tr>
+<tr><td>Seuil de rentabilité</td><td>Quel CA faut-il pour ne plus perdre ?</td><td>€ (ou quantités, ou date)</td><td>6 250</td></tr>
+<tr><td>Marge de sécurité</td><td>De combien d’euros le CA peut-il baisser avant la perte ?</td><td>€</td><td>3 750</td></tr>
+<tr><td>Indice de sécurité</td><td>De combien de % le CA peut-il baisser avant la perte ?</td><td>%</td><td>37,5 %</td></tr></table></div>
+<p class="mini">Coquille du support (SOTRACO) : « taux MCV = 8600/25000 = 33,4 % » ; le calcul donne 34,4 %, valeur bien utilisée ensuite.</p>
+</section>
+
+<section class="card"><div class="lab">C · Le levier opérationnel (LO)</div><h2>La loupe des charges fixes</h2>
+<p>Le LO mesure l’<b>élasticité</b> du résultat d’exploitation au chiffre d’affaires : quand le CA varie de 1 %, de combien de % varie le RE ? Fil rouge : LO = 2,67, donc une baisse de 20 % du CA fait chuter le RE de 2,67 × 20 = 53,3 %. Ton exercice le confirme : à 8 000 de CA, le RE tombe à 700, soit (700 − 1 500) / 1 500 = −53,3 %.</p>
+<div class="fslot" data-f="lo"></div>
+<h3>Pourquoi trois formules donnent le même chiffre</h3>
+<p>Ce ne sont pas trois formules à apprendre, mais une seule idée vue sous trois angles. La démonstration tient en trois marches :</p>
+<ol>
+<li><b>La définition</b> : LO = (ΔRE / RE) / (ΔCA / CA).</li>
+<li><b>Les charges fixes ne bougent pas</b> : une variation du CA ne passe dans le RE qu’à travers la MCV, donc ΔRE = taux de MCV × ΔCA. En remplaçant : LO = (taux de MCV × ΔCA / RE) × (CA / ΔCA) = taux de MCV × CA / RE = <b>MCV / RE</b>. Le ΔCA disparaît : le LO ne dépend pas de l’ampleur de la variation, seulement du <b>point de départ</b>.</li>
+<li><b>L’identité RE = taux de MCV × MS</b> (partie B) : MCV / RE = (taux × CA) / (taux × MS) = CA / MS = <b>1 / indice de sécurité</b>.</li>
+</ol>
+<div class="verb">LO = (ΔRE / RE) / (ΔCA / CA) = MCV / RE = 1 / indice de sécurité</div>
+<div class="why"><small>Quelle formule sortir ?</small>Deux années ou deux scénarios de CA → la formule par les variations, avec la situation de <b>départ</b> comme base. Un seul compte de résultat différentiel → MCV / RE (deux chiffres, une division). Indice de sécurité déjà calculé → 1 / indice. Et toujours une deuxième formule pour contrôler.</div>
+<h3>Le LO n’est pas une constante : il dépend de la distance au seuil</h3>
+<p>Plus l’entreprise s’approche du point mort, plus son résultat est petit, et plus une même variation de CA représente une variation énorme <b>en pourcentage</b> de ce petit résultat.</p>
+<div class="tbw"><table class="tb"><tr><th>Situation</th><th>CA</th><th>RE</th><th>Indice de sécurité</th><th>LO</th><th>Lecture</th></tr>
+<tr><td>Fil rouge</td><td>10 000</td><td>1 500</td><td>37,5 %</td><td>2,67</td><td>CA −1 % → RE −2,67 %</td></tr>
+<tr><td>Après la baisse</td><td>8 000</td><td>700</td><td>21,9 %</td><td>4,57</td><td>Plus près du seuil, plus fragile</td></tr>
+<tr><td>Au seuil</td><td>6 250</td><td>0</td><td>0 %</td><td>non défini (∞)</td><td>Le moindre euro fait basculer</td></tr>
+<tr><td>Ton exercice 3</td><td>14 000</td><td>−1 000</td><td>−14,3 %</td><td>−7</td><td>Sous le seuil : signe négatif</td></tr></table></div>
+<div class="vig"><small>Piège : le LO négatif (ton exercice 3)</small>Sous le seuil, RE &lt; 0 et le LO devient négatif (7 000 / −1 000 = −7). Il ne mesure plus un risque mais l’amélioration relative de la perte : un CA en hausse de 10 % (+1 400) apporte 700 de MCV et ramène la perte de −1 000 à −300, soit une perte réduite de 70 %. Sur la copie : « le LO est négatif car l’entreprise est en deçà de son seuil de rentabilité (16 000) ; il ne s’interprète pas comme un coefficient de risque ; la priorité est d’atteindre ce seuil ».</div>
+<h3>Deux structures, même résultat, risques opposés</h3>
+<p>Deux entreprises font 10 000 de CA et 1 500 de RE. L’une fabrique en interne (beaucoup de charges fixes), l’autre sous-traite à la pièce (charges surtout variables).</p>
+<div class="tbw"><table class="tb calc"><tr><th></th><th>Interne</th><th>Sous-traitance</th></tr>
+<tr><td>Charges variables</td><td>6 000</td><td>8 000</td></tr>
+<tr><td>Charges fixes</td><td>2 500</td><td>500</td></tr>
+<tr><td>MCV (taux)</td><td>4 000 (40 %)</td><td>2 000 (20 %)</td></tr>
+<tr><td>Seuil de rentabilité</td><td>6 250</td><td>2 500</td></tr>
+<tr><td>LO</td><td>2,67</td><td>1,33</td></tr>
+<tr><td>CA −20 % → RE</td><td>700 (−53 %)</td><td>1 100 (−27 %)</td></tr>
+<tr><td>CA +20 % → RE</td><td>2 300 (+53 %)</td><td>1 900 (+27 %)</td></tr></table></div>
+<p>Le levier est <b>symétrique</b> : il ne dit pas si l’entreprise est bonne ou mauvaise, il dit <b>combien elle parie</b> sur ses ventes futures. Conseil type (cas POLTA) : si l’on anticipe une hausse durable des ventes, la structure à fort levier maximise le résultat ; si l’activité est incertaine, la structure flexible minimise le risque.</p>
+<div class="eco"><small>Le pont économique et stratégique</small>Compagnies aériennes, sidérurgie, éditeurs de logiciels : des coûts fixes énormes et un coût marginal presque nul, donc un LO très élevé. Elles gagnent des fortunes en haut de cycle et frôlent la faillite au premier retournement. À l’inverse, l’<b>externalisation</b> transforme des charges fixes en charges variables : on achète de la flexibilité au prix d’une marge plus faible. C’est l’arbitrage « faire ou faire faire » (<i>make or buy</i>) du management stratégique, que la théorie des coûts de transaction de Williamson, vue en théorie des organisations, analyse sous l’angle des contrats.</div>
+</section>
+
+<section class="card"><div class="lab">D · Rentabilité économique et financière</div><h2>Rentable pour qui ?</h2>
+<p>La <b>rentabilité</b> compare un gain à l’argent engagé ; la <b>profitabilité</b> le compare aux ventes. Une épicerie peut être peu profitable (2 % sur chaque vente) mais très rentable si elle tourne vite avec peu de capital. Ensuite, on distingue deux points de vue : celui de l’<b>outil</b> tout entier (Re) et celui des seuls <b>associés</b> (Rf).</p>
+<div class="fslot" data-f="rentab"></div><div class="fslot" data-f="profit"></div><div class="fslot" data-f="reco"></div><div class="fslot" data-f="rfin"></div>
+<h3>Pourquoi multiplier par (1 − t)</h3>
+<ul>
+<li><b>Re après IS = Re × (1 − t)</b> : l’État prélève t sur le résultat ; l’outil ne rapporte réellement que la part restante. Fil rouge : 15 % × 0,75 = 11,25 %.</li>
+<li><b>i après IS = i × (1 − t)</b> : les intérêts sont des charges <b>déductibles</b>. Chaque euro d’intérêts réduit le bénéfice imposable d’un euro, donc l’impôt de t euros : la dette ne coûte réellement que i × (1 − t). Fil rouge : 5 % × 0,75 = 3,75 %. C’est l’<b>économie d’impôt</b> sur les frais financiers.</li>
+<li><b>Pas de bénéfice, pas d’impôt</b> : si le résultat avant impôt est négatif, l’IS est nul (le déficit se reporte sur les bénéfices futurs) et on ne multiplie plus par (1 − t). C’est le cas de ton exercice 3.</li>
+</ul>
+<div class="vig"><small>Piège de vocabulaire</small>« i après IS » n’est pas « i HT ». HT veut dire <b>hors taxes</b> et concerne la TVA ; ici on parle de l’<b>impôt sur les sociétés</b>. Écrire « i HT » sur une copie, c’est confondre deux impôts.</div>
 <p>Exemple du cours : actif 1 000, Re 15 % avant impôt, i 10 %, IS 25 %. Tout en capitaux propres : 150 × 0,75 / 1 000 = <b>11,25 %</b>. Moitié dette : (150 − 50) × 0,75 = 75, et 75 / 500 = <b>15 %</b>. La dette a fait gagner 3,75 points aux associés.</p>
-<div class="eco"><small>L’article du support</small>Porsche s’endette pour racheter Volkswagen et se fait racheter par sa proie quand les ventes baissent ; les LBO de 2008 étranglés par leurs intérêts : le levier dope en croissance et étrangle quand la conjoncture se retourne, car les frais financiers sont des <b>charges fixes</b>.</div></section>
-<section class="card"><div class="lab">Seuil et levier d’exploitation</div><div class="fslot" data-f="sr"></div><div class="fslot" data-f="ms"></div><div class="fslot" data-f="isec"></div><div class="fslot" data-f="lo"></div>
-<p class="mini">Coquille du support (SOTRACO) : « taux MCV = 8600/25000 = 33,4 % » ; le calcul donne 34,4 %, valeur bien utilisée ensuite.</p></section>
+</section>
+
+<section class="card"><div class="lab">E · L’effet de levier financier</div><h2>Emprunter pour enrichir les associés… ou pour les ruiner</h2>
+<div class="fslot" data-f="levier"></div>
+<h3>D’où vient la formule, en quatre marches</h3>
+<ol>
+<li>L’outil (actif = C + D) dégage un résultat d’exploitation de <b>Re × (C + D)</b>.</li>
+<li>On paie les intérêts : résultat avant impôt = Re × (C + D) − i × D = Re × C + (Re − i) × D.</li>
+<li>On paie l’IS : RN = [Re × C + (Re − i) × D] × (1 − t).</li>
+<li>On divise par la mise des associés C : <b>Rf = [Re + (Re − i) × D/C] × (1 − t)</b>, soit Re′ + (Re′ − i′) × D/C avec Re′ et i′ après impôt.</li>
+</ol>
+<div class="verb">Rf = Re + (Re − i) × D/C, avec Re et i après impôt · effet de levier = (Re − i) × D/C · bras de levier = D/C</div>
+<p>Lecture en chaîne : chaque euro emprunté rapporte Re′ et coûte i′ ; l’écart (Re′ − i′) est un <b>bonus</b> (ou une pénalité) qui revient aux seuls associés, multiplié par le nombre d’euros empruntés pour chaque euro apporté (D/C).</p>
+<div class="tbw"><table class="tb calc"><tr><th></th><th>Exercice 1</th><th>Exercice 2</th><th>Exercice 3</th></tr>
+<tr><td>Re′ (après IS)</td><td>11,25 %</td><td>12,06 %</td><td>−33,33 % (pas d’IS)</td></tr>
+<tr><td>i′ (après IS)</td><td>3,75 %</td><td>4,02 %</td><td>6 % (pas d’IS)</td></tr>
+<tr><td>Différentiel Re′ − i′</td><td>+7,50 pts</td><td>+8,04 pts</td><td>−39,33 pts</td></tr>
+<tr><td>Bras de levier D/C</td><td>4 000 / 6 000 = 0,67</td><td>4 000 / 6 000 = 0,67</td><td>1 000 / 2 000 = 0,5</td></tr>
+<tr><td>Effet de levier</td><td>+5,00 pts</td><td>+5,36 pts</td><td>−19,67 pts</td></tr>
+<tr><td>Rf</td><td>16,25 %</td><td>17,42 %</td><td>−53,00 %</td></tr>
+<tr><td>Verdict</td><td>levier favorable</td><td>levier favorable</td><td>effet massue</td></tr></table></div>
+<p class="mini">Exercice 2 calculé avec l’IS de 33 % saisi dans ta feuille (coefficient 0,67). Exercice 3 : RE = −1 000, donc pas d’IS ; Re = −1 000 / 3 000 ; RN = −1 000 − 60 = −1 060 ; Rf = −1 060 / 2 000 = −53 %, ce que confirme la formule.</p>
+<div class="vig"><small>Les quatre pièges du levier</small><ul>
+<li><b>i est un taux, pas un montant</b> : on écrit (Re − 6 %), jamais (Re − 60 €). Le montant i × D sert dans l’autre chemin (RN / CP).</li>
+<li><b>D = dettes financières</b> (emprunts portant intérêt), pas les dettes fournisseurs ni les dettes fiscales.</li>
+<li><b>Même base fiscale des deux côtés</b> : Re et i tous deux après impôt, ou tous deux avant impôt avec × (1 − t) à la fin. Jamais l’un avant, l’autre après.</li>
+<li><b>Une seule unité</b> : tout en décimal (0,1125) ou tout en % (11,25). Mélanger les deux fausse le résultat d’un facteur 100.</li>
+</ul></div>
+<div class="eco"><small>L’article du support</small>Porsche s’endette pour racheter Volkswagen et se fait racheter par sa proie quand les ventes baissent ; les LBO de 2008 étranglés par leurs intérêts : le levier dope en croissance et étrangle quand la conjoncture se retourne, car les frais financiers sont des <b>charges fixes</b>.</div>
+</section>
+
+<section class="card"><div class="lab">F · Les deux leviers ensemble</div><h2>Quand le CA baisse, le choc traverse deux loupes</h2>
+<p>Reprends ton exercice 2 (IS 33 %) et applique la baisse de 20 % du CA prévue dans ta feuille (la ligne « CA −20 » restée vide) :</p>
+<div class="tbw"><table class="tb calc"><tr><th></th><th>CA 12 000</th><th>CA 9 600 (−20 %)</th><th>Effet</th></tr>
+<tr><td>RE</td><td>1 800</td><td>720</td><td>−60 % (LO 3 × −20 %)</td></tr>
+<tr><td>Re′</td><td>12,06 %</td><td>4,82 %</td><td>divisée par 2,5</td></tr>
+<tr><td>i′</td><td>4,02 %</td><td>4,02 %</td><td>inchangé (charge fixe)</td></tr>
+<tr><td>Bonus Re′ − i′</td><td>+8,04 pts</td><td>+0,80 pt</td><td>presque effacé</td></tr>
+<tr><td>Rf</td><td>17,42 %</td><td>5,36 %</td><td>−69 %</td></tr></table></div>
+<p>Le choc s’est amplifié deux fois : <b>−20 % de CA</b> → <b>−60 % de RE</b> (charges fixes d’exploitation) → <b>−69 % de Rf</b> (charges fixes financières). Encore un peu de baisse, et Re′ passe sous i′ : le levier financier se retourne en effet massue. C’est l’histoire de Porsche et des LBO de 2008, en chiffres.</p>
+<details><summary>Approfondissement hors support : levier financier mesuré en élasticité, levier combiné</summary><div style="padding:0 16px 12px">
+<p>En finance d’entreprise, on mesure aussi le second levier comme une élasticité : <b>levier financier = RE / (RE − frais financiers)</b>, la variation en % du résultat avant impôt pour 1 % de variation du RE. Fil rouge : 1 500 / 1 300 = 1,15. Les deux leviers s’enchaînent par multiplication : <b>levier combiné = LO × levier financier = MCV / (RE − frais financiers)</b> = 4 000 / 1 300 = 3,08. Une baisse de 10 % du CA fait donc chuter le résultat avant impôt de 30,8 % (de 1 300 à 900).</p>
+<p>Les frais financiers étant fixes, ils s’ajoutent aux charges fixes pour former un <b>point mort global</b> : (2 500 + 200) / 0,40 = 6 750. À n’utiliser en calcul que si ton cours le mentionne ; sinon, c’est un argument de commentaire.</p></div></details>
+</section>
+
+<section class="card"><div class="lab">Comprendre en bougeant les curseurs</div><h2>Le simulateur du fil rouge</h2>
+<p class="lead">Base : ton exercice 1 (actif de 10 000). Fais varier le CA, puis la part de dette dans le financement, et regarde les deux leviers travailler.</p>
+<div id="levSim"></div>
+</section>
+
+<section class="card"><div class="lab">Sur la copie</div><h2>Ce qu’on écrit après les calculs</h2>
+<ul>
+<li><b>Seuil</b> : « L’entreprise doit réaliser 6 250 € de CA pour couvrir ses charges fixes ; avec une activité régulière, ce seuil est atteint au bout de 7,5 mois, soit mi-août. »</li>
+<li><b>Sécurité</b> : « Le CA peut baisser de 3 750 €, soit 37,5 %, avant que l’entreprise ne subisse une perte d’exploitation. »</li>
+<li><b>LO</b> : « Le levier opérationnel est de 2,67 : une variation de 1 % du CA entraîne une variation de 2,67 % du résultat d’exploitation, dans le même sens. Plus il est élevé, plus le résultat est sensible à l’activité, donc plus le risque d’exploitation est fort. »</li>
+<li><b>Effet de levier</b> : « La rentabilité économique après impôt (11,25 %) dépasse le coût net de la dette (3,75 %) : l’endettement est favorable et porte la rentabilité financière à 16,25 %, soit 5 points de plus que sans dette. Ce gain suppose que Re reste supérieure à i : une baisse d’activité, amplifiée par le levier opérationnel, pourrait le retourner. »</li>
+</ul>
+</section>
+
 <section class="card"><div class="lab">Les jumelles du chapitre</div><div class="tbw"><table class="tb tw"><tr><th>On confond…</th><th>…et pourtant</th><th>Le truc</th></tr>
 <tr><td>Rentabilité / profitabilité</td><td>Revenu / capitaux investis contre revenu / ventes</td><td>Le livret A / la baguette</td></tr>
 <tr><td>Rentabilité économique / financière</td><td>Tous les capitaux / les seuls capitaux propres</td><td>Le taxi / l’apport du chauffeur</td></tr>
-<tr><td>Effet de levier / levier d’exploitation</td><td>Effet de la <b>dette</b> sur Rf / effet des <b>charges fixes</b> sur le résultat</td><td>Levier financier / levier industriel</td></tr>
+<tr><td>Effet de levier / levier opérationnel</td><td>Effet de la <b>dette</b> sur Rf / effet des <b>charges fixes</b> sur le résultat</td><td>Levier financier / levier industriel</td></tr>
+<tr><td>RE / Re</td><td>Résultat d’exploitation (en €) / rentabilité économique (en %)</td><td>Le moteur / son rendement</td></tr>
+<tr><td>Indice de sécurité / impôt sur les sociétés</td><td>Tous deux abrégés « IS » dans ta feuille</td><td>Écris « ind. séc. » et « t »</td></tr>
+<tr><td>Marge de sécurité / indice de sécurité</td><td>En euros / en % du CA</td><td>La distance / le pourcentage du trajet</td></tr>
+<tr><td>i / i × D</td><td>Le taux (6 %) / le montant des intérêts (60 €)</td><td>Le prix / la facture</td></tr>
+<tr><td>Différentiel / effet de levier</td><td>Re′ − i′ / (Re′ − i′) × D/C</td><td>L’écart / l’écart multiplié</td></tr>
 </table></div></section>
+
+<section class="card err-card"><div class="lab">Ta feuille RE.xlsx · relecture</div><h2>Ce qui est juste, ce qui coince</h2>
+<p><b>Juste</b> : MCV, taux de MCV, seuil, marge et indice de sécurité des trois exercices ; tes trois calculs du LO de l’exercice 1 (2,67 partout, base bien choisie) ; Re et Rf de l’exercice 1 par les deux chemins (16,25 %) ; le Rf de l’exercice 2 par RN / CP (17,42 %), calculé avec le bon coefficient.</p>
+<div class="tbw"><table class="tb"><tr><th>Cellule</th><th>Ce que fait ta feuille</th><th>La règle</th><th>Chiffre juste</th></tr>
+<tr><td>H24, H28, B41 (ex. 2 et 3)</td><td>Coefficient 0,77 alors que l’IS est saisi à 0,33</td><td>1 − 0,33 = 0,67 ; 0,77 correspondrait à un IS de 23 %</td><td>Ex. 2 : Re′ 12,06 % (et non 13,86 %), i′ 4,02 % (et non 4,62 %)</td></tr>
+<tr><td>E44 (ex. 3)</td><td>Re = RE / (CP / D) = −1 000 / 2</td><td>L’actif économique est une <b>somme</b> : CP + D</td><td>−1 000 / 3 000 = −33,33 %</td></tr>
+<tr><td>E45 (ex. 3)</td><td>−500 saisi à la main comme « Re après IS »</td><td>Résultat négatif : pas d’IS, donc Re′ = Re</td><td>−33,33 %</td></tr>
+<tr><td>F46 (ex. 3)</td><td>Re + (Re − D × i) × D/C</td><td>i est un taux (6 %) ; D × i = 60 € est un montant</td><td>−33,33 + (−33,33 − 6) × 0,5 = −53 %</td></tr>
+<tr><td>H30 (ex. 2)</td><td>Nommé « RN »</td><td>C’est le résultat <b>avant</b> impôt (RE − intérêts) ; le RN vient après l’IS (ta cellule H31)</td><td>1 560, puis RN 1 045,20</td></tr>
+<tr><td>L33 (ex. 2)</td><td>Rf sans dette = RN sans dette / 6 000</td><td>Sans dette, les associés ont apporté tout l’actif : 10 000</td><td>1 206 / 10 000 = 12,06 % (= Re′)</td></tr>
+<tr><td>E20 (ex. 1)</td><td>« Rf sans dette » = RE × 0,75 = 1 125</td><td>Un montant n’est pas une rentabilité : diviser par les capitaux (10 000)</td><td>11,25 % (= Re′)</td></tr>
+<tr><td>E19 (ex. 1)</td><td>Différentiel × 100 et Re′ × 100 mêlés à des taux</td><td>Une seule unité dans toute la formule</td><td>16,25 %</td></tr>
+<tr><td>E10 / B11</td><td>« IS » désigne l’indice de sécurité, « is » le taux d’impôt</td><td>Deux sigles distincts</td><td>ind. séc. / t</td></tr></table></div>
+<div class="why"><small>À vérifier dans ton énoncé</small>Si l’exercice 2 donne en réalité un IS de <b>23 %</b>, ton coefficient 0,77 est juste et c’est la saisie 0,33 qui est fausse : Re′ vaut alors 13,86 %, i′ 4,62 % et Rf 20,02 %. Dans les deux cas, la règle est la même : un seul taux, saisi une fois, et toutes les cellules qui y renvoient (<span class="mono">=1-B28</span> plutôt que 0,77 tapé à la main).</div>
+<p><b>Tes notes, reformulées pour la copie :</b></p>
+<ul>
+<li>Seuil : « les charges fixes sont un indice de performance minimum » → <b>le seuil est le CA minimum qui couvre les charges fixes ; en dessous, l’entreprise perd</b>.</li>
+<li>Marge de sécurité : « on enlève le coût minimum de fonctionnement » → <b>la distance, en euros, entre le CA réalisé et le seuil</b>.</li>
+<li>Indice de sécurité : « la part du risque que le CA peut prendre » → <b>la baisse de CA, en %, supportable sans perte</b>.</li>
+<li>Ta règle K19 « calculer i sans IS, et mettre Re et i après pourcentage » → <b>Re et i passent tous deux après impôt, × (1 − t), dans la même unité</b>.</li>
+<li>« Ça qu’il faut regarder » à côté de Rf : oui. Rf est ce qui intéresse les associés ; comparée à la Rf sans dette (= Re′), elle donne l’effet de levier.</li>
+</ul>
+</section>
+
+<section class="card"><div class="lab">Entraînement · sujets générés</div><h2>Toute la chaîne, sur une entreprise neuve</h2>
+<p class="lead">Un compte de résultat différentiel et un financement tirés au hasard. Remplis les cases dans l’ordre de l’escalier : la correction donne chaque calcul. Pourcentages en % (40 ou 40 %), LO avec deux décimales.</p>
+<div id="levTrain"></div>
+</section>
 </div>
 
 <!-- ═════════ CHAPITRE 7 · TABLEAU DE FINANCEMENT ═════════ -->
@@ -1095,27 +1281,38 @@ var FORM=[
  r:"Deux flux : on mesure l’efficacité commerciale, pas celle du capital.",img:"Sur une baguette à 1,20 €, combien de bénéfice ?",ex:"",l:"",p:"",tw:"<b>Rentabilité</b> : revenu / capitaux investis.",q:"TOCO.",o:""},
 {id:"reco",ch:6,n:"Rentabilité économique",sig:"Re",f:"<b class=\"kF\">Résultat économique</b> / <b class=\"kS\">Actif économique</b> (capitaux propres + dettes financières)",
  s:"Ce que rapporte l’outil de production, quelle que soit la façon dont il est financé.",r:"On ne regarde pas qui a financé (associés ou banque) : on mesure la performance de l’ensemble des capitaux engagés.",
- img:"Le rendement du taxi lui-même, qu’il soit payé comptant ou à crédit.",ex:"Résultat 150 / actif 1 000 = <b>15 %</b> (avant impôt).",l:"",p:"Avant ou après impôt : suis l’énoncé.",tw:"<b>Rentabilité financière</b> : du point de vue des seuls associés.",q:"Effet de levier.",o:""},
+ img:"Le rendement du taxi lui-même, qu’il soit payé comptant ou à crédit.",ex:"Résultat 150 / actif 1 000 = <b>15 %</b> (avant impôt).",l:"",p:"Avant ou après impôt : suis l’énoncé (après impôt : Re × (1 − t)). L’actif économique est une <b>somme</b>, CP + D, jamais CP / D.",tw:"<b>Rentabilité financière</b> : du point de vue des seuls associés.",q:"Effet de levier.",o:""},
 {id:"rfin",ch:6,n:"Rentabilité financière",sig:"Rf",f:"<b class=\"kF\">Résultat net</b> / <b class=\"kS\">Capitaux propres</b>",s:"Ce que rapporte l’argent des associés.",
  r:"Les associés ne s’intéressent qu’à leur mise : bénéfice net rapporté à leurs capitaux propres.",img:"Le rendement de ton apport personnel dans l’achat de la maison.",ex:"75 / 500 = <b>15 %</b>.",l:"",p:"",tw:"<b>Re</b> : tous capitaux confondus.",q:"Effet de levier.",o:""},
 {id:"levier",ch:6,n:"Effet de levier",sig:"",f:"<b class=\"kF\">Rf</b> = <b class=\"kF\">Re</b> + (<b class=\"kF\">Re</b> − <b class=\"kF\">i</b>) × <b class=\"kS\">D</b> / <b class=\"kS\">C</b>",
  s:"S’endetter fait monter la rentabilité des associés tant que la dette coûte moins cher qu’elle ne rapporte.",
  r:"Si chaque euro investi rapporte 15 % (Re) et que l’euro emprunté coûte 10 % (i), chaque euro emprunté laisse 5 % de bonus… qui revient <b>aux seuls associés</b>. Plus on emprunte (D/C, le bras de levier), plus le bonus est gros. Mais si Re tombe sous i, chaque euro emprunté fait perdre : c’est l’effet massue.",
  img:"Le levier de la balançoire : un petit apport soulève un gros investissement… mais si le sol se dérobe (Re < i), la chute est d’autant plus forte.",
- ex:"Re 10 %, i 7,5 % (après impôt), D/C = 1 → Rf = 10 + 2,5 × 1 = <b>12,5 %</b>.",
- l:"Re > i : levier favorable. Re < i : effet massue.",p:"Re et i <b>après impôt</b> dans cette forme. Effet de levier = (Re − i) × D/C ; bras de levier = D/C.",tw:"",q:"ZUMBA, VICTOR-VICTORIA.",o:""},
+ ex:"Fil rouge : Re′ 11,25 %, i′ 3,75 %, D/C = 4 000 / 6 000 → Rf = 11,25 + 7,5 × 0,667 = <b>16,25 %</b>. Exercice 3 (perte, pas d’IS) : −33,33 + (−39,33) × 0,5 = <b>−53 %</b>.",
+ l:"Re > i : levier favorable. Re < i : effet massue. Sans dette, Rf = Re après impôt.",p:"Re et i <b>après impôt</b> dans cette forme, et <b>i en taux</b> (6 %), jamais en montant (60 €). En cas de perte, pas d’IS : on ne multiplie pas par (1 − t). Effet de levier = (Re − i) × D/C ; bras de levier = D/C.",tw:"<b>Levier opérationnel</b> : l’effet des charges fixes d’exploitation sur le résultat.",q:"ZUMBA, VICTOR-VICTORIA ; « la dette est-elle une bonne idée ? ».",o:"D = dettes financières (emprunts), C = capitaux propres, au bilan."},
+{id:"mcv",ch:6,n:"Marge sur coût variable",sig:"MCV",f:"<b class=\"kF\">CA</b> − <b class=\"kF\">Charges variables</b> ; taux de MCV = <b class=\"kF\">MCV</b> / <b class=\"kF\">CA</b>",
+ s:"Ce que les ventes laissent pour payer les charges fixes, puis pour faire du bénéfice.",
+ r:"On trie les charges selon leur comportement : les variables suivent le CA, les fixes ne bougent pas. Ce qui reste après les variables est la seule ressource qui puisse payer les fixes. Le taux de MCV est supposé constant : c’est lui qui rend le seuil et le levier calculables.",
+ img:"Sur un burger à 10 €, les 4 € qui restent dans la caisse une fois payés pain, steak et emballage.",
+ ex:"Fil rouge : 10 000 − 6 000 = 4 000 ; 4 000 / 10 000 = <b>40 %</b>.",l:"Plus le taux est élevé, plus chaque euro de CA supplémentaire améliore le résultat.",p:"Les amortissements sont des charges <b>fixes</b>, pas variables.",tw:"<b>Marge commerciale</b> (SIG) : ventes de marchandises − coût d’achat des marchandises vendues, sans tri fixe / variable.",q:"Toute question de seuil ou de levier opérationnel.",o:"Compte de résultat différentiel de l’énoncé, ou tri des charges à faire soi-même."},
 {id:"sr",ch:6,n:"Seuil de rentabilité",sig:"SR",f:"<b class=\"kF\">Charges fixes</b> / <b class=\"kF\">Taux de marge sur coût variable</b>",
  s:"Le chiffre d’affaires à partir duquel l’entreprise ne perd plus d’argent.",
- r:"Sur chaque euro vendu, une partie paie les charges variables ; le reste (la marge sur coût variable, MCV) sert à éponger les charges fixes. Le seuil est atteint quand ces « restes » ont tout épongé. Taux de MCV = MCV / CA.",
+ r:"Sur chaque euro vendu, une partie paie les charges variables ; le reste (la MCV) sert à éponger les charges fixes. Au seuil, RE = 0, donc MCV = CF, donc taux de MCV × SR = CF.",
  img:"Le food-truck : 1 000 € d’emplacement par mois ; chaque burger à 10 € laisse 4 € → il faut vendre 250 burgers (2 500 € de CA) pour ne plus perdre.",
- ex:"SOTRACO : 6 400 / 34,4 % = <b>18 605</b>.",l:"Plus il est bas, plus vite l’entreprise devient bénéficiaire.",p:"",tw:"<b>Marge de sécurité</b> = CA − SR.",q:"POLTA, ALIX, ZUMBA.",o:""},
+ ex:"SOTRACO : 6 400 / 34,4 % = <b>18 605</b>. Fil rouge : 2 500 / 0,40 = <b>6 250</b>.",l:"Plus il est bas, plus vite l’entreprise devient bénéficiaire.",p:"On divise par le <b>taux</b> de MCV (en %), pas par la MCV (en €) ; et on divise, on ne multiplie pas (2 500 × 0,40 = 1 000 n’a aucun sens). En quantités : CF / MCV unitaire.",tw:"<b>Marge de sécurité</b> = CA − SR.",q:"POLTA, ALIX, ZUMBA.",o:""},
+{id:"pmort",ch:6,n:"Point mort (date)",sig:"",f:"<b class=\"kF\">Seuil de rentabilité</b> / <b class=\"kF\">CA</b> × 12 mois (ou × 360 jours)",
+ s:"La date à laquelle le seuil est atteint dans l’année.",
+ r:"Si les ventes sont régulières, le CA s’accumule au même rythme chaque mois : on cherche quelle fraction de l’année il faut pour cumuler le seuil.",
+ img:"Le jour du calendrier où l’entreprise a fini de payer ses charges fixes de l’année et commence à travailler pour elle.",
+ ex:"Fil rouge : 6 250 / 10 000 × 12 = <b>7,5 mois</b> → mi-août (exercice ouvert le 1er janvier).",l:"Plus il arrive tôt, plus l’entreprise a de mois pour faire du bénéfice.",p:"Activité saisonnière : on cumule les CA mensuels réels, la règle de trois ne vaut plus. Exercice qui ne s’ouvre pas le 1er janvier : partir de la date d’ouverture.",tw:"",q:"« À quelle date le seuil est-il atteint ? »",o:""},
 {id:"ms",ch:6,n:"Marge de sécurité",sig:"MS",f:"<b class=\"kF\">CA</b> − <b class=\"kF\">Seuil de rentabilité</b>",s:"De combien les ventes peuvent baisser avant la perte.",
- r:"La distance entre où l’on est et le point mort.",img:"La marge avant la panne sèche.",ex:"25 000 − 18 605 = <b>6 395</b>.",l:"",p:"",tw:"<b>Indice de sécurité</b> : la même chose en %.",q:"Risque d’exploitation.",o:""},
-{id:"isec",ch:6,n:"Indice de sécurité",sig:"",f:"<b class=\"kF\">Marge de sécurité</b> / <b class=\"kF\">CA</b>",s:"La baisse de CA supportable, en pourcentage.",r:"",img:"",ex:"6 395 / 25 000 = <b>25,6 %</b>.",l:"",p:"",tw:"",q:"Risque d’exploitation.",o:""},
-{id:"lo",ch:6,n:"Levier d’exploitation",sig:"",f:"(<b class=\"kF\">ΔRE</b> / <b class=\"kF\">RE</b>) / (<b class=\"kF\">ΔCA</b> / <b class=\"kF\">CA</b>) = <b class=\"kF\">MCV</b> / <b class=\"kF\">Résultat</b> = 1 / Indice de sécurité",
- s:"De combien le résultat bouge quand le chiffre d’affaires bouge de 1 %.",
- r:"Avec beaucoup de charges fixes, une petite hausse des ventes fait exploser le résultat (les charges fixes sont déjà payées)… et une petite baisse le fait plonger.",img:"L’effet loupe : le résultat grossit (ou rétrécit) les variations du CA.",
- ex:"SOTRACO : 8 600 / 2 200 = <b>3,9</b> → CA + 10 % ⇒ résultat + 39 %.",l:"Plus il est élevé, plus l’entreprise est risquée.",p:"",tw:"",q:"Risque d’exploitation.",o:""},
+ r:"La distance entre où l’on est et le point mort. Seuls les euros de CA situés au-delà du seuil font du bénéfice : RE = taux de MCV × MS.",img:"Les kilomètres qui restent avant la panne sèche.",ex:"SOTRACO : 25 000 − 18 605 = <b>6 395</b>. Fil rouge : 10 000 − 6 250 = <b>3 750</b>, et 0,40 × 3 750 = 1 500 = RE.",l:"Négative : l’entreprise est sous son seuil, donc en perte.",p:"",tw:"<b>Indice de sécurité</b> : la même chose en %.",q:"Risque d’exploitation.",o:""},
+{id:"isec",ch:6,n:"Indice de sécurité",sig:"",f:"<b class=\"kF\">Marge de sécurité</b> / <b class=\"kF\">CA</b>",s:"La baisse de CA supportable, en pourcentage.",
+ r:"La marge de sécurité ramenée au CA : on passe d’une distance en euros à une distance en %, comparable d’une entreprise à l’autre.",img:"La jauge d’essence en % : ce qui reste avant la panne, quelle que soit la taille du réservoir.",ex:"SOTRACO : 6 395 / 25 000 = <b>25,6 %</b>. Fil rouge : 3 750 / 10 000 = <b>37,5 %</b>.",l:"Plus il est élevé, plus l’entreprise encaisse une baisse d’activité sans perte.",p:"Ne l’abrège pas « IS » : c’est aussi l’impôt sur les sociétés.",tw:"<b>Levier opérationnel</b> = son inverse.",q:"Risque d’exploitation.",o:""},
+{id:"lo",ch:6,n:"Levier opérationnel (d’exploitation)",sig:"LO",f:"(<b class=\"kF\">ΔRE</b> / <b class=\"kF\">RE</b>) / (<b class=\"kF\">ΔCA</b> / <b class=\"kF\">CA</b>) = <b class=\"kF\">MCV</b> / <b class=\"kF\">RE</b> = 1 / Indice de sécurité",
+ s:"De combien de % le résultat d’exploitation bouge quand le chiffre d’affaires bouge de 1 %.",
+ r:"Les charges fixes ne bougent pas : toute variation du CA passe dans le RE à travers la seule MCV (ΔRE = taux de MCV × ΔCA). D’où LO = MCV / RE ; et comme RE = taux de MCV × MS, LO = CA / MS = 1 / indice de sécurité.",img:"L’effet loupe : le résultat grossit (ou rétrécit) les variations du CA, d’autant plus fort qu’on est près du seuil.",
+ ex:"SOTRACO : 8 600 / 2 200 = <b>3,9</b> → CA + 10 % ⇒ RE + 39 %. Fil rouge : 4 000 / 1 500 = <b>2,67</b> → CA − 20 % ⇒ RE − 53 % (1 500 → 700).",l:"Toujours > 1 au-dessus du seuil ; plus il est élevé, plus le risque d’exploitation est fort ; non défini au seuil ; négatif en dessous (l’entreprise est en perte).",p:"Par les variations, la base est la situation de <b>départ</b>. Le LO change avec le niveau d’activité (2,67 à 10 000 de CA, 4,57 à 8 000).",tw:"<b>Effet de levier</b> : l’effet de la dette sur Rf (levier financier).",q:"Risque d’exploitation ; choix de structure (interne / sous-traitance, cas POLTA).",o:""},
 /* ── chapitre 7 · tableau de financement ── */
 {id:"dfrng",ch:7,n:"Variation du FRNG",sig:"ΔFRNG",f:"Δ<b class=\"kS\">Ressources stables</b> − Δ<b class=\"kS\">Emplois stables</b>",s:"Ce que l’année a ajouté (ou retiré) au fonds de roulement.",
  r:"Entre deux bilans, les ressources stables ont bougé (emprunts, capital, CAF) et les emplois stables aussi (investissements, cessions). La différence explique pourquoi le FRNG a changé.",img:"Le film entre deux photos.",ex:"MINI STEF : 141,6 − 23,2 = <b>+ 118,4</b>.",l:"",p:"",tw:"",q:"Tableau de financement.",o:"Bilans N-1 et N."},
@@ -1247,6 +1444,8 @@ var LEX=[
 ["MCV","Marge sur coût variable","CA − charges variables : ce qui reste pour couvrir les charges fixes."],
 ["MS","Marge de sécurité","CA − seuil de rentabilité."],
 ["SR","Seuil de rentabilité","Le CA à partir duquel le résultat devient positif."],
+["CF / CV","Charges fixes / charges variables","Celles qui ne bougent pas avec le CA (loyers, salaires mensuels, amortissements) / celles qui le suivent (matières, commissions)."],
+["LO","Levier opérationnel","Le levier d’exploitation : de combien de % varie le résultat d’exploitation quand le CA varie de 1 % (MCV / RE)."],
 ["PCEA","Produits de cession des éléments d’actif","Le prix de vente d’une immobilisation cédée (757 / 775)."],
 ["VCEAC","Valeur comptable des éléments d’actif cédés","La valeur nette au bilan de l’immobilisation vendue (657 / 675)."],
 ["PCG","Plan comptable général","Les règles comptables françaises."],
@@ -1382,7 +1581,22 @@ var QCM=[
 [8,"La capacité de remboursement de Vinpai vaut −1,60 en 2023. Que dois-tu écrire ?",["Le ratio n’a pas de sens : avec une CAF négative, l’activité ne peut rien rembourser","L’entreprise rembourse ses dettes en 1,6 an","L’entreprise est en excellente santé","Il faut prendre la valeur absolue"],0,"Un ratio négatif ne se lit pas comme une durée. C’est le signal central du cas : remboursement impossible par l’activité, dépendance aux apports extérieurs."],
 [8,"Le compte de résultat de Vinpai donne 2023 dans la première colonne et 2022 dans la seconde. Ton tableau va de 2022 à 2023. Quel risque ?",["Inverser les années à la recopie : c’est ce qui a faussé trois de tes ratios","Aucun, l’ordre des colonnes n’a pas d’importance","Fausser uniquement le bilan fonctionnel","Changer le signe des résultats"],0,"Frais financiers / CA : tes deux résultats étaient justes mais échangés. Réflexe : le doigt sur l’en-tête de colonne avant chaque chiffre."],
 [8,"En 2023, Vinpai a fortement augmenté son capital (prime d’émission de 1,6 M€ à 5,4 M€). Comment doit évoluer son taux d’endettement ?",["Il doit baisser : les capitaux propres augmentent fortement","Il doit monter","Il ne bouge pas","On ne peut rien prévoir"],0,"Contrôle de sens : 1 396 % en 2022 puis 203 % en 2023. Un tableau qui montre l’inverse a les colonnes inversées."],
-[8,"Ta cellule affiche 0,98957479 pour la couverture des capitaux investis. Que rends-tu ?",["98,96 %","0,98957479","0,99","1"],0,"Un ratio se rend avec son unité (%, années, jours) et un arrondi raisonnable."]
+[8,"Ta cellule affiche 0,98957479 pour la couverture des capitaux investis. Que rends-tu ?",["98,96 %","0,98957479","0,99","1"],0,"Un ratio se rend avec son unité (%, années, jours) et un arrondi raisonnable."],
+[6,"Charges fixes 3 000, taux de MCV 25 %. Le seuil de rentabilité vaut…",["12 000","750","4 000","3 750"],0,"SR = CF / taux de MCV = 3 000 / 0,25. 750 vient d’une multiplication au lieu d’une division."],
+[6,"CA 20 000, taux de MCV 30 %, marge de sécurité 5 000. Le résultat d’exploitation vaut…",["1 500","5 000","6 000","3 500"],0,"RE = taux de MCV × MS : seuls les euros vendus au-delà du seuil font du bénéfice (0,30 × 5 000)."],
+[6,"Indice de sécurité 25 %. Le levier opérationnel vaut…",["4","0,25","2,5","Impossible à dire sans le CA"],0,"LO = 1 / indice de sécurité = 1 / 0,25."],
+[6,"LO = 5. Le CA baisse de 10 %. Le résultat d’exploitation…",["Baisse de 50 %","Baisse de 5 %","Baisse de 10 %","Augmente de 50 %"],0,"Variation du RE en % = LO × variation du CA en % ; le levier joue dans les deux sens."],
+[6,"Plus une entreprise se rapproche de son seuil de rentabilité, plus son levier opérationnel…",["Augmente, jusqu’à ne plus être défini au seuil","Diminue","Reste constant","Tend vers 1"],0,"LO = MCV / RE : le dénominateur tend vers 0."],
+[6,"RE = −500, MCV = 3 000, donc LO = −6. Que faut-il écrire ?",["L’entreprise est sous son seuil : une hausse du CA réduit sa perte, et le LO ne s’interprète pas comme un risque","Elle n’a aucun risque d’exploitation","Une hausse de 1 % du CA augmente sa perte de 6 %","Le calcul est forcément faux"],0,"Sous le seuil, le signe s’inverse (ton exercice 3 : LO = −7)."],
+[6,"N : CA 10 000, RE 1 500. N+1 : CA 8 000, RE 700. Le LO calculé sur la situation de départ vaut…",["2,67","4,57","0,53","2"],0,"(−800 / 1 500) / (−2 000 / 10 000) = 2,67 = MCV / RE de N. 4,57 est le LO de N+1."],
+[6,"Seuil 6 250 pour un CA annuel régulier de 10 000, exercice ouvert le 1er janvier. Le seuil est atteint…",["Mi-août (7,5 mois)","Fin juin","Mi-septembre","Fin juillet (7 mois)"],0,"6 250 / 10 000 × 12 = 7,5 mois."],
+[6,"Pourquoi multiplie-t-on le taux d’intérêt par (1 − t) ?",["Les intérêts sont déductibles : chaque euro d’intérêts économise t euros d’impôt","Pour obtenir un taux hors taxes","Parce que la banque paie l’IS à la place de l’entreprise","Pour convertir un montant en taux"],0,"Économie d’impôt sur les frais financiers ; rien à voir avec la TVA (HT)."],
+[6,"Re après IS 9 %, i après IS 4 %, capitaux propres 5 000, dettes financières 10 000. Rf vaut…",["19 %","14 %","9 %","10 %"],0,"9 + (9 − 4) × 10 000 / 5 000 = 9 + 10 = 19 %."],
+[6,"Le résultat avant impôt est négatif. Quel coefficient fiscal applique-t-on pour Re et i ?",["Aucun : pas de bénéfice, pas d’IS","(1 − t), comme d’habitude","(1 + t)","t"],0,"Le déficit n’est pas imposé ; il se reporte sur les bénéfices futurs."],
+[6,"Capitaux propres 2 000, dettes financières 1 000, RE = −1 000. La rentabilité économique vaut…",["−33,3 %","−50 %","−500 %","−100 %"],0,"On divise par la somme CP + D (3 000). −500 % vient d’une division par CP / D."],
+[6,"CA −20 %, LO = 3, et Re reste au-dessus de i. La rentabilité financière…",["Baisse plus que le RE : le levier financier amplifie à son tour","Baisse exactement de 20 %","Ne bouge pas, puisque Re > i","Augmente grâce à l’endettement"],0,"Exercice 2 : CA −20 % → RE −60 % → Rf −69 %."],
+[6,"Passer de la fabrication interne à la sous-traitance à la pièce a pour effet…",["De transformer des charges fixes en variables : seuil et LO plus bas, taux de MCV plus faible","D’augmenter le levier opérationnel","De supprimer le seuil de rentabilité","D’augmenter le taux de MCV"],0,"On achète de la flexibilité au prix de la marge (« faire ou faire faire »)."],
+[6,"Dans le calcul de l’effet de levier, D désigne…",["Les dettes financières portant intérêt","Toutes les dettes du passif","Les dettes fournisseurs","Les dividendes"],0,"Seules les dettes qui coûtent un intérêt i entrent dans le levier."]
 ];
 
 /* succès : id, icône, titre, description */
@@ -1690,11 +1904,83 @@ function openChap(c){
   var ch=$("#cours .chap[data-c=\""+c+"\"]");
   if(ch&&!ch.dataset.done){
     $$(".fslot",ch).forEach(function(sl){var f=FORM.filter(function(x){return x.id===sl.dataset.f;})[0];if(f)sl.outerHTML=fcard(f,{});});
-    if(c==="c0")renderLex();if(c==="c4")renderRT();
+    if(c==="c0")renderLex();if(c==="c4")renderRT();if(c==="c6")renderLev();
     sigify(ch);bindKnown(ch);ch.dataset.done=1;
   }
   if(!ST.chap[c]){ST.chap[c]=1;add(15,"Chapitre ouvert");}
   save();checkSuc();
+}
+/* ───── chapitre 6 : simulateur et entraînement des leviers ───── */
+var LEVS={dca:0,d:4000},LEVC=null;
+function lvP(x,d){return fmt(x*100,d==null?2:d)+" %";}
+function lvNum(s){if(s==null)return NaN;s=String(s).replace(/[\s  ]/g,"").replace(/pts?|%|€/gi,"").replace(/[−–]/g,"-").replace(",",".");if(s===""||s==="-")return NaN;return Number(s);}
+function renderLev(){if($("#levSim"))drawLevSim();if($("#levTrain"))newLevCase();}
+function drawLevSim(){
+  $("#levSim").innerHTML="<div class=\"row levr\"><label>Variation du CA : <b id=\"lsCaV\"></b><input type=\"range\" id=\"lsCa\" min=\"-40\" max=\"40\" step=\"5\" value=\""+LEVS.dca+"\"></label><label>Dettes financières dans l’actif de 10 000 : <b id=\"lsDV\"></b><input type=\"range\" id=\"lsD\" min=\"0\" max=\"8000\" step=\"1000\" value=\""+LEVS.d+"\"></label></div><div id=\"lsOut\"></div>";
+  $("#lsCa").oninput=function(){LEVS.dca=+this.value;levSimUpd();};
+  $("#lsD").oninput=function(){LEVS.d=+this.value;levSimUpd();};
+  levSimUpd();
+}
+function levSimUpd(){
+  var tx=0.4,CF=2500,A=10000,i=0.05,t=0.25,RE0=1500;
+  var CA=10000*(1+LEVS.dca/100),RE=tx*CA-CF,D=LEVS.d,C=A-D,RAI=RE-i*D,tax=RAI>0?t:0;
+  var Re=RE/A,Rea=Re*(1-tax),ia=i*(1-tax),Rf=RAI*(1-tax)/C,ef=Rf-Rea,dRE=(RE-RE0)/RE0;
+  $("#lsCaV").textContent=(LEVS.dca>0?"+":"")+LEVS.dca+" % (CA "+fmt(CA)+")";
+  $("#lsDV").textContent=fmt(D)+" (capitaux propres "+fmt(C)+", D/C = "+fmt(D/C,2)+")";
+  var lo=RE!==0?fmt(tx*CA/RE,2):"non défini";
+  var v;
+  if(RE<=0)v="<div class=\"msg ko\">Sous le seuil (6 250) : perte d’exploitation. LO de cette situation : <b>"+lo+"</b>. Pas d’IS sur une perte.</div>";
+  else if(D===0)v="<div class=\"msg\">Sans dette, la rentabilité des associés est celle de l’outil : <b>Rf = Re′</b>.</div>";
+  else if(Rea>ia)v="<div class=\"msg ok\">Levier favorable : Re′ ("+lvP(Rea)+") dépasse i′ ("+lvP(ia)+"). La dette ajoute <b>"+fmt(ef*100,2)+(ef*100<2?" point":" points")+"</b> aux associés.</div>";
+  else v="<div class=\"msg ko\">Effet massue : Re′ ("+lvP(Rea)+") est sous i′ ("+lvP(ia)+"). La dette retire <b>"+fmt(-ef*100,2)+(-ef*100<2?" point":" points")+"</b> aux associés.</div>";
+  $("#lsOut").innerHTML="<div class=\"kpi\"><div><b>"+fmt(RE)+"</b><small>RE ("+(dRE>=0?"+":"")+fmt(dRE*100,1)+" %)</small></div><div><b>"+lvP(Rea)+"</b><small>Re après IS</small></div><div><b>"+lvP(ia)+"</b><small>i après IS</small></div><div><b>"+lvP(Rf)+"</b><small>Rf</small></div><div><b>"+lo+"</b><small>LO de cette situation</small></div></div>"+
+    "<p class=\"mini\">Variation du RE = LO de départ (2,67) × variation du CA : "+fmt(2.6667*LEVS.dca,1)+" %. Le LO affiché à droite est celui de la <b>nouvelle</b> situation : il grimpe quand on s’approche du seuil.</p>"+v;
+}
+var LQ=[["MCV","Marge sur coût variable (€)"],["TX","Taux de MCV (%)"],["RE","Résultat d’exploitation (€)"],["SR","Seuil de rentabilité (€)"],["MS","Marge de sécurité (€)"],["ISEC","Indice de sécurité (%)"],["LO","Levier opérationnel"],["RE2","RE après la variation du CA (€)"],["REA","Re après IS (%)"],["IA","i après IS (%)"],["RF","Rentabilité financière (%)"],["EL","Effet de levier (points)"]];
+var LPC={TX:1,ISEC:1,REA:1,IA:1,RF:1,EL:1};
+function newLevCase(){
+  var g;
+  for(var k=0;k<60;k++){
+    g={nom:["Atlas","Brume","Céladon","Dune","Écume","Faïence","Galet","Hêtre","Indigo","Jaspe"][ri(0,9)]};
+    g.CA=ri(8,40)*1000;g.tx=ri(5,12)*0.05;g.MCV=Math.round(g.CA*g.tx);g.CV=g.CA-g.MCV;
+    g.CF=Math.round(g.CA*(1-ri(15,50)/100)*g.tx/100)*100;g.RE=g.MCV-g.CF;
+    g.C=ri(2,10)*1000;g.D=ri(1,8)*1000;g.i=ri(3,8)/100;g.t=0.25;g.v=[-20,-10,10,15,20][ri(0,4)];
+    if(g.RE>0&&g.RE-g.i*g.D>0)break;
+  }
+  var R={},E={};
+  R.MCV=g.MCV;E.MCV=fmt(g.CA)+" − "+fmt(g.CV);
+  R.TX=g.tx*100;E.TX=fmt(g.MCV)+" / "+fmt(g.CA);
+  R.RE=g.RE;E.RE=fmt(g.MCV)+" − "+fmt(g.CF);
+  R.SR=g.CF/g.tx;E.SR=fmt(g.CF)+" / "+fmt(g.tx,2)+" (on divise par le taux)";
+  R.MS=g.CA-R.SR;E.MS=fmt(g.CA)+" − "+fmt(R.SR,2);
+  R.ISEC=100*R.MS/g.CA;E.ISEC=fmt(R.MS,2)+" / "+fmt(g.CA);
+  R.LO=g.MCV/g.RE;E.LO=fmt(g.MCV)+" / "+fmt(g.RE)+" = 1 / "+fmt(R.ISEC/100,4);
+  R.RE2=g.RE*(1+R.LO*g.v/100);E.RE2="RE × (1 + LO × "+(g.v>0?"+":"−")+Math.abs(g.v)+" %) = "+fmt(g.tx,2)+" × "+fmt(g.CA*(1+g.v/100))+" − "+fmt(g.CF);
+  var A=g.C+g.D,Re=g.RE/A;
+  R.REA=100*Re*(1-g.t);E.REA=fmt(g.RE)+" / ("+fmt(g.C)+" + "+fmt(g.D)+") × 0,75";
+  R.IA=100*g.i*(1-g.t);E.IA=fmt(g.i*100)+" % × 0,75 (intérêts déductibles)";
+  var RN=(g.RE-g.i*g.D)*(1-g.t);
+  R.RF=100*RN/g.C;E.RF="("+fmt(g.RE)+" − "+fmt(g.i*g.D)+") × 0,75 / "+fmt(g.C)+" = "+fmt(R.REA,2)+" + ("+fmt(R.REA,2)+" − "+fmt(R.IA,2)+") × "+fmt(g.D/g.C,3);
+  R.EL=R.RF-R.REA;E.EL="("+fmt(R.REA,2)+" − "+fmt(R.IA,2)+") × "+fmt(g.D/g.C,3)+(R.EL>=0?" : levier favorable":" : effet massue");
+  g.R=R;g.E=E;g.done=false;LEVC=g;
+  var h="<div class=\"card\"><div class=\"lab\">Sujet</div><h3>Société "+g.nom+"</h3><div class=\"grid g2\"><div class=\"tbw\"><table class=\"tb calc\"><tr><th>Compte de résultat différentiel</th><th>Montant</th></tr><tr><td>Chiffre d’affaires</td><td>"+fmt(g.CA)+"</td></tr><tr><td>Charges variables</td><td>"+fmt(g.CV)+"</td></tr><tr><td>Charges fixes</td><td>"+fmt(g.CF)+"</td></tr></table></div><div class=\"tbw\"><table class=\"tb calc\"><tr><th>Financement</th><th>Donnée</th></tr><tr><td>Capitaux propres</td><td>"+fmt(g.C)+"</td></tr><tr><td>Dettes financières</td><td>"+fmt(g.D)+"</td></tr><tr><td>Taux d’intérêt</td><td>"+fmt(g.i*100)+" %</td></tr><tr><td>Taux d’IS</td><td>25 %</td></tr></table></div></div><p class=\"mini\">Hypothèse : le CA varie de <b>"+(g.v>0?"+":"")+g.v+" %</b>.</p>";
+  h+="<div class=\"gq\">";LQ.forEach(function(q){h+="<label class=\"qn\" data-k=\""+q[0]+"\"><span>"+q[1]+"</span><input inputmode=\"decimal\" data-k=\""+q[0]+"\" autocomplete=\"off\"><em></em></label>";});
+  h+="</div><div class=\"row\"><button class=\"btn\" id=\"lvchk\">Corriger</button><button class=\"btn g\" id=\"lvsol\">Voir la correction</button><button class=\"btn g\" id=\"lvnew\">Nouveau sujet</button></div><div id=\"lvres\"></div></div>";
+  $("#levTrain").innerHTML=h;
+  $("#lvchk").onclick=function(){checkLev(false);};$("#lvsol").onclick=function(){checkLev(true);};$("#lvnew").onclick=newLevCase;
+}
+function lvOk(k,v,e){if(isNaN(v))return false;var tol=k==="LO"?0.02:LPC[k]?0.06:Math.max(1,Math.abs(e)*0.002);if(Math.abs(v-e)<=tol)return true;return !!LPC[k]&&k!=="EL"&&Math.abs(v*100-e)<=tol;}
+function checkLev(reveal){
+  var g=LEVC,n=0,ok=0,rows="";
+  LQ.forEach(function(q){var inp=$("#levTrain input[data-k=\""+q[0]+"\"]"),lab=inp.parentNode,v=lvNum(inp.value),e=g.R[q[0]],good=lvOk(q[0],v,e);n++;if(good)ok++;
+    lab.classList.toggle("ok",good);lab.classList.toggle("ko",!good&&!isNaN(v));
+    var dec=q[0]==="LO"||LPC[q[0]]?2:0,shown=fmt(e,dec)+(LPC[q[0]]?(q[0]==="EL"?" pts":" %"):"");
+    $("em",lab).textContent=(reveal||(!good&&!isNaN(v)))?"→ "+shown:"";
+    rows+="<tr class=\""+(good?"okr":"kor")+"\"><td><b>"+q[1]+"</b></td><td>"+shown+"</td><td class=\"mini\">"+g.E[q[0]]+"</td></tr>";});
+  if(!g.done&&ok===n){g.done=true;add(12,"Leviers : sujet réussi");}
+  else if(!g.done&&reveal)g.done=true;
+  var pc=Math.round(100*ok/n);
+  $("#lvres").innerHTML="<div class=\"msg "+(pc>=80?"ok":"ko")+"\"><b>"+ok+" / "+n+" justes ("+pc+" %).</b> "+(ok<n&&!reveal?"Corrige les cases rouges, ou affiche la correction.":"")+"</div>"+(reveal||ok===n?"<div class=\"tbw\"><table class=\"tb\"><tr><th>Grandeur</th><th>Valeur</th><th>Calcul</th></tr>"+rows+"</table></div>":"");
 }
 function renderRT(){
   var h="";RT.forEach(function(r,i){
