@@ -575,7 +575,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-import {makeCup,titres,SECRETS} from './coupes.js?v=3';
+import {makeCup,titres,SECRETS} from './coupes.js?v=4';
 
 const Q=new URLSearchParams(location.search);
 const TEST=Q.has('test');
@@ -1885,7 +1885,7 @@ function mergeSt(o){
 function load(){const o=readStored();if(o){if(!LOADED){Object.assign(ST,o);if(!ST.owned||typeof ST.owned!=='object')ST.owned={};}else mergeSt(o);}LOADED=true;}
 /* version de la page : un onglet resté ouvert sur une version plus ancienne cesse d'écrire dès qu'une version plus
    récente s'ouvre ailleurs (et propose de se recharger). À INCRÉMENTER à chaque mise à jour de la bibliothèque. */
-const BUILD='2026-12-03a',BUILD_KEY='rvision_biblio_build';
+const BUILD='2026-12-03b',BUILD_KEY='rvision_biblio_build';
 let STALE_BUILD=false;
 function buildCheck(){try{const b=localStorage.getItem(BUILD_KEY)||'';if(b>BUILD){if(!STALE_BUILD){STALE_BUILD=true;staleBuildWarn();}}else if(b<BUILD&&!TEST)localStorage.setItem(BUILD_KEY,BUILD);}catch(e){}}
 function save(){if(STALE_BUILD||PASSIVE)return;try{mergeSt(readStored());ST.bv=BUILD;localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}bakWrite();}
@@ -2705,7 +2705,7 @@ function podiumCard(){
 
 /* ── coupes gagnées, sous les cloches de la tablette des trophées (collection) ── */
 function myTrophies(){try{const t=JSON.parse(localStorage.getItem('rvision_'+(USER?USER+'_':'')+'trophees')||'[]');return Array.isArray(t)?t:[];}catch(e){return [];}}
-/* Les coupes gagnées (coupes.js : une coupe unique par mois) sous des globes de verre ; trois par étage, et la tablette
+/* Les coupes gagnées (coupes.js : une coupe unique par mois), à l'air libre sur la tablette ; trois par étage, et la tablette
    gagne un étage au-dessus dès la 4ᵉ coupe, puis la 7ᵉ, etc. hideM : coupe encore cachée (elle arrive en volant). */
 const TRO={objs:[],cups:[],ticks:[],slots:[],lv:1};
 function trophyList(){return myTrophies().filter(t=>t&&t.m).sort((a,b)=>a.m-b.m);}
@@ -2715,15 +2715,13 @@ function placeTrophies(hideM){
   for(const o of TRO.objs){T.g.remove(o);o.traverse(m=>{if(m.geometry&&m.geometry!==JAR)m.geometry.dispose();});}
   TRO.objs=[];TRO.cups=[];TRO.ticks=[];TRO.slots=[];
   const L=trophyList(),lv=Math.max(1,Math.ceil(L.length/3));TRO.lv=lv;
-  for(const d of T.domes)d.visible=false;   // les petites cloches cèdent la place aux globes
-  if(!JAR)JAR=new THREE.LatheGeometry([[.118,0],[.118,.3],[.112,.33],[.09,.36],[.05,.378],[0,.382]].map(p=>new THREE.Vector2(p[0],p[1])),40);
+  for(const d of T.domes)d.visible=false;   // plus de cloches : les coupes sont à l'air libre
   const add=o=>{T.g.add(o);TRO.objs.push(o);return o;};
   for(let k=0;k<lv;k++){const y=T.sy+k*T.dy;
     if(k>0){add(at(bx(2.0,.045,.3,MAT.darkwood),T.lx,y-.022,-.15));for(const sx of [-1,1])add(at(bx(.04,.2,.24,MAT.blackwood),T.lx+sx*.85,y-.14,-.18));
       add(at(bx(2.06,.02,.32,MAT.blackwood),T.lx,y+.003-.045,-.15));}
-    for(let i=-1;i<=1;i++){const x=T.lx+i*.6;add(at(cyl(.125,.135,.026,MAT.brass,28),x,y+.013,-.14));const j=add(at(mesh(JAR,JARM||(JARM=new THREE.MeshPhysicalMaterial({color:0x161618,transparent:true,opacity:.2,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.6,specularIntensity:1,depthWrite:false}))),x,y+.026,-.14));j.renderOrder=3;
-      add(at(sph(.016,MAT.brass,10,8),x,y+.026+.392,-.14));TRO.slots.push(V3(x,y+.028,-.14));}}
-  L.forEach((t,i)=>{const c=makeCup(t.m%100,{annee:Math.floor(t.m/100),px:U.uPx,fx:1}),w=fitObj(c,[.19,.3]);w.position.copy(TRO.slots[i]);w.userData.m=t.m;
+    for(let i=-1;i<=1;i++){const x=T.lx+i*.6;TRO.slots.push(V3(x,y+.002,-.14));}}   // coupes à l'air libre, posées sur la tablette
+  L.forEach((t,i)=>{const c=makeCup(t.m%100,{annee:Math.floor(t.m/100),px:U.uPx,fx:1}),w=fitObj(c,[.24,.38]);w.position.copy(TRO.slots[i]);w.userData.m=t.m;
     if(hideM===t.m)w.visible=false;add(w);TRO.cups.push(w);if(w.userData.tick)TRO.ticks.push(w.userData.tick);});
   T.hit.scale.y=lv*1.1;T.hit.position.y=T.sy+.18+(lv-1)*T.dy/2;
   VIEWS.trophees.t[1]=2.55+(lv-1)*T.dy*.5;VIEWS.trophees.p[1]=2.45+(lv-1)*T.dy*.4;VIEWS.trophees.p[0]=4.2-(lv-1)*.45;

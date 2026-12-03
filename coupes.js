@@ -754,8 +754,8 @@ export function makeCup(m,opt){
   else{g.add(lathe([[0,.15],[.2,.15],[.05,.3],[.05,.5],[.25,.85],[0,.8]],M.gold));}
   g.userData.h=h;g.userData.info={m,n:c?c.n:'Coupe de '+MOIS[m-1],d:c?c.d:'',mat:c?c.mat:''};
   if(!g.userData.tick)g.userData.tick=()=>{};
-  /* sous un globe de verre (fx = 1) : pas de particules qui s'échappent, seules les lueurs et les matières vivent */
-  if(fx===1)g.traverse(o=>{if(o.userData.fxp)o.visible=false;});
+  /* opt.globe : sous un globe de verre, pas de particules qui s'échappent (seules les lueurs et les matières vivent) */
+  if(opt.globe)g.traverse(o=>{if(o.userData.fxp)o.visible=false;});
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   return g;}
 
