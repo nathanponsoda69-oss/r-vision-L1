@@ -766,6 +766,9 @@ button.sk-it.on,button.sk-it:hover{background:rgba(255,200,100,.12)}
 
 @media(max-width:760px){.sbtn::before{content:"🔍";font-size:.95rem}}
 [hidden]{display:none!important}
+/* noms d'arrêts dans les schémas */
+.lz-out a.aj i,.lz-out span i,.lz-dn a.aj i{display:inline;color:inherit;font:inherit;font-style:italic;background:none;padding:0}
+.lz-root a.aj,.lz-end a.aj{color:#2a1008;border-bottom-color:#7a4a10}.lz-root a.aj::before,.lz-end a.aj::before{color:#7a3b08!important}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"></head><body>
 <header id="top"><div class="hin"><div class="logo" id="ttl"><span class="lg"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4.6" r="1.4"/><path d="M16 6v20M10.5 27h11M5 9.6L27 7.4"/><path d="M5 9.6L2.4 18.2M5 9.6l2.6 8.6M2 18.2h6.2c0 2.3-1.4 3.5-3.1 3.5S2 20.5 2 18.2z"/><path d="M27 7.4l-2.6 8.2M27 7.4l2.6 8.2M24 15.6h6.2c0 2.3-1.4 3.5-3.1 3.5s-3.1-1.2-3.1-3.5z"/></svg></span><span>Droit pénal<small>L2 · Droit-Finance · Lyon 3</small></span></div>
 <nav class="bar" role="tablist" aria-label="Navigation">
@@ -5160,7 +5163,16 @@ var mo=new MutationObserver(change);
 document.querySelectorAll('.panel,.chap').forEach(function(n){mo.observe(n,{attributes:true,attributeFilter:['class']});});
 cur=key();
 })();
-</script><script>/* ===== Leçons guidées : questions de contrôle et parties repliées ===== */
+</script><script>/* ---- leçons réussies : clé à part (pen_all_lec), jamais écrite par une ancienne version de la page ---- */
+(function(){var K="pen_all_lec";
+function abri(){var o={},a=0,d=0;try{o=JSON.parse(ls(K)||"{}")||{};}catch(e){}ST.lec=ST.lec||{};
+for(var k in o)if(!ST.lec[k]){ST.lec[k]=1;a=1;}for(var j in ST.lec)if(!o[j]){o[j]=1;d=1;}
+if(d)ls(K,JSON.stringify(o));return a;}
+var s0=saveST;saveST=function(){abri();s0();};
+if(abri())s0();
+addEventListener("storage",function(e){if(e.newValue&&e.key&&(e.key===K||e.key==="pen_all_st"))abri();});
+})();
+/* ===== Leçons guidées : questions de contrôle et parties repliées ===== */
 (function(){
 var t0={};
 document.querySelectorAll('.lz-q').forEach(function(q){

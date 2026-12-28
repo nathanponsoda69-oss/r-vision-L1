@@ -1335,7 +1335,16 @@ document.addEventListener('click',function(e){
     document.querySelectorAll('#jur article.pc').forEach(function(c){var ok=v==='all'||(v==='core'?c.classList.contains('core'):c.dataset.c===v);c.style.display=ok?'':'none';});}
 });
 })();
-</script><script>/* ===== Leçons guidées : questions de contrôle et parties repliées ===== */
+</script><script>/* ---- leçons réussies : clé à part (ang_l2_lec), jamais écrite par une ancienne version de la page ---- */
+(function(){var K="ang_l2_lec";
+function abri(){var o={},a=0,d=0;try{o=JSON.parse(ls(K)||"{}")||{};}catch(e){}ST.lec=ST.lec||{};
+for(var k in o)if(!ST.lec[k]){ST.lec[k]=1;a=1;}for(var j in ST.lec)if(!o[j]){o[j]=1;d=1;}
+if(d)ls(K,JSON.stringify(o));return a;}
+var s0=saveST;saveST=function(){abri();s0();};
+if(abri())s0();
+addEventListener("storage",function(e){if(e.newValue&&e.key&&(e.key===K||e.key==="ang_l2_st"))abri();});
+})();
+/* ===== Leçons guidées : questions de contrôle et parties repliées ===== */
 (function(){
 var t0={};
 document.querySelectorAll('.lz-q').forEach(function(q){
