@@ -53,3 +53,11 @@ une collection entière (30 nov. 2026).
   On les tourne avec `outils/film.html` (sur un PC avec carte graphique), puis compression ffmpeg + boucle.
 - Tests : `?mode=film|ultra|haute|legere` (forçage), `?sonde` (détail en console), `?fps`.
 - La L2 utilise le même moteur local que la L1 (`l1/vendor/three.js`) : plus de serveur externe.
+
+## 6. Anglais juridique L2 : le modèle des sites refaits (29 déc. 2026)
+- Images et vidéos dans `l2/anglais/` : `<leçon>.mp4` + `<leçon>.jpg` (12 leçons filmées), `<affaire>.mp4/.jpg` (Cases), `af1/af2.webp` (affiches de l'accueil 3D).
+- `window.RV_CUES` donne, par leçon, l'instant de la vidéo où s'arrête chaque info : une vidéo refaite = repères refaits.
+- Choix de Max : une seule info à la fois, avec des flèches, à côté de la vidéo ; jamais de vidéo pilotée par le défilement ;
+  pas de boutons en glace ; pas de mode récitation ; couleur dominante bleue ; vidéos à 25 vraies images par seconde (sinon ça saccade).
+- Clés propres : `ang_l2_fc2` (intervalles des cartes), `ang_l2_vuc` (chapitres vus), `ang_l2_parc` (parcours), `ang_l2_flash` (date du Flash).
+  Les trois premières relisent la valeur stockée avant d'écrire.
